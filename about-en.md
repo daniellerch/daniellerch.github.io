@@ -17,7 +17,7 @@ I am **Daniel Lerch Hostalot**, a researcher working on image steganography and 
 
 I started working in this field during my master's thesis in 2011 and continued this research during my PhD at the [Universitat Oberta de Catalunya](https://www.uoc.edu/en) (UOC), which I completed in 2017 with the thesis **Image Steganalysis and Steganography in the Spatial Domain**.
 
-Since then, I have continued collaborating with the [KISON](https://www.uoc.edu/portal/en/in3/recerca/grups/kriptography_and_information) group at the UOC. I also work as a lecturer in [Data Hiding](https://apps.uoc.edu/PlaDocent/PlaDocent?Semestre=20261&SignatureCode=M1.878&Context=3&Locale=en) and supervise master's thesis projects related to information hiding, steganography and steganalysis.
+Since then, I have continued collaborating with the [KISON](https://blogs.uoc.edu/kison/publications/) group at the UOC. I also work as a lecturer in [Data Hiding](https://apps.uoc.edu/PlaDocent/PlaDocent?Semestre=20261&SignatureCode=M1.878&Context=3&Locale=en) and supervise master's thesis projects related to information hiding, steganography and steganalysis.
 
 ## Current Research
 

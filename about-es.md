@@ -17,7 +17,7 @@ Soy **Daniel Lerch Hostalot**, investigador en esteganografía y estegoanálisis
 
 Empecé a trabajar en este campo durante mi trabajo de máster en 2011 y continué posteriormente con el doctorado en la [Universitat Oberta de Catalunya](https://www.uoc.edu/es) (UOC), que finalicé en 2017 con la tesis **Esteganografía y estegoanálisis de imágenes en el dominio espacial**.
 
-Desde entonces colaboro con el grupo [KISON](https://www.uoc.edu/portal/en/in3/recerca/grups/kriptography_and_information) de la UOC. También soy profesor colaborador de [Técnicas de Ocultación de Datos](https://apps.uoc.edu/PlaDocent/PlaDocent?Semestre=20261&SignatureCode=M1.878&Context=3&Locale=es) y tutorizo trabajos de final de máster relacionados con ocultación de información, esteganografía y estegoanálisis.
+Desde entonces colaboro con el grupo [KISON](https://blogs.uoc.edu/kison/publications/) de la UOC. También soy profesor colaborador de [Técnicas de Ocultación de Datos](https://apps.uoc.edu/PlaDocent/PlaDocent?Semestre=20261&SignatureCode=M1.878&Context=3&Locale=es) y tutorizo trabajos de final de máster relacionados con ocultación de información, esteganografía y estegoanálisis.
 
 ## Investigación actual
 
