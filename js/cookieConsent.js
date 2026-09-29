@@ -33,7 +33,7 @@
    }
 
    function showCookieDialog() {
-      $('.cookieDialog').css('display','table');
+      $('.cookieDialog').css('display','flex');
       $('.cookieOverlay').show();
    }
 
@@ -63,14 +63,18 @@
       window.dataLayer = window.dataLayer || [];
       if (currentPreferences != null) {
          if (currentPreferences["marketing"] == 1) {
+            var analyticsId = $('#cookieConsentDialog').data('analytics-id');
+            if (!analyticsId) {
+               return;
+            }
             // -->
             let gtagScript = document.createElement('script');
             gtagScript.async = true;
-            gtagScript.src = 'https://www.googletagmanager.com/gtag/js?id=G-LMCVW2DYY8';
+            gtagScript.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(analyticsId);
             document.head.appendChild(gtagScript);            
             function gtag(){dataLayer.push(arguments);}
             gtag('js', new Date());
-            gtag('config', 'G-LMCVW2DYY8');
+            gtag('config', analyticsId);
             // <--
 
          } else if (currentPreferences["marketing"] == 0) {

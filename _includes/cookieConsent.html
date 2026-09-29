@@ -1,34 +1,28 @@
-<div id="cookieConsentDialog">
-    <div class="cookieDialog">
+{% if site.analytics-id %}
+<div id="cookieConsentDialog" data-analytics-id="{{ site.analytics-id }}">
+    <div class="cookieDialog" role="dialog" aria-modal="true" aria-labelledby="cookieConsentTitle">
         <div class="cookieIn">
             <div class="cookieBox">
-                <a href="#" class="cookieClose" title="close">&#x2716;</a>
-                <h2>Cookie consent</h2>
-                <p>We use cookies on our website to analyze and enhance your website experience. Cookies help us understand how you interact with our site, allowing us to improve its functionality and your user experience.
-
-               <p>Accepting these cookies helps us to improve our website.</p>
-                        
+                <a href="#" class="cookieClose" title="{% if page.lang-suffix == '-es' %}Cerrar{% else %}Close{% endif %}" aria-label="{% if page.lang-suffix == '-es' %}Cerrar{% else %}Close{% endif %}">&#x2716;</a>
+                {% if page.lang-suffix == '-es' %}
+                <h2 id="cookieConsentTitle">Consentimiento de cookies</h2>
+                <p>Usamos cookies analíticas para entender cómo interactúas con la web y mejorar su funcionamiento.</p>
+                <p>Tu elección solo afecta a las cookies analíticas.</p>
+                {% else %}
+                <h2 id="cookieConsentTitle">Cookie consent</h2>
+                <p>We use analytical cookies to understand how you interact with our website and improve how it works.</p>
+                <p>Your choice only affects analytical cookies.</p>
+                {% endif %}
                 <div id="cookieDialog_buttonbar" class="buttonbar">
-                    <input style='font-size:16px;margin-right:20px' 
-                           class="btn" type="submit" name="" 
-                           value="Reject analytical cookies" 
-                           id="coookieDialog_reject_button" 
-                           class="cookieNoticeButton gray" 
-                           title="">
-                    <input style='font-size:16px;font-weight:bold' 
-                           class="btn btn-primary" 
-                           type="submit" name="" 
-                           value="Accept analytical cookies" 
-                           id="coookieDialog_accept_button" 
-                           class="cookieNoticeButton green" 
-                           title="">
+                    <button class="btn cookieNoticeButton gray" type="button" id="coookieDialog_reject_button">{% if page.lang-suffix == '-es' %}Rechazar cookies analíticas{% else %}Reject analytical cookies{% endif %}</button>
+                    <button class="btn btn-primary cookieNoticeButton green" type="button" id="coookieDialog_accept_button">{% if page.lang-suffix == '-es' %}Aceptar cookies analíticas{% else %}Accept analytical cookies{% endif %}</button>
                 </div>
  
-               <br>
-               For more information you can review our <a href="/privpolicy.html">Privacy Policy</a>.
+               <p class="cookiePolicyLink">{% if page.lang-suffix == '-es' %}Para más información, consulta la <a href="/privpolicy.html">política de privacidad</a>.{% else %}For more information, review our <a href="/privpolicy.html">Privacy Policy</a>.{% endif %}</p>
        
             </div>
         </div>
     </div>
     <div class="cookieOverlay"></div>
 </div>
+{% endif %}

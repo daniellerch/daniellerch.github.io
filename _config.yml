@@ -108,8 +108,9 @@ url-pretty: "daniellerch.me"  # eg. "deanattali.com/beautiful-jekyll"
 
 # --- Web Statistics Section --- #
 
-# Fill in your Google Analytics gtag.js ID to track your website using gtag
-#gtag: ""
+# Google Analytics ID.  It is loaded only after the visitor accepts analytical
+# cookies; do not set `gtag` as that include loads Analytics before consent.
+analytics-id: "G-LMCVW2DYY8"
 
 # Fill in your Google Analytics ID to track your website using GA
 # google_analytics: G-LMCVW2DYY8
