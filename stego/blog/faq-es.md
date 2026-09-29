@@ -2,7 +2,7 @@
 layout: page
 title: "Preguntas frecuentes sobre esteganografía"
 subtitle: "" 
-noindex: false
+noindex: true
 meta-title: "Preguntas frecuentes sobre esteganografía"
 meta-description: "FAQ sobre esteganografía"
 meta-keywords: "esteganografía, faq, preguntas frecuentes"
@@ -11,18 +11,7 @@ canonical: "/stego/intro/faq-es/"
 sitemap: false
 ---
 
-
-<style>
-    [id]::before {
-        content: '';
-        display: block;
-        height:      70px;
-        margin-top: -70px;
-        visibility: hidden;
-    }
-</style>
-
-<div class='menu' style='margin-top:50px'></div>
+<div class='menu'></div>
 
 ## Contenido
 
@@ -110,14 +99,14 @@ convierte en una técnica efectiva para ocultar información.
 
 Por ejemplo, considera el siguiente byte que representa un valor de un píxel 
 en una imagen en escala de grises: 10010101. Si quisieras esconder el bit 
-"0" usando la técnica LSB, el byte quedaría igual, ya que el LSB ya es "1". 
-Pero si quisieras esconder el bit "1", se podría cambiar el LSB de "1" a "0", 
+"1" usando la técnica LSB, el byte quedaría igual, ya que el LSB ya es "1".
+Pero si quisieras esconder el bit "0", se podría cambiar el LSB de "1" a "0",
 resultando en 10010100. Aunque ha habido un cambio, la diferencia en el valor 
 del píxel es mínima y, por lo tanto, difícilmente perceptible en la imagen.
 
 Existen dos formas comunes de modificar el LSB de un valor: el 
 [LSB replacement](#qué-es-el-lsb-replacement) y el 
-[LSB matching](#qué-es-el-lsb-replacement). 
+[LSB matching](#qué-es-el-lsb-matching).
 
 ## ¿Qué es el LSB replacement?
 
@@ -230,7 +219,7 @@ características estructurales del objeto portador. Estos cambios, aunque pueden
 ser invisibles o inaudibles para el observador humano, pueden ser detectados 
 mediante análisis estadístico.
 
-Cuando se usan técnicas de [LSB replacement](/stego/blog/faq-es/#qué-es-el-lsb-replacement),
+Cuando se usan técnicas de [LSB replacement](/stego/intro/faq-es/#qué-es-el-lsb-replacement),
 aparecen anomalías estadísticas importantes, debido a que la sustitución del
 LSB hace que la cantidad total de valores (por ejemplo, píxeles) pares aumente
 y que la cantidad total de valores impares disminuya. 
@@ -238,9 +227,6 @@ y que la cantidad total de valores impares disminuya.
 Estas anomalías son aprovechadas por una toda una familia de ataques conocidodos
 como "ataques estructurales", entre los que destacan el ataque SPA, el ataque RS
 o el ataque WS.
-
-
-
 
 
 

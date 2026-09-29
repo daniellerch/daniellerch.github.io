@@ -7,7 +7,7 @@ meta-title: "Códigos de Hamming Binarios en Esteganografía"
 meta-description: "Técnica de incrustación de información de tipo matrix embedding basada en códigos de Hamming binarios."
 meta-keywords: "esteganografía, códigos"
 lang-suffix: "-es"
-comments: true
+comments: false
 ---
 
 
@@ -19,19 +19,7 @@ comments: true
       </a> ]
 </div>
 
-
-
-<style>
-    [id]::before {
-        content: '';
-        display: block;
-        height:      70px;
-        margin-top: -70px;
-        visibility: hidden;
-    }
-</style>
-
-<div class='menu' style='margin-top:50px'></div>
+<div class='menu'></div>
 
 
 
@@ -49,7 +37,7 @@ comments: true
 En esteganografía decimos que la eficiencia de la inserción es 1 cuando 
 necesitamos hacer una modificación cada vez que incrustamos un bit. Sin 
 embargo, Cuando ocultamos información en el LSB 
-(ver [Esteganografía LSB en imágenes y audio](/stego/blog/lsb-es/))
+(ver [Esteganografía LSB en imágenes y audio](/stego/intro/lsb-es/))
 la eficiencia de la inserción es de 2. Esto es así debido a que, 
 estadísticamente, la mitad de los bytes en los que queremos ocultar información
 ya tendrán como valor del LSB el bit del mensaje que queremos incrustar. Por 
@@ -402,6 +390,5 @@ print("Extracted message:", extracted_message.decode())
 
 1. Fridrich, J. (2009). Steganography in Digital Media: Principles, Algorithms, 
    and Applications. Cambridge University Press.
-
 
 

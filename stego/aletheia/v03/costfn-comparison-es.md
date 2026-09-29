@@ -2,13 +2,13 @@
 layout: page
 title: Comparativa de funciones de coste para esteganografía en imágenes
 subtitle: "" 
-noindex: false
+noindex: true
 comments: false
 meta-title: "Comparativa de funciones de coste para esteganografía en imágenes"
 meta-description: "Artículo en el que se comparan diferentes funciones de coste para esteganografía en imágenes."
 meta-keywords: "esteganografía, estegoanálisis, imágenes"
 lang-suffix: "-es"
-comments: true
+comments: false
 ---
 
 > En este artículo vamos a ver una comparativa de funciones de coste para
@@ -16,17 +16,10 @@ comments: true
 > [Aletheia](https://github.com/daniellerch/aletheia) para ver qué funciones
 > de coste son más difíciles de detectar.
 
-<style>
-    [id]::before {
-        content: '';
-        display: block;
-        height:      70px;
-        margin-top: -70px;
-        visibility: hidden;
-    }
-</style>
+> **Nota:** esta página es un borrador técnico incompleto. La referencia
+> actual para comparar métodos y herramientas es [StegoRank](/stegorank-es/).
 
-<div class='menu' style='margin-top:50px'></div>
+<div class='menu'></div>
 
 1. [Gráfica comparativa](#gráfica-comparativa)
 2. [Descripción del experimento](#descripcción del experimento)
@@ -61,7 +54,7 @@ Vemos, primero, las gráficas comparativas.
 Comparativa de esteganografía en imágenes de tipo mapa de bits (PNG, TIF, BMP, etc):
 </b></center>
 
-![efficiency](/stego/aletheia/v03/resources/cosfn_comparison.png?style=centerme)
+![efficiency](/stego/aletheia/v03/resources/costfn_comparison.png?style=centerme)
 
 
 <center><b>
@@ -143,5 +136,3 @@ Wet Paper codes (WPC), en el que los coeficientes que no queremos mojar
 ### J-UNIWARD
 
 [J-UNIWARD](https://doi.org/10.1186/1687-417X-2014-1) 
-
-

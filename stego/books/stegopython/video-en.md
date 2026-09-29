@@ -7,28 +7,14 @@ meta-title: "Steganography for Python Programmers: Steganography in Video"
 meta-description: "Chapter 'Steganography in Video' from the book 'Steganography for Python Programmers'"
 meta-keywords: "steganography, Python"
 lang-suffix: "-en"
-comments: true
+comments: false
 ---
 
 <center style='margin-bottom:30px'>
-[ &nbsp; <a href='/books-en'>Index</a> ]
+[ &nbsp; <a href='/resources-en/#online-book-steganography-for-python-programmers'>Index</a> ]
 </center>
 
-
-
-
-
-<style>
-    [id]::before {
-        content: '';
-        display: block;
-        height:      70px;
-        margin-top: -70px;
-        visibility: hidden;
-    }
-</style>
-
-<div class='menu' style='margin-top:50px'></div>
+<div class='menu'></div>
 
 ## Contents
 

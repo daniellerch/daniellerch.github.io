@@ -7,7 +7,7 @@ meta-title: "Eines d'esteganografia"
 meta-description: "llistat d'eines d'esteganografia"
 meta-keywords: "esteganografia, eines"
 lang-suffix: "-es"
-comments: true
+comments: false
 ---
 
 
@@ -19,14 +19,7 @@ comments: true
 
 
 <style>
-    [id]::before {
-        content: '';
-        display: block;
-        height:      70px;
-        margin-top: -70px;
-        visibility: hidden;
-    }
-    .separator {
+.separator {
         height: 10px;
     } 
     hr {
@@ -34,7 +27,7 @@ comments: true
     }
 </style>
 
-<div class='menu' style='margin-top:50px'></div>
+<div class='menu'></div>
 
 
 

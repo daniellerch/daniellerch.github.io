@@ -7,11 +7,11 @@ meta-title: "Esteganografía para programadores Python: Referencias"
 meta-description: "Capítulo 'Referencias' del libro 'Esteganografía para programadores Python'"
 meta-keywords: "esteganografía, Python"
 lang-suffix: "-es"
-comments: true
+comments: false
 ---
 
 <center style='margin-bottom:30px'>
-[ &nbsp; <a href='/books-es'>Índice</a> ]
+[ &nbsp; <a href='/resources-es/#libro-online-esteganografía-para-programadores-python'>Índice</a> ]
 </center>
 
 
@@ -19,19 +19,12 @@ comments: true
 
 
 <style>
-    [id]::before {
-        content: '';
-        display: block;
-        height:      70px;
-        margin-top: -70px;
-        visibility: hidden;
-    }
-    p{
+p{
         margin: 10px 0px 50px 0px !important;
     }
 </style>
 
-<div class='menu' style='margin-top:50px'></div>
+<div class='menu'></div>
 
 
 

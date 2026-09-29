@@ -8,27 +8,19 @@ meta-title: "Practical attack on Steghide"
 meta-description: "Blog post about the detection of JPEG images embedded with Steghide, using the Aletheia steganalysis tool"
 meta-keywords: "steganography, steganalysis, images"
 lang-suffix: "-en"
-comments: true
+comments: false
 ---
 
 <center style='margin-bottom:30px'>Aletheia <a href='https://github.com/daniellerch/aletheia/tree/v0.3'>v0.3</a></center>
+
+> This article refers to Aletheia v0.3. Command names and outputs may differ in newer versions.
 
 > In this article we are going to talk about how to detect **JPEG images** 
 > which contain hidden data using Steghide. To do this, we are going to use the 
 > steganalysis tool 
 > [Aletheia](https://github.com/daniellerch/aletheia).
 
-<style>
-    [id]::before {
-        content: '';
-        display: block;
-        height:      70px;
-        margin-top: -70px;
-        visibility: hidden;
-    }
-</style>
-
-<div class='menu' style='margin-top:50px'></div>
+<div class='menu'></div>
 
 1. [How Steghide works](#how-steghide-works)
 2. [Initial exploration](#initial-exploration)
@@ -450,5 +442,4 @@ Password found: 12345ab
 
 
 <br>
-
 

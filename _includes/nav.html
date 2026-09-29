@@ -32,7 +32,9 @@
                     </div>
                   </li>
                 {% else %}
-                  <li><a href="{{ link[1] | relative_url | replace: "-en", "" | replace: "-es", "" }}{{ page.lang-suffix}}/">{{ link[0] }}</a></li>
+                  {%- assign nav_base = link[1] | relative_url | replace: "-en", "" | replace: "-es", "" -%}
+                  {%- assign nav_url = nav_base | append: page.lang-suffix | append: "/" -%}
+                  <li{% if page.url == nav_url or page.url contains nav_base %} class="active"{% endif %}><a href="{{ nav_url }}">{{ link[0] }}</a></li>
                 {%- endif -%}
               {%- endfor -%}
 
@@ -40,19 +42,17 @@
               <li>
                  <div class='lang'>
                 {%- if page.url == "/" -%}
-                  (<a {% if page.lang-suffix == "-en" %}class="lang-sel"{% endif %} 
-                      href="/index-en/">en</a>|
-                   <a {% if page.lang-suffix == "-es" %}class="lang-sel"{% endif %} 
+                  (<a {% if page.lang-suffix == "-en" %}class="lang-sel"{% endif %}
+                      href="/index-en/">en</a>|<a {% if page.lang-suffix == "-es" %}class="lang-sel"{% endif %}
                       href="/index-es/">es</a>)
                 {% else %}
-                  (<a {% if page.lang-suffix == "-en" %}class="lang-sel"{% endif %} 
-                      href="{{ page.url | replace: "-es", "-en" | replace: "-ca", "-en" | absolute_url }}">en</a>|
-                   <a {% if page.lang-suffix == "-es" %}class="lang-sel"{% endif %} 
-                      href="{{ page.url | replace: "-en", "-es" | replace: "-ca", "-en" | absolute_url }}">es</a>)
+                  (<a {% if page.lang-suffix == "-en" %}class="lang-sel"{% endif %}
+                      href="{{ page.url | replace: "-es", "-en" | replace: "-ca", "-en" | relative_url }}">en</a>|<a {% if page.lang-suffix == "-es" %}class="lang-sel"{% endif %}
+                      href="{{ page.url | replace: "-en", "-es" | replace: "-ca", "-en" | relative_url }}">es</a>)
                 {%- endif -%}
                  </div>
               </li>
-            
+
               </ul>
             </div>
 

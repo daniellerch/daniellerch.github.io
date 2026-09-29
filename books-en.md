@@ -2,25 +2,35 @@
 layout: page
 title: Books
 subtitle: "" 
-noindex: false
+noindex: true
 meta-title: "Books"
 meta-description: "Books on steganography and steganalysis"
 lang-suffix: "-en"
+canonical: "/resources-en/"
+sitemap: false
 ---
 
 <style>
-    [id]::before {
-        content: '';
-        display: block;
-        height:      70px;
-        margin-top: -70px;
-    }
    .todo {
         display: none;
+   }
+   .compat-note {
+        background: #fafafa;
+        border-left: 3px solid #0074D9;
+        color: #555;
+        font-family: 'Open Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+        margin: 0 0 30px;
+        padding: 14px 16px;
+   }
+   .compat-note p {
+        margin: 0;
    }
 </style>
 
 
+<div class="compat-note">
+  <p>This page is kept for compatibility with older links. The updated index is available in <a href="/resources-en/">Resources</a>.</p>
+</div>
 
 <div style='margin-bottom:50px'></div>
 
@@ -93,4 +103,3 @@ listItems.forEach(function(item) {
     }
 });
 </script>
-

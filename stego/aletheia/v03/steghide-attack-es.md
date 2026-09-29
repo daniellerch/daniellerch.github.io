@@ -8,27 +8,19 @@ meta-title: "Ataque práctico a Steghide"
 meta-description: "Artículo sobre cómo detectar el esquema de esteganografía para imágenes JPEG conocido como Steghide, usando la herramienta Aletheia."
 meta-keywords: "esteganografía, estegoanálisis, imágenes"
 lang-suffix: "-es"
-comments: true
+comments: false
 ---
 
 <center style='margin-bottom:30px'>Aletheia <a href='https://github.com/daniellerch/aletheia/tree/v0.3'>v0.3</a></center>
+
+> Este artículo se refiere a Aletheia v0.3. Los nombres de comandos y las salidas pueden variar en versiones más recientes.
 
 > En este artículo vamos a ver cómo detectar **imagenes JPEG** en las que se
 > ha ocultado información usando la herramienta **Steghide**. Para ello, 
 > usaremos la herramienta de estegoanálisis 
 > [Aletheia](https://github.com/daniellerch/aletheia).
 
-<style>
-    [id]::before {
-        content: '';
-        display: block;
-        height:      70px;
-        margin-top: -70px;
-        visibility: hidden;
-    }
-</style>
-
-<div class='menu' style='margin-top:50px'></div>
+<div class='menu'></div>
 
 1. [Cómo funciona Steghide](#cómo-funciona-steghide)
 2. [Exploración inicial](#exploración-inicial)
@@ -450,5 +442,4 @@ Password found: 12345ab
 
 
 <br>
-
 

@@ -7,7 +7,7 @@ meta-title: "Herramientas de esteganografía"
 meta-description: "Listado de herramientas esteganografía"
 meta-keywords: "esteganografía, herramientas"
 lang-suffix: "-es"
-comments: true
+comments: false
 ---
 
 
@@ -19,14 +19,7 @@ comments: true
 
 
 <style>
-    [id]::before {
-        content: '';
-        display: block;
-        height:      70px;
-        margin-top: -70px;
-        visibility: hidden;
-    }
-    .separator {
+.separator {
         height: 10px;
     } 
     hr {
@@ -34,7 +27,7 @@ comments: true
     }
 </style>
 
-<div class='menu' style='margin-top:50px'></div>
+<div class='menu'></div>
 
 
 
@@ -462,7 +455,7 @@ en múltiples formatos.
 | **Formatos soportados para video** | 3GP, MP4, MPG, VOB |
 | **Otros formatos soportados** | FLV, SWF, PDF |
 | **Método de inserción en imágenes** | LSB replacement |
-| **Método de inserción en imágenes JPEG** | Steghide? |
+| **Método de inserción en imágenes JPEG** | Desconocido / a medida |
 | **Método de inserción en video** | ? |
 | **Método de inserción en otros formatos** | ? |
 | **Licencia** | LGPL v3 + Código parcialmente cerrado |

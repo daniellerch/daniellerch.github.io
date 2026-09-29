@@ -2,7 +2,7 @@
 layout: page
 title: "LSB steganography in images and audio."
 subtitle: "" 
-noindex: false
+noindex: true
 meta-title: "LSB steganography in images and audio."
 meta-description: "Article about the use of steganography embedding information in the LSB"
 meta-keywords: "steganography, steganalysis, images"
@@ -14,18 +14,7 @@ sitemap: false
 > In this article we are going to see how to embed information in images and 
 > audio using the least significant bit (LSB) of each byte.
 
-
-<style>
-    [id]::before {
-        content: '';
-        display: block;
-        height:      70px;
-        margin-top: -70px;
-        visibility: hidden;
-    }
-</style>
-
-<div class='menu' style='margin-top:50px'></div>
+<div class='menu'></div>
 
 ## Content
 
@@ -280,7 +269,7 @@ In the histogram it can be seen that the consecutive pairs of bars tend to obtai
 By adding one to the even bars, they give part of their values to the subsequent bar, while subtracting one to the odd bars, they give part of their values to the previous bar. Therefore, even-odd pairs of consecutive bars tend to take a similar height.
 
 There is a whole family of attacks dedicated to exploiting this statistical anomaly introduced by the LSB replacement. These attacks are known as **structural attacks** and can be exploited with steganalysis tools like [Aletheia](https://github.com/daniellerch/aletheia).
-In [Practical attack on LSB replacement schemes](/stego/aletheia/lsbr-attack-en/) it is explained how to use this tool to detect this type of steganography schemes, used by many popular tools such as [OpenStego](https://www.openstego.com/) and
+In [Practical attack on LSB replacement schemes](/stego/aletheia/v03/lsbr-attack-en/) it is explained how to use this tool to detect this type of steganography schemes, used by many popular tools such as [OpenStego](https://www.openstego.com/) and
 [OpenPuff](https://embeddedsw.net/OpenPuff_Steganography_Home.html).
 
 
@@ -298,8 +287,8 @@ $p=3$ we could embed 3 bits in each 7-byte block with a single modification. Our
 
 There are many families of codes that allow us to perform this type of efficient embedding. These topics are covered in some detail in the following articles:
 
-- [Binary Hamming codes in Steganography](/stego/lab/codes/binary-hamming-en/)
-- [Ternary Hamming codes in Steganography](/stego/lab/codes/ternary-hamming-en/)
+- [Binary Hamming codes in Steganography](/stego/codes/binary-hamming-en/)
+- [Ternary Hamming codes in Steganography](/stego/codes/ternary-hamming-en/)
 
 
 <br>
@@ -667,9 +656,6 @@ Hello World¡GhÓ
 ```
 
 As in the previous cases, we can see some strange characters at the end of the extracted string, because we have extracted bits that are not used.
-
-
-
 
 
 

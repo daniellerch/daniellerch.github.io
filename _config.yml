@@ -1,13 +1,13 @@
 # --- General options --- #
 
-disablechache: true
+disablecache: true
 
 # Name of website
 title: "daniellerch.me"
 title-styled: "daniel<span style='color:#0074D9'>lerch</span>"
 
 # Short description of your site
-description: daniellerch.me
+description: Research, publications, tools and educational resources on steganography and steganalysis by Daniel Lerch.
 
 # --- Local development options ---
 # If your website is hosted locally rather than on GitHub, then you need to uncomment the next two parameters to set the url and baseurl
@@ -23,11 +23,13 @@ url: "https://daniellerch.me"
 
 # List of links in the navigation bar
 navbar-links:
-   blog: "/blog-en"
-   stegolab: "/stegolab-en"
-   tools & libs: "/tools-en"
-   papers: "/papers-en"
-   about: "/about-en"
+# blog: "/blog-en"
+   StegoRank: "/stegorank-en"
+   StegoLab: "/stegolab-en"
+   Publications: "/papers-en"
+# books: "/books-en"
+   Resources: "/resources-en"
+   About: "/about-en"
 
 #  Resources:
 #    - Beautiful Jekyll: "http://deanattali.com/beautiful-jekyll/"
@@ -76,12 +78,12 @@ author:
 # If you want to add a new link that isn't here, you'll need to also edit the file _data/SocialNetworks.yml
 social-network-links:
 #  rss: false
-#  email: "dlerch@gmail.com"
+  email: "dlerch@gmail.com"
 #  facebook: 
   github: daniellerch
 #  stackoverflow: "29743/daniel-lerch"
   linkedin: daniellerch
-  twitter: daniel_lerch
+#  twitter: daniel_lerch
 #  reddit: yourname
 #  xing: yourname
 
@@ -96,7 +98,7 @@ social-network-links:
 
 # Select which share links to show in posts
 share-links-active:
-  twitter: true
+  twitter: false
   facebook: true
   linkedin: true
 

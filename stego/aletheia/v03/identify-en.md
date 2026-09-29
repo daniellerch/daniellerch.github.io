@@ -7,28 +7,18 @@ meta-title: "Identifying the steganographic scheme"
 meta-description: "Blog post about the identification of the steganography scheme using the Aletheia steganalysis tool"
 meta-keywords: "steganography, steganalysis, images"
 lang-suffix: "-en"
-comments: true
+comments: false
 ---
 
 <center style='margin-bottom:30px'>Aletheia <a href='https://github.com/daniellerch/aletheia/tree/v0.3'>v0.3</a></center>
+
+> This article refers to Aletheia v0.3. Command names and outputs may differ in newer versions.
 
 > In this article we are going to talk about how to identify the steganography 
 > scheme that has been used to hide information. To do this, we will use the 
 > [Aletheia](https://github.com/daniellerch/aletheia) steganalysis tool.
 
-
-
-<style>
-    [id]::before {
-        content: '';
-        display: block;
-        height:      70px;
-        margin-top: -70px;
-        visibility: hidden;
-    }
-</style>
-
-<div class='menu' style='margin-top:50px'></div>
+<div class='menu'></div>
 
 1. [Options to consider](#options-to-consider)
 2. [JPEG images](#jpeg-images)
@@ -207,7 +197,6 @@ $ ./aletheia.py auto sample_images/alaska2
 * Probability of steganographic content using the indicated method.
 
 ```
-
 
 
 

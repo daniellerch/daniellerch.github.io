@@ -8,26 +8,18 @@ meta-title: "Practical attack on F5"
 meta-description: "Blog post about the detection of JPEG images embedded with F5, using the Aletheia steganalysis tool"
 meta-keywords: "steganography, steganalysis, images"
 lang-suffix: "-en"
-comments: true
+comments: false
 ---
 
 <center style='margin-bottom:30px'>Aletheia <a href='https://github.com/daniellerch/aletheia/tree/v0.3'>v0.3</a></center>
+
+> This article refers to Aletheia v0.3. Command names and outputs may differ in newer versions.
 
 > In this article we are going to talk about how to detect the steganography 
 > scheme for **JPEG images** known as **F5**. To do this, we are going to 
 > use the steganalysis tool [Aletheia](https://github.com/daniellerch/aletheia).
 
-<style>
-    [id]::before {
-        content: '';
-        display: block;
-        height:      70px;
-        margin-top: -70px;
-        visibility: hidden;
-    }
-</style>
-
-<div class='menu' style='margin-top:50px'></div>
+<div class='menu'></div>
 
 1. [How F5 and nsF5 work](#how-f5-and-nsf5-work)
 2. [Initial exploration](#initial-exploration)
@@ -590,6 +582,5 @@ the image to be analyzed.
 
 
 <br>
-
 
 

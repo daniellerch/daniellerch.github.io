@@ -7,28 +7,18 @@ meta-title: "Entrenamiento de modelos EfficientNet-b0 para Aletheia"
 meta-description: "Artículo acerca del entrenamiento de modelos para Aletheia"
 meta-keywords: "esteganografía, estegoanálisis, imágenes, DCI"
 lang-suffix: "-es"
-comments: true
+comments: false
 ---
 
 <center style='margin-bottom:30px'>Aletheia <a href='https://github.com/daniellerch/aletheia/tree/v0.3'>v0.3</a></center>
+
+> Este artículo se refiere a Aletheia v0.3. Los nombres de comandos y las salidas pueden variar en versiones más recientes.
 
 > En este artículo vamos a ver cómo usar los comandos que ofrece 
 > [Aletheia](https://github.com/daniellerch/aletheia) para entrenar modelos
 > EfficientNet-b0
 
-
-
-<style>
-    [id]::before {
-        content: '';
-        display: block;
-        height:      70px;
-        margin-top: -70px;
-        visibility: hidden;
-    }
-</style>
-
-<div class='menu' style='margin-top:50px'></div>
+<div class='menu'></div>
 
 ## Contenido
 
@@ -95,7 +85,7 @@ aleatorio incrustado.
 Si queremos preparar modelos DCI, necesitaremos también crear imagenes con
 una doble inserción. Es decir, imágenes en las que se ha incrustado dos 
 mensajes. Estas imágenes son necesarias para los modelos DCI, que se usan
-para detectar casos de [CSM](/stego/intro/faq-es#qué-es-el-cover-source-mismatch).
+para detectar casos de [CSM](/stego/intro/faq-es/#qué-es-el-cover-source-mismatch).
 
 Para ello, necesitarems una segunda incrustación sobre las imágenes que
 ya tienen una incrustación:
@@ -216,7 +206,7 @@ inconsistencias en la clasificación, lo que permite predecir el porcentage
 de aciertos que tendrá el modelo A para un determinado conjunto de imágenes
 con características estadísticas similares. Es decir, permite saber si 
 un modelo es apropiado para la predicción de un conjunto de imágenes, o si
-no lo es, debido al problema [CSM](/stego/intro/faq-es#qué-es-el-cover-source-mismatch).
+no lo es, debido al problema [CSM](/stego/intro/faq-es/#qué-es-el-cover-source-mismatch).
 
 
 Podemos entrenar un modelo de tipo A con el siguiente comando, usando el
@@ -422,6 +412,4 @@ de prueba son del 66.5%%, muy cercano a la predicción hecha por DCI.
 
 Las predicciones DCI están automatizadas usando los modelos proporcionados
 por Aletheia usando el [comando "dci"](/stego/aletheia/v03/intro-es/#herramientas-automatizadas).
-
-
 

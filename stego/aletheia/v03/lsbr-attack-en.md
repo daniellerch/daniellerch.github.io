@@ -7,26 +7,18 @@ meta-title: "Practical attack on LSB replacement: OpenStego and OpenPuff"
 meta-description: "Blog post about the detection of images embedded using LSB replacement (OpenStego and OpenPufF), using the Aletheia steganalysis tool."
 meta-keywords: "steganography, steganalysis, images"
 lang-suffix: "-en"
-comments: true
+comments: false
 ---
 
 <center style='margin-bottom:30px'>Aletheia <a href='https://github.com/daniellerch/aletheia/tree/v0.3'>v0.3</a></center>
+
+> This article refers to Aletheia v0.3. Command names and outputs may differ in newer versions.
 
 > In this article we are going to talk about how to detect tools that use the LSB replacement
 or LSB replacement technique in uncompressed images. To do this, we are going to use the 
 steganalysis tool [Aletheia](https://github.com/daniellerch/aletheia).
 
-<style>
-    [id]::before {
-        content: '';
-        display: block;
-        height:      70px;
-        margin-top: -70px;
-        visibility: hidden;
-    }
-</style>
-
-<div class='menu' style='margin-top:50px'></div>
+<div class='menu'></div>
 
 1. [How LSB replacement works](#how-lsb-replacement-works)
 2. [OpenStego](#openstego)
@@ -332,7 +324,6 @@ and we want to hide the byte **01000001** corresponding to the letter 'A', we ca
 | 01010100     | 01111101          | 01111101          |
 
 As can be seen from the example, the fundamental difference between LSB replacement and LSB matching is that the latter produces carry while the former does not. In fact, LSB replacement never adds one to an odd value and never subtracts one from an even value, producing the anomaly exploited by structural detection methods.
-
 
 
 

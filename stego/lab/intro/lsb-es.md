@@ -2,7 +2,7 @@
 layout: page
 title: "Esteganografía LSB en imágenes y audio"
 subtitle: "" 
-noindex: false
+noindex: true
 meta-title: "Esteganografía LSB en imágenes y audio"
 meta-description: "Artículo acerca del uso de esteganografía incrustando información en el LSB"
 meta-keywords: "esteganografía, estegoanálisis, imágenes"
@@ -14,19 +14,7 @@ sitemap: false
 > En este artículo vamos a ver cómo incrustar información en imágenes y
 > en audio usando el bit menos significativo (LSB) de cada byte. 
 
-
-
-<style>
-    [id]::before {
-        content: '';
-        display: block;
-        height:      70px;
-        margin-top: -70px;
-        visibility: hidden;
-    }
-</style>
-
-<div class='menu' style='margin-top:50px'></div>
+<div class='menu'></div>
 
 ## Contenido
 
@@ -377,7 +365,7 @@ Existen toda una familia de ataques dedicados a explotar esta anomalía
 estadística introducida por el LSB *replacement*. Estos ataques se conocen como
 **ataques estructurales** y pueden ser explotados con herramientas de 
 estegoanálisis como [Aletheia](https://github.com/daniellerch/aletheia). 
-En [Ataque práctico a esquemas LSB replacement](/stego/aletheia/lsbr-attack-es/) 
+En [Ataque práctico a esquemas LSB replacement](/stego/aletheia/v03/lsbr-attack-es/)
 se explica como usar esta herramienta para detectar este tipo de esquemas de 
 esteganografía, usados por muchas herramientas populares como 
 [OpenStego](https://www.openstego.com/) y 
@@ -409,8 +397,8 @@ modificación. Nuestra eficiencia sería en este caso de 3.429.
 Existen muchas familias de códigos que nos permiten realizar este tipo de
 incrustaciones eficientes. Estos temas se tratan con cierto detalle en
 los siguientes artículos:
-- [Códigos de Hamming binarios en esteganografía](/stego/lab/codes/binary-hamming-es/).
-- [Códigos de Hamming ternarios en esteganografía](/stego/lab/codes/ternary-hamming-es/).
+- [Códigos de Hamming binarios en esteganografía](/stego/codes/binary-hamming-es/).
+- [Códigos de Hamming ternarios en esteganografía](/stego/codes/ternary-hamming-es/).
 
 
 
@@ -858,10 +846,6 @@ Hello World¡GhÓ
 
 Igual que en los casos anteriores, podemos ver algunos caracteres extraños al 
 final de la cadena extraída, debido a que hemos extraído bits que no se usan.
-
-
-
-
 
 
 

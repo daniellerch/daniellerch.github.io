@@ -8,7 +8,7 @@ meta-title: "Comparativa de herramientas de esteganografía en imágenes"
 meta-description: "Artículo en el que se comparan diferentes herramientas de esteganografía en imágenes para ver cuáles son más difíciles de detectar."
 meta-keywords: "esteganografía, estegoanálisis, imágenes"
 lang-suffix: "-es"
-comments: true
+comments: false
 ---
 
 > En este artículo vamos a ver una comparativa de herramientas de esteganografía
@@ -16,17 +16,11 @@ comments: true
 > [Aletheia](https://github.com/daniellerch/aletheia) para ver qué herramientas
 > son más difíciles de detectar.
 
-<style>
-    [id]::before {
-        content: '';
-        display: block;
-        height:      70px;
-        margin-top: -70px;
-        visibility: hidden;
-    }
-</style>
+Para contexto sobre formatos, payload y dominios de incrustación, consulta
+[esteganografía en imágenes](/image-steganography-es/). Para la parte de
+detección, consulta [estegoanálisis en imágenes](/image-steganalysis-es/).
 
-<div class='menu' style='margin-top:50px'></div>
+<div class='menu'></div>
 
 1. [Gráfica comparativa](#gráfica-comparativa)
 2. [Descripción del experimento](#descripcción del experimento)
@@ -95,7 +89,7 @@ el tamaño del mensaje es del 40% del total de coeficientes DCT que no son cero.
 ### LSB replacement (OpenStego, OpenPuff)
 
 La técnica de inserción de datos 
-[LSB *replacement*](/stego/lab/intro/lsb-es/#incrustación-de-la-información-con-lsb-replacement)
+[LSB *replacement*](/stego/intro/lsb-es/#incrustación-de-la-información-con-lsb-replacement)
 es, sin duda, la técnica más popular para incrustar datos en imágenes y audio.
 Esta técnica es utilizada por las muchas herramientas de esteganografía
 en imágenes, algunas muy populares, como [OpenStego](https://www.openstego.com/) 
@@ -105,7 +99,7 @@ En la gráfica podemos ver dos líneas para esta técnica. Una de ellas, etiquet
 como "SPA", indica los resultados de realizar un ataque SPA o Sample Pair
 Analysis. La otra usa un modelo de *deep learning*. Cabe destacar que la
 técnica LSB replacement introduce [anomalías estadísticas que la hacen
-especialmente vulnerable](/stego/lab/intro/lsb-es/#los-peligros-del-lsb-replacement),
+especialmente vulnerable](/stego/intro/lsb-es/#los-peligros-del-lsb-replacement),
 usando los conocidos como "métodos estructurales". Uno de estos métodos es el
 ataque SPA. Si bien los resultados que vemos en la gráfica para el caso SPA
 no son de los peores, es importante tener en cuenta que los métodos estructurales
@@ -127,7 +121,7 @@ superada por SteganoGAN.
 ### LSB matching
 
 La técnica de inserción de datos 
-[LSB *matching*](/stego/lab/intro/lsb-es/#incrustación-de-la-información-con-lsb-matching)
+[LSB *matching*](/stego/intro/lsb-es/#incrustación-de-la-información-con-lsb-matching)
 es muy similar al LSB *replacement*. La única diferencia es que, en lugar
 de sustituir el bit menos significativo, cambiamos su valor sumando uno 
 o restando uno al valor del byte. De esta manera, conseguimos el mismo 
@@ -174,8 +168,8 @@ recomienda el uso de SteganoGAN.
 HStego es una herramienta para ocultar datos en imágenes sin comprimir y 
 en imágenes JPEG. Esta herramienta utiliza algunos de los métodos de esteganografía más 
 avanzados conocidos en la actualidad, junto con un límite superior en la 
-cantidad de datos que se pueden ocultar para que las herramientas de 
-esteganografía modernas no puedan detectarlos de manera confiable.
+cantidad de datos que se pueden ocultar para reducir la detectabilidad en los
+escenarios soportados; esto no debe leerse como una garantía de indetectabilidad.
 
 Sin embargo, en este análisis no se ha usado el límite en la cantidad de
 información para poder comparar HStego con las otras herramientas, a medida
@@ -222,10 +216,9 @@ gráfica, ofrece resultados mucho mejores que los de F5 y Outguess.
 
 Como ya se ha mencionado anteriormente, HStego es una 
 herramienta para ocultar datos en imágenes sin comprimir y en imágenes 
-JPEG. Esta herramienta utiliza algunos de los métodos de esteganografía más 
-avanzados conocidos en la actualidad, junto con un límite superior en la 
-cantidad de datos que se pueden ocultar para que las herramientas de 
-esteganografía modernas no puedan detectarlos de manera confiable.
+JPEG. Esta herramienta utiliza métodos modernos de esteganografía adaptativa
+y un límite de carga orientado a reducir la detectabilidad en los escenarios
+soportados; esto no debe interpretarse como una garantía de indetectabilidad.
 
 En este análisis no se ha usado el límite en la cantidad de
 información para poder comparar HStego con las otras herramientas, a medida
@@ -233,10 +226,6 @@ que varía el *payload*.
 
 En la gráfica se presentan dos versiones diferentes de HStego, la 0.3 y la
 0.4. La versión 0.4 introduce diferentes mejoras que la hacen más difícil de
-detectar.
-
-
-
-
+detectar en el escenario evaluado.
 
 

@@ -2,19 +2,15 @@
 layout: page
 title: Blog
 subtitle: "" 
-noindex: false
+noindex: true
 meta-title: "Blog"
 meta-description: "Artículos sobre esteganografía y estegoanálisis"
 lang-suffix: "-es"
+canonical: "/resources-es/"
+sitemap: false
 ---
 
 <style>
-    [id]::before {
-        content: '';
-        display: block;
-        height:      70px;
-        margin-top: -70px;
-    }
    .todo {
         display: none;
    }
@@ -36,7 +32,7 @@ lang-suffix: "-es"
 ### Introducción:
 - [Preguntas frecuentes sobre esteganografía](/stego/intro/faq-es/).
 - [Herramientas de esteganografía](/stego/intro/tools-es/).
-- [Comparativa de herramientas de esteganografía en imágenes](/stego/aletheia/tool-comparison-es/).
+- [Comparativa de herramientas de esteganografía en imágenes](/stego/aletheia/v03/tool-comparison-es/).
 - [Esteganografía en texto con ChatGPT](/stego/text/chatgpt-es/).
 - [Esteganografía LSB en imágenes y audio](/stego/intro/lsb-es/).
 - Esteganografía F5.
@@ -120,6 +116,4 @@ listItems.forEach(function(item) {
     }
 });
 </script>
-
-
 

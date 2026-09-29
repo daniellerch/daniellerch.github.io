@@ -8,7 +8,7 @@ meta-title: "Comparison of Image Steganography Tools"
 meta-description: "Article comparing different steganography tools in images to see which ones are harder to detect."
 meta-keywords: "steganography, stegoanalysis, images"
 lang-suffix: "-en"
-comments: true
+comments: false
 ---
 
 > In this article, we will see a comparison of steganography tools
@@ -16,17 +16,11 @@ comments: true
 > [Aletheia](https://github.com/daniellerch/aletheia) to determine which tools
 > are harder to detect.
 
-<style>
-    [id]::before {
-        content: '';
-        display: block;
-        height:      70px;
-        margin-top: -70px;
-        visibility: hidden;
-    }
-</style>
+For background on formats, payload and embedding domains, see
+[image steganography](/image-steganography-en/). For the detection side, see
+[image steganalysis](/image-steganalysis-en/).
 
-<div class='menu' style='margin-top:50px'></div>
+<div class='menu'></div>
 
 1. [Comparative chart](#comparative-chart)
 2. [Experiment description](#experiment-description)
@@ -90,7 +84,7 @@ message constitutes 40% of the total non-zero DCT coefficients.
 ### LSB replacement (OpenStego, OpenPuff)
 
 The data insertion technique 
-[LSB *replacement*](/stego/lab/intro/lsb-en/#embedding-information-with-lsb-replacement)
+[LSB *replacement*](/stego/intro/lsb-en/#embedding-information-with-lsb-replacement)
 is undoubtedly the most popular technique for embedding data in images and audio.
 Many image steganography tools use this technique, some of which are very popular, such as [OpenStego](https://www.openstego.com/) 
 and [OpenPuff](https://embeddedsw.net/OpenPuff_Steganography_Home.html).
@@ -99,7 +93,7 @@ In the chart, we can see two lines for this technique. One of them, labeled
 as "SPA", shows the results of conducting an SPA or Sample Pair
 Analysis. The other uses a deep learning model. It's worth noting that the
 LSB replacement technique introduces [statistical anomalies that make it
-especially vulnerable](/stego/lab/intro/lsb-en/#the-dangers-of-lsb-replacement),
+especially vulnerable](/stego/intro/lsb-en/#the-dangers-of-lsb-replacement),
 using the so-called "structural methods". One of these methods is the
 SPA attack. Even though the SPA results in the chart aren't the worst, it's important to consider that structural methods
 only require the image being analyzed, unlike deep learning-based methods which need to be trained with an image database. Therefore, deep learning-based methods have a significant drawback: the CSM problem. This problem introduces significant
@@ -115,7 +109,7 @@ learning-based detection, with only SteganoGAN proving easier to detect.
 ### LSB matching
 
 The data insertion technique 
-[LSB *matching*](/stego/lab/intro/lsb-en/#embedding-information-with-lsb-matching)
+[LSB *matching*](/stego/intro/lsb-en/#embedding-information-with-lsb-matching)
 is very similar to LSB replacement. The only difference is that, instead
 of replacing the least significant bit, we change its value by adding one 
 or subtracting one from the byte value. This way, we achieve the same 
@@ -139,7 +133,7 @@ Nevertheless, given the circumstances mentioned, the use of SteganoGAN is curren
 
 ### S-UNIWARD
 
-HStego is a tool for hiding data in uncompressed and JPEG images. This tool uses some of the most advanced steganography methods known today, along with an upper limit on the amount of data that can be hidden so that it cannot be reliably detected by modern steganography tools.
+HStego is a tool for hiding data in uncompressed and JPEG images. This tool uses modern adaptive steganography methods together with a payload limit intended to reduce detectability under supported scenarios; this should not be read as a guarantee of undetectability.
 
 However, in this analysis the limit on the amount of information has not been used to compare HStego with the other tools, as the payload varies.
 
@@ -179,10 +173,8 @@ it offers much better results than those of F5 and Outguess.
 
 ### HStego
 
-As previously discussed, HStego specializes in concealing data within uncompressed and JPEG images. It employs some of the most cutting-edge steganography techniques available today and sets a maximum threshold for data concealment to ensure that contemporary steganalysis tools struggle to detect it consistently.
+As previously discussed, HStego hides data in uncompressed and JPEG images using modern adaptive steganography methods. It also includes a payload limit intended to reduce detectability in supported scenarios, but this should not be interpreted as a guarantee of undetectability.
 
 For this analysis, the data concealment limit hasn't been applied when contrasting HStego with other tools, given that the payload fluctuates.
 
-The chart presents two distinct HStego versions: 0.3 and 0.4. The latter version, 0.4, integrates several enhancements, further bolstering its evasion against detection.
-
-
+The chart presents two distinct HStego versions: 0.3 and 0.4. Version 0.4 integrates several enhancements that make it harder to detect in the evaluated setting.

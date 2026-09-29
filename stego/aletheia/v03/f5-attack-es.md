@@ -8,26 +8,18 @@ meta-title: "Ataque práctico a F5"
 meta-description: "Artículo sobre cómo detectar el esquema de esteganografía para imágenes JPEG conocido como F5, usando la herramienta Aletheia."
 meta-keywords: "esteganografía, estegoanálisis, imágenes"
 lang-suffix: "-es"
-comments: true
+comments: false
 ---
 
 <center style='margin-bottom:30px'>Aletheia <a href='https://github.com/daniellerch/aletheia/tree/v0.3'>v0.3</a></center>
+
+> Este artículo se refiere a Aletheia v0.3. Los nombres de comandos y las salidas pueden variar en versiones más recientes.
 
 > En este artículo vamos a ver cómo detectar el esquema de esteganografía para
 > imágenes JPEG conocido como F5. Para ello, usaremos la herramienta 
 > de estegoanálisis [Aletheia](https://github.com/daniellerch/aletheia).
 
-<style>
-    [id]::before {
-        content: '';
-        display: block;
-        height:      70px;
-        margin-top: -70px;
-        visibility: hidden;
-    }
-</style>
-
-<div class='menu' style='margin-top:50px'></div>
+<div class='menu'></div>
 
 1. [Cómo funcionan F5 y nsF5](#como-funcionan-f5-y-nsF5)
 2. [Exploración inicial](#exploración-inicial)
@@ -576,7 +568,6 @@ que solo necesita la imagen a analizar.
 
 
 <br>
-
 
 
 

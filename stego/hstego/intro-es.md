@@ -7,25 +7,22 @@ meta-title: "Introducción a HStego"
 meta-description: "Artículo introductorio a la herramienta de esteganografía HStego"
 meta-keywords: "esteganografía, imágenes"
 lang-suffix: "-es"
-comments: true
+comments: false
+software_schema:
+  name: "HStego"
+  description: "Herramienta de esteganografía para ocultar información en imágenes bitmap y JPEG usando métodos adaptativos y límites de payload orientados a reducir la detectabilidad."
+  author: "Daniel Lerch Hostalot"
+  applicationCategory: "SecurityApplication"
+  operatingSystem: "Linux, Windows"
+  programmingLanguage: "Python"
+  codeRepository: "https://github.com/daniellerch/hstego"
+  keywords: "esteganografía, HStego, S-UNIWARD, J-UNIWARD, Syndrome Trellis Codes, esteganografía de imágenes"
 ---
 
 > En este artículo vamos a ver cómo incrustar información en imágenes 
 > usando la herramienta HStego.
 
-
-
-<style>
-    [id]::before {
-        content: '';
-        display: block;
-        height:      70px;
-        margin-top: -70px;
-        visibility: hidden;
-    }
-</style>
-
-<div class='menu' style='margin-top:50px'></div>
+<div class='menu'></div>
 
 ## Contenido
 
@@ -50,8 +47,5 @@ xxx
 ![efficiency](/stego/hstego/resources/hstego-1E.png?style=centerme)
 ![efficiency](/stego/hstego/resources/hstego-2E.png?style=centerme)
 ![efficiency](/stego/hstego/resources/hstego-3E.png?style=centerme)
-
-
-
 
 

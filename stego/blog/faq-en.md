@@ -2,7 +2,7 @@
 layout: page
 title: "Steganography FAQ"
 subtitle: ""
-noindex: false
+noindex: true
 meta-title: "Steganography FAQ"
 meta-description: "FAQ about steganography"
 meta-keywords: "steganography, faq, frequently asked questions"
@@ -11,18 +11,7 @@ canonical: "/stego/intro/faq-en/"
 sitemap: false
 ---
 
-
-<style>
-     [id]::before {
-         content: '';
-         display: block;
-         height: 70px;
-         margin-top: -70px;
-         visibility: hidden;
-     }
-</style>
-
-<div class='menu' style='margin-top:50px'></div>
+<div class='menu'></div>
 
 ## Content
 
@@ -76,14 +65,14 @@ an effective technique for hiding information.
 
 For example, consider the following byte that represents a pixel value 
 in a grayscale image: 10010101. If you wanted to hide the bit 
-"0" using the LSB technique, the byte would remain the same since the LSB is already "1". 
-But if you wanted to hide the bit "1", you could change the LSB from "1" to "0", 
+"1" using the LSB technique, the byte would remain the same since the LSB is already "1".
+But if you wanted to hide the bit "0", you could change the LSB from "1" to "0",
 resulting in 10010100. Even though there has been a change, the difference in the pixel's 
 value is minimal and, therefore, hardly noticeable in the image.
 
 There are two common ways to modify the LSB of a value: 
 [LSB replacement](#what-is-lsb-replacement) and 
-[LSB matching](#what-is-lsb-replacement).
+[LSB matching](#what-is-lsb-matching).
 
 
 ## What is LSB replacement?
@@ -194,6 +183,3 @@ values to decrease.
 These anomalies are exploited by a whole family of attacks known as 
 "structural attacks", among which the SPA attack, RS attack, and WS attack 
 stand out.
-
-
-

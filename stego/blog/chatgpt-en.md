@@ -2,7 +2,7 @@
 layout: page
 title: "Text steganography with ChatGPT"
 subtitle: "" 
-noindex: false
+noindex: true
 meta-title: "Text steganography with ChatGPT"
 meta-description: "Article about using ChatGPT to perform text steganography"
 meta-keywords: "steganography, text, ChatGPT"
@@ -16,18 +16,7 @@ sitemap: false
 > In this article we are going to see how to use ChatGPT to perform 
 > steganography on text.
 
-
-<style>
-    [id]::before {
-        content: '';
-        display: block;
-        height:      70px;
-        margin-top: -70px;
-        visibility: hidden;
-    }
-</style>
-
-<div class='menu' style='margin-top:50px'></div>
+<div class='menu'></div>
 
 
 1. [Introduction](#introduction)
@@ -173,7 +162,6 @@ It doesn't even seem possible to detect the use of steganography.
 ## Conclusions
 
 With advanced platforms like ChatGPT, we can now create high-quality text steganography methods. Although there's still a long way to go, especially in terms of increasing capacity, what's been presented is a promising glimpse of what's to come. Without a doubt, text steganography will become a topic of discussion, as it doesn't seem it will be easily detectable.
-
 
 
 

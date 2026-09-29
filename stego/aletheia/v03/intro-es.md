@@ -7,28 +7,31 @@ meta-title: "Introducción al estegoanálisis con Aletheia"
 meta-description: "Artículo acerca del uso básico de la herramienta para estegoanálisis Aletheia"
 meta-keywords: "esteganografía, estegoanálisis, imágenes"
 lang-suffix: "-es"
-comments: true
+comments: false
+software_schema:
+  name: "Aletheia"
+  description: "Herramienta libre de estegoanálisis de imágenes para detectar mensajes ocultos."
+  author: "Daniel Lerch Hostalot"
+  applicationCategory: "SecurityApplication"
+  operatingSystem: "Linux, Windows, macOS"
+  programmingLanguage: "Python"
+  codeRepository: "https://github.com/daniellerch/aletheia"
+  keywords: "esteganografía, estegoanálisis, estegoanálisis de imágenes, detección de mensajes ocultos"
 ---
 
 <center style='margin-bottom:30px'>Aletheia <a href='https://github.com/daniellerch/aletheia/tree/v0.3'>v0.3</a></center>
+
+> Este artículo se refiere a Aletheia v0.3. Los nombres de comandos y las salidas pueden variar en versiones más recientes.
 
 
 > En este artículo vamos a ver cómo usar los comandos que ofrece la herramienta 
 > [Aletheia](https://github.com/daniellerch/aletheia) para el estegoanálisis de imágenes.
 
+Para una visión más general del problema de detección, consulta
+[estegoanálisis en imágenes](/image-steganalysis-es/) y la página complementaria
+sobre [esteganografía en imágenes](/image-steganography-es/).
 
-
-<style>
-    [id]::before {
-        content: '';
-        display: block;
-        height:      70px;
-        margin-top: -70px;
-        visibility: hidden;
-    }
-</style>
-
-<div class='menu' style='margin-top:50px'></div>
+<div class='menu'></div>
 
 ## Contenido
 
@@ -608,11 +611,6 @@ exactamente lo que hace.
 
 El lector puede explorar los comandos restantes, pues son sencillos y siguen la
 dinámica habitual de Aletheia.
-
-
-
-
-
 
 
 

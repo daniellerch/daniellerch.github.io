@@ -2,7 +2,7 @@
 layout: page
 title: "Esteganografía en texto con ChatGPT"
 subtitle: "" 
-noindex: false
+noindex: true
 meta-title: "Esteganografía en texto con ChatGPT"
 meta-description: "Artículo acerca del uso de ChatGPT para realizar esteganografía en texto"
 meta-keywords: "esteganografía, texto, ChatGPT"
@@ -16,17 +16,7 @@ sitemap: false
 > En este artículo vamos a ver cómo usar ChatGPT para realizar esteganografía
 > en texto.
 
-<style>
-    [id]::before {
-        content: '';
-        display: block;
-        height:      70px;
-        margin-top: -70px;
-        visibility: hidden;
-    }
-</style>
-
-<div class='menu' style='margin-top:50px'></div>
+<div class='menu'></div>
 
 1. [Introducción](#introducción)
 2. [ChatGPT y la esteganografía en texto](#chatgpt-y-la-esteganografía-en-texto)
@@ -210,7 +200,6 @@ recorrer, especialmente en cuanto a ampliar la capacidad, lo presentado es
 una muestra prometedora de lo que está por venir. Sin duda, la esteganografía 
 en texto va a dar de qué hablar, pues no parece que vaya a ser fácil de 
 detectar.
-
 
 
 

@@ -7,14 +7,14 @@ meta-title: "Steganography for Python Programmers: References"
 meta-description: "Chapter 'References' from the book 'Steganography for Python Programmers'"
 meta-keywords: "steganography, Python"
 lang-suffix: "-en"
-comments: true
+comments: false
 ---
 
 
 
 
 <center style='margin-bottom:30px'>
-[ &nbsp; <a href='/books-es'>Índice</a> ]
+[ &nbsp; <a href='/resources-en/#online-book-steganography-for-python-programmers'>Index</a> ]
 </center>
 
 
@@ -22,19 +22,12 @@ comments: true
 
 
 <style>
-    [id]::before {
-        content: '';
-        display: block;
-        height:      70px;
-        margin-top: -70px;
-        visibility: hidden;
-    }
-    p{
+p{
         margin: 10px 0px 50px 0px !important;
     }
 </style>
 
-<div class='menu' style='margin-top:50px'></div>
+<div class='menu'></div>
 
 
 
@@ -119,6 +112,5 @@ A. Westfeld y A. Pfitzmann. “Attacks on Steganographic Sys-
 tems”. En: Information Hiding. Ed. por A. Pfitzmann. Berlin,
 Heidelberg: Springer Berlin Heidelberg, 2000, págs. 61-76. isbn:
 978-3-540-46514-0.
-
 
 

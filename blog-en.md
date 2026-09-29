@@ -2,21 +2,16 @@
 layout: page
 title: Blog
 subtitle: "" 
-noindex: false
+noindex: true
 meta-title: "Blog"
 meta-description: "Articles about steganography and steganalysis"
 lang-suffix: "-en"
+canonical: "/resources-en/"
+sitemap: false
 ---
 
 <style>
-    [id]::before {
-        content: '';
-        display: block;
-        height:      70px;
-        margin-top: -70px;
-        visibility: hidden;
-    }
-   li > span {
+li > span {
       display:none;
    }
 </style>
@@ -37,7 +32,7 @@ lang-suffix: "-en"
 ### Introduction:
 - [Steganography FAQ](/stego/intro/faq-en/).
 - [Steganography Tools](/stego/intro/tools-en/).
-- [Comparison of Image Steganography Tools](/stego/aletheia/tool-comparison-en/).
+- [Comparison of Image Steganography Tools](/stego/aletheia/v03/tool-comparison-en/).
 - [Text steganography with ChatGPT](/stego/text/chatgpt-en/).
 - [LSB steganography in images and audio](/stego/intro/lsb-en/).
 
@@ -68,5 +63,4 @@ lang-suffix: "-en"
 
 <hr>
 <br><br>
-
 

@@ -7,28 +7,31 @@ meta-title: "Introduction to steganalysis with Aletheia"
 meta-description: "Blog post about the basic usage of the Aletheia steganalysis tool"
 meta-keywords: "steganography, steganalysis, images"
 lang-suffix: "-en"
-comments: true
+comments: false
+software_schema:
+  name: "Aletheia"
+  description: "Open source image steganalysis toolbox for detecting hidden messages in images."
+  author: "Daniel Lerch Hostalot"
+  applicationCategory: "SecurityApplication"
+  operatingSystem: "Linux, Windows, macOS"
+  programmingLanguage: "Python"
+  codeRepository: "https://github.com/daniellerch/aletheia"
+  keywords: "steganography, steganalysis, image steganalysis, hidden message detection"
 ---
 
 <center style='margin-bottom:30px'>Aletheia <a href='https://github.com/daniellerch/aletheia/tree/v0.3'>v0.3</a></center>
+
+> This article refers to Aletheia v0.3. Command names and outputs may differ in newer versions.
 
 
 > In this article we are going to talk about how to use the commands offered by 
 > the [Aletheia](https://github.com/daniellerch/aletheia) tool for image stegaanalysis.
 
+For a broader overview of the detection problem, see
+[image steganalysis](/image-steganalysis-en/) and the companion page on
+[image steganography](/image-steganography-en/).
 
-
-<style>
-    [id]::before {
-        content: '';
-        display: block;
-        height:      70px;
-        margin-top: -70px;
-        visibility: hidden;
-    }
-</style>
-
-<div class='menu' style='margin-top:50px'></div>
+<div class='menu'></div>
 
 1. [Aletheia commands](#aletheia-commands)
 2. [Automated tools](#automated-tools)
@@ -588,9 +591,3 @@ steganography tool and we do not know exactly what it does.
 
 The reader can explore the remaining commands, as they are simple and work 
 as usual.
-
-
-
-
-
-

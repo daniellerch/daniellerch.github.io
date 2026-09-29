@@ -7,7 +7,7 @@ meta-title: "Steganography Tools"
 meta-description: "List of steganography tools"
 meta-keywords: "steganography, tools"
 lang-suffix: "-en"
-comments: true
+comments: false
 ---
 
 > Here you'll find a list of steganography tools. Before 
@@ -18,14 +18,7 @@ comments: true
 
 
 <style>
-    [id]::before {
-        content: '';
-        display: block;
-        height:      70px;
-        margin-top: -70px;
-        visibility: hidden;
-    }
-    .separator {
+.separator {
         height: 10px;
     } 
     hr {
@@ -33,7 +26,7 @@ comments: true
     }
 </style>
 
-<div class='menu' style='margin-top:50px'></div>
+<div class='menu'></div>
 
 
 ## Steganography in Images
@@ -449,7 +442,7 @@ in multiple formats.
 | **Supported Video Formats** | 3GP, MP4, MPG, VOB |
 | **Other Supported Formats** | FLV, SWF, PDF |
 | **Image Insertion Method** | LSB replacement |
-| **JPEG Image Insertion Method** | Steghide? |
+| **JPEG Image Insertion Method** | Unknown / custom |
 | **Video Insertion Method** | ? |
 | **Other Formats Insertion Method** | ? |
 | **License** | LGPL v3 + Partially closed code |
