@@ -9,6 +9,8 @@ meta-description: "Artículo en el que se comparan diferentes herramientas de es
 meta-keywords: "esteganografía, estegoanálisis, imágenes"
 lang-suffix: "-es"
 comments: false
+canonical: "/stego/aletheia/current/tool-comparison-es/"
+sitemap: false
 ---
 
 > En este artículo vamos a ver una comparativa de herramientas de esteganografía

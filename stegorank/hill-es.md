@@ -33,7 +33,7 @@ HILL es un método de esteganografía adaptativa en dominio espacial para imáge
 
 HILL fue usado por las versiones de HStego anteriores a la 0.4 para imágenes sin comprimir. Esto debe leerse como un método implementado por esa versión de la herramienta, no como un algoritmo independiente llamado “HStego 0.3”.
 
-Para los experimentos de detectabilidad, StegoRank también se apoya en el [simulador de HILL incluido en Aletheia](/stego/aletheia/v03/intro-es/#simulators). También existe una [implementación de investigación de HILL en StegoLab](https://github.com/daniellerch/stegolab/tree/master/HILL).
+Para los experimentos de detectabilidad, StegoRank también se apoya en el [simulador de HILL incluido en Aletheia](/stego/aletheia/current/intro-es/#simulators). También existe una [implementación de investigación de HILL en StegoLab](https://github.com/daniellerch/stegolab/tree/master/HILL).
 
 ## Resultados de detectabilidad
 
@@ -49,5 +49,5 @@ Los resultados basados en simuladores deben interpretarse como resultados a nive
 
 - [Artículo principal de StegoRank](/stegorank-es/)
 - [StegoLab](/stegolab-es/)
-- [Aletheia](/stego/aletheia/v03/intro-es/)
+- [Aletheia](/stego/aletheia/current/intro-es/)
 - [Listado de herramientas de esteganografía](/stego/intro/tools-es/)

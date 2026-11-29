@@ -53,5 +53,5 @@ This is a broad family rather than a single algorithm. Detectability depends on 
 
 - [StegoRank main article](/stegorank-en/)
 - [StegoLab](/stegolab-en/)
-- [Aletheia](/stego/aletheia/v03/intro-en/)
+- [Aletheia](/stego/aletheia/current/intro-en/)
 - [Steganography tools list](/stego/intro/tools-en/)

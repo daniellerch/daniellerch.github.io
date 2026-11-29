@@ -9,6 +9,8 @@ meta-description: "Article comparing different steganography tools in images to 
 meta-keywords: "steganography, stegoanalysis, images"
 lang-suffix: "-en"
 comments: false
+canonical: "/stego/aletheia/current/tool-comparison-en/"
+sitemap: false
 ---
 
 > In this article, we will see a comparison of steganography tools

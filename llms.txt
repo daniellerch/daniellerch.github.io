@@ -26,7 +26,7 @@ Daniel Lerch's website focuses on image steganography, steganalysis, digital wat
 
 ## Tools and Projects
 
-- Aletheia: https://daniellerch.me/stego/aletheia/v03/intro-en/
+- Aletheia: https://daniellerch.me/stego/aletheia/current/intro-en/
   Open source image steganalysis toolbox for detecting hidden messages in images.
 - HStego: https://github.com/daniellerch/hstego
   Hard-to-detect image steganography tool for bitmap and JPEG images.
@@ -40,19 +40,19 @@ Daniel Lerch's website focuses on image steganography, steganalysis, digital wat
 - Steganography FAQ: https://daniellerch.me/stego/intro/faq-en/
 - Steganography tools: https://daniellerch.me/stego/intro/tools-en/
 - LSB steganography in images and audio: https://daniellerch.me/stego/intro/lsb-en/
-- Introduction to steganalysis with Aletheia: https://daniellerch.me/stego/aletheia/v03/intro-en/
-- Identifying the steganographic scheme: https://daniellerch.me/stego/aletheia/v03/identify-en/
-- Practical attack on Steghide: https://daniellerch.me/stego/aletheia/v03/steghide-attack-en/
-- Practical attack on F5: https://daniellerch.me/stego/aletheia/v03/f5-attack-en/
-- Practical attack on LSB replacement: https://daniellerch.me/stego/aletheia/v03/lsbr-attack-en/
-- Training models for Aletheia: https://daniellerch.me/stego/aletheia/v03/training-en/
+- Introduction to steganalysis with Aletheia: https://daniellerch.me/stego/aletheia/current/intro-en/
+- Identifying the steganographic scheme: https://daniellerch.me/stego/aletheia/current/identify-en/
+- Practical attack on Steghide: https://daniellerch.me/stego/aletheia/current/steghide-attack-en/
+- Practical attack on F5: https://daniellerch.me/stego/aletheia/current/f5-attack-en/
+- Practical attack on LSB replacement: https://daniellerch.me/stego/aletheia/current/lsbr-attack-en/
+- Training models for Aletheia: https://daniellerch.me/stego/aletheia/current/training-en/
 
 ## Spanish Pages
 
 - Recursos: https://daniellerch.me/resources-es/
 - Preguntas frecuentes sobre esteganografía: https://daniellerch.me/stego/intro/faq-es/
 - Herramientas de esteganografía: https://daniellerch.me/stego/intro/tools-es/
-- Introducción al estegoanálisis con Aletheia: https://daniellerch.me/stego/aletheia/v03/intro-es/
+- Introducción al estegoanálisis con Aletheia: https://daniellerch.me/stego/aletheia/current/intro-es/
 - StegoRank: https://daniellerch.me/stegorank-es/
 - StegoLab: https://daniellerch.me/stegolab-es/
 

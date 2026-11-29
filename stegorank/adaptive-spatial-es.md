@@ -59,5 +59,5 @@ La comparativa actual está ligada a versiones concretas de HStego, cargas, dete
 
 - [Artículo principal de StegoRank](/stegorank-es/)
 - [StegoLab](/stegolab-es/)
-- [Aletheia](/stego/aletheia/v03/intro-es/)
+- [Aletheia](/stego/aletheia/current/intro-es/)
 - [Listado de herramientas de esteganografía](/stego/intro/tools-es/)

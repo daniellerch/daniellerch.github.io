@@ -8,6 +8,8 @@ meta-description: "Artículo acerca del usode la herramienta Aletheia para la re
 meta-keywords: "esteganografía, estegoanálisis, imágenes, stego-puzzles"
 lang-suffix: "-es"
 comments: false
+canonical: "/stego/aletheia/current/stego-puzzles-es/"
+sitemap: false
 ---
 
 <center style='margin-bottom:30px'>Aletheia <a href='https://github.com/daniellerch/aletheia/tree/v0.3'>v0.3</a></center>

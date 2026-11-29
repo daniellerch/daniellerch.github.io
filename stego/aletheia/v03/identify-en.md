@@ -8,6 +8,8 @@ meta-description: "Blog post about the identification of the steganography schem
 meta-keywords: "steganography, steganalysis, images"
 lang-suffix: "-en"
 comments: false
+canonical: "/stego/aletheia/current/identify-en/"
+sitemap: false
 ---
 
 <center style='margin-bottom:30px'>Aletheia <a href='https://github.com/daniellerch/aletheia/tree/v0.3'>v0.3</a></center>

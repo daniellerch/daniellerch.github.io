@@ -156,17 +156,17 @@ The comparison is organized around the underlying embedding techniques, because 
 The charts below are the quickest way to read the current comparison. They show how detectable different image steganography techniques and tools are under the evaluated conditions.
 
 <div class="stegorank-figure">
-  <img src="/stego/aletheia/v03/resources/tool_comparison.png" alt="Comparison of steganography methods in uncompressed images">
+  <img src="/stego/aletheia/current/resources/tool_comparison.png" alt="Comparison of steganography methods in uncompressed images">
   <div class="caption">Comparison of steganography in uncompressed images such as PNG, TIF, and BMP.</div>
 </div>
 
 <div class="stegorank-figure">
-  <img src="/stego/aletheia/v03/resources/tool_comparison_jpeg.png" alt="Comparison of steganography methods in JPEG">
+  <img src="/stego/aletheia/current/resources/tool_comparison_jpeg.png" alt="Comparison of steganography methods in JPEG">
   <div class="caption">Comparison of steganography in JPEG.</div>
 </div>
 
 <div class="stegorank-figure">
-  <img src="/stego/aletheia/v03/resources/stable_diffusion_side_informed.png" alt="Comparison of conventional and side-informed steganography in Stable Diffusion images">
+  <img src="/stego/aletheia/current/resources/stable_diffusion_side_informed.png" alt="Comparison of conventional and side-informed steganography in Stable Diffusion images">
   <div class="caption">Comparison of steganography methods evaluated on Stable Diffusion generated images. HILL, UNIWARD, SI-HILL and SI-UNIWARD accuracy is averaged over EfficientNet-B0 and SRNet; the generative Stable Diffusion point is shown at 0.02 bpp with chance-level detection.</div>
 </div>
 

@@ -58,5 +58,5 @@ La comparativa disponible depende de la colección de imágenes, las cargas eval
 
 - [Artículo principal de StegoRank](/stegorank-es/)
 - [StegoLab](/stegolab-es/)
-- [Aletheia](/stego/aletheia/v03/intro-es/)
+- [Aletheia](/stego/aletheia/current/intro-es/)
 - [Listado de herramientas de esteganografía](/stego/intro/tools-es/)

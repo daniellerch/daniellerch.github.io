@@ -32,7 +32,7 @@ J-UNIWARD is an adaptive JPEG-domain steganography method. It assigns costs to c
 
 J-UNIWARD was used by HStego versions prior to 0.4 for JPEG images. This should be read as a method implemented by that tool version, not as a separate algorithm named “HStego 0.3”.
 
-For detectability experiments, StegoRank also relies on the [J-UNIWARD simulator included in Aletheia](/stego/aletheia/v03/intro-en/#simulators). A separate [J-UNIWARD research implementation is available in StegoLab](https://github.com/daniellerch/stegolab/tree/master/J-UNIWARD).
+For detectability experiments, StegoRank also relies on the [J-UNIWARD simulator included in Aletheia](/stego/aletheia/current/intro-en/#simulators). A separate [J-UNIWARD research implementation is available in StegoLab](https://github.com/daniellerch/stegolab/tree/master/J-UNIWARD).
 
 ## Detectability results
 
@@ -48,5 +48,5 @@ Simulator-based results should be interpreted as method-level results. Embedding
 
 - [StegoRank main article](/stegorank-en/)
 - [StegoLab](/stegolab-en/)
-- [Aletheia](/stego/aletheia/v03/intro-en/)
+- [Aletheia](/stego/aletheia/current/intro-en/)
 - [Steganography tools list](/stego/intro/tools-en/)

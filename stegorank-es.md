@@ -156,17 +156,17 @@ La comparación se organiza alrededor de las técnicas de incrustación subyacen
 Las gráficas siguientes son la forma más rápida de leer la comparativa actual. Muestran cómo de detectables son distintas técnicas y herramientas de esteganografía en imágenes bajo las condiciones evaluadas.
 
 <div class="stegorank-figure">
-  <img src="/stego/aletheia/v03/resources/tool_comparison.png" alt="Comparativa de métodos de esteganografía en imágenes sin comprimir">
+  <img src="/stego/aletheia/current/resources/tool_comparison.png" alt="Comparativa de métodos de esteganografía en imágenes sin comprimir">
   <div class="caption">Comparativa de esteganografía en imágenes sin comprimir, como PNG, TIF o BMP.</div>
 </div>
 
 <div class="stegorank-figure">
-  <img src="/stego/aletheia/v03/resources/tool_comparison_jpeg.png" alt="Comparativa de métodos de esteganografía en imágenes JPEG">
+  <img src="/stego/aletheia/current/resources/tool_comparison_jpeg.png" alt="Comparativa de métodos de esteganografía en imágenes JPEG">
   <div class="caption">Comparativa de esteganografía en imágenes JPEG.</div>
 </div>
 
 <div class="stegorank-figure">
-  <img src="/stego/aletheia/v03/resources/stable_diffusion_side_informed.png" alt="Comparativa de esteganografía convencional y side-informed en imágenes de Stable Diffusion">
+  <img src="/stego/aletheia/current/resources/stable_diffusion_side_informed.png" alt="Comparativa de esteganografía convencional y side-informed en imágenes de Stable Diffusion">
   <div class="caption">Comparativa de métodos de esteganografía evaluados en imágenes generadas con Stable Diffusion. La accuracy de HILL, UNIWARD, SI-HILL y SI-UNIWARD está promediada entre EfficientNet-B0 y SRNet; el punto generativo con Stable Diffusion se muestra en 0.02 bpp con detección a nivel de azar.</div>
 </div>
 

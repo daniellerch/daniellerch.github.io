@@ -9,6 +9,8 @@ meta-description: "Blog post about the detection of JPEG images embedded with F5
 meta-keywords: "steganography, steganalysis, images"
 lang-suffix: "-en"
 comments: false
+canonical: "/stego/aletheia/current/f5-attack-en/"
+sitemap: false
 ---
 
 <center style='margin-bottom:30px'>Aletheia <a href='https://github.com/daniellerch/aletheia/tree/v0.3'>v0.3</a></center>

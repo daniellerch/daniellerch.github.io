@@ -155,7 +155,7 @@ la detectabilidad en los escenarios soportados.
 Recursos relacionados:
 
 - [Herramientas de esteganografía](/stego/intro/tools-es/)
-- [Comparación de herramientas de esteganografía en imágenes](/stego/aletheia/v03/tool-comparison-es/)
+- [Comparación de herramientas de esteganografía en imágenes](/stego/aletheia/current/tool-comparison-es/)
 - [Herramientas y código de StegoLab](/stegolab-es/)
 - [Comparativa de esteganografía en imágenes en StegoRank](/stegorank-es/)
 

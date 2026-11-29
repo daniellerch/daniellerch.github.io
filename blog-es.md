@@ -32,7 +32,7 @@ sitemap: false
 ### Introducción:
 - [Preguntas frecuentes sobre esteganografía](/stego/intro/faq-es/).
 - [Herramientas de esteganografía](/stego/intro/tools-es/).
-- [Comparativa de herramientas de esteganografía en imágenes](/stego/aletheia/v03/tool-comparison-es/).
+- [Comparativa de herramientas de esteganografía en imágenes](/stego/aletheia/current/tool-comparison-es/).
 - [Esteganografía en texto con ChatGPT](/stego/text/chatgpt-es/).
 - [Esteganografía LSB en imágenes y audio](/stego/intro/lsb-es/).
 - Esteganografía F5.
@@ -87,13 +87,13 @@ sitemap: false
 <hr style='border:1px solid #ccc'>
 
 ### Estegoanálisis práctico con Aletheia:
-- [Introducción al estegoanálisis con Aletheia](/stego/aletheia/v03/intro-es/).
-- [Cómo identificar el esquema de esteganografía](/stego/aletheia/v03/identify-es/).
-- [Ataque práctico a Steghide](/stego/aletheia/v03/steghide-attack-es/).
-- [Ataque práctico a F5](/stego/aletheia/v03/f5-attack-es/).
-- [Ataque práctico a esquemas LSB replacement: OpenStego y OpenPuff](/stego/aletheia/v03/lsbr-attack-es/).
-- [Resolución de stego-puzzles con Aletheia](/stego/aletheia/v03/stego-puzzles-es/).
-- [Entrenamiento de modelos para Aletheia](/stego/aletheia/v03/training-es/).
+- [Introducción al estegoanálisis con Aletheia](/stego/aletheia/current/intro-es/).
+- [Cómo identificar el esquema de esteganografía](/stego/aletheia/current/identify-es/).
+- [Ataque práctico a Steghide](/stego/aletheia/current/steghide-attack-es/).
+- [Ataque práctico a F5](/stego/aletheia/current/f5-attack-es/).
+- [Ataque práctico a esquemas LSB replacement: OpenStego y OpenPuff](/stego/aletheia/current/lsbr-attack-es/).
+- [Resolución de stego-puzzles con Aletheia](/stego/aletheia/current/stego-puzzles-es/).
+- [Entrenamiento de modelos para Aletheia](/stego/aletheia/current/training-es/).
 - Comparación de funciones de coste para esteganografía en imágenes.
 
 <h3 class='todo'>Ataques teóricos:</h3>

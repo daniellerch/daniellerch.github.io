@@ -33,7 +33,7 @@ S-UNIWARD is an adaptive spatial-domain steganography method for uncompressed im
 
 S-UNIWARD is used by HStego >= 0.4 for uncompressed images. This should be read as a method implemented by those tool versions, not as a separate algorithm named “HStego”.
 
-For detectability experiments, StegoRank also relies on the [S-UNIWARD simulator included in Aletheia](/stego/aletheia/v03/intro-en/#simulators). A separate [S-UNIWARD research implementation is available in StegoLab](https://github.com/daniellerch/stegolab/tree/master/S-UNIWARD).
+For detectability experiments, StegoRank also relies on the [S-UNIWARD simulator included in Aletheia](/stego/aletheia/current/intro-en/#simulators). A separate [S-UNIWARD research implementation is available in StegoLab](https://github.com/daniellerch/stegolab/tree/master/S-UNIWARD).
 
 ## Detectability results
 
@@ -49,5 +49,5 @@ Simulator-based results should be interpreted as method-level results. Embedding
 
 - [StegoRank main article](/stegorank-en/)
 - [StegoLab](/stegolab-en/)
-- [Aletheia](/stego/aletheia/v03/intro-en/)
+- [Aletheia](/stego/aletheia/current/intro-en/)
 - [Steganography tools list](/stego/intro/tools-en/)

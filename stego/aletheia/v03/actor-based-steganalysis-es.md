@@ -9,6 +9,8 @@ meta-description: "Artículo en el que se muestra cómo realizar estegoanálisis
 meta-keywords: "esteganografía, estegoanálisis, imágenes, CSM"
 lang-suffix: "-es"
 comments: false
+canonical: "/stego/aletheia/current/actor-based-steganalysis-es/"
+sitemap: false
 ---
 
 > En este artículo vamos a ver cómo realizar estegoanálisis de 

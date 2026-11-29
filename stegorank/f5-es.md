@@ -44,5 +44,5 @@ En la comparativa actual de StegoRank, F5 debe interpretarse dentro del grupo de
 
 - [Artículo principal de StegoRank](/stegorank-es/)
 - [StegoLab](/stegolab-es/)
-- [Aletheia](/stego/aletheia/v03/intro-es/)
+- [Aletheia](/stego/aletheia/current/intro-es/)
 - [Listado de herramientas de esteganografía](/stego/intro/tools-es/)

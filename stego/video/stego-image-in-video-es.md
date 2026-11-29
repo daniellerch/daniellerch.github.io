@@ -613,4 +613,4 @@ coeficientes de los que depende el mensaje, la extracción puede fallar.
 - [Esteganografía en imágenes raster sin pérdida](/stego/books/stegopython/bitmapimages-es/).
 - [Esteganografía en imágenes JPEG](/stego/books/stegopython/jpegimages-es/).
 - [Esteganografía en vídeo](/stego/books/stegopython/video-es/).
-- [Comparativa de herramientas de esteganografía en imágenes](/stego/aletheia/v03/tool-comparison-es/).
+- [Comparativa de herramientas de esteganografía en imágenes](/stego/aletheia/current/tool-comparison-es/).

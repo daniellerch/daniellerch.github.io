@@ -69,5 +69,5 @@ The results do not fully answer the broader question of detecting hidden message
 
 - [StegoRank main article](/stegorank-en/)
 - [StegoLab](/stegolab-en/)
-- [Aletheia](/stego/aletheia/v03/intro-en/)
+- [Aletheia](/stego/aletheia/current/intro-en/)
 - [Steganography tools list](/stego/intro/tools-en/)

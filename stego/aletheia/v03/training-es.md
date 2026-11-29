@@ -8,6 +8,8 @@ meta-description: "Artículo acerca del entrenamiento de modelos para Aletheia"
 meta-keywords: "esteganografía, estegoanálisis, imágenes, DCI"
 lang-suffix: "-es"
 comments: false
+canonical: "/stego/aletheia/current/training-es/"
+sitemap: false
 ---
 
 <center style='margin-bottom:30px'>Aletheia <a href='https://github.com/daniellerch/aletheia/tree/v0.3'>v0.3</a></center>

@@ -8,6 +8,8 @@ meta-description: "Blog post about the detection of images embedded using LSB re
 meta-keywords: "steganography, steganalysis, images"
 lang-suffix: "-en"
 comments: false
+canonical: "/stego/aletheia/current/lsbr-attack-en/"
+sitemap: false
 ---
 
 <center style='margin-bottom:30px'>Aletheia <a href='https://github.com/daniellerch/aletheia/tree/v0.3'>v0.3</a></center>

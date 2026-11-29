@@ -60,14 +60,14 @@ schema_type: "Article"
 **[Aletheia](https://github.com/daniellerch/aletheia)** es una herramienta libre de estegoanálisis para la detección de mensajes ocultos en imágenes. Para alcanzar sus objetivos, Aletheia usa técnicas de *machine learning* del estado del arte. Es capaz de detectar diferentes métodos de esteganografía, como por ejemplo F5, Steghide, métodos basdos en sustitución del LSB, LSB *matching* y métodos adaptativos.
 
 **Artículos sobre estegoanálisis práctico con Aletheia:**
-- [Introducción al estegoanálisis con Aletheia.](/stego/aletheia/v03/intro-es/)
-- [Cómo identificar el esquema de esteganografía.](/stego/aletheia/v03/identify-es/)
-- [Ataque práctico a Steghide.](/stego/aletheia/v03/steghide-attack-es/)
-- [Ataque práctico a F5.](/stego/aletheia/v03/f5-attack-es/)
-- [Ataque práctico a esquemas LSB replacement: OpenStego y OpenPuff.](/stego/aletheia/v03/lsbr-attack-es/)
-- [Resolución de stego-puzzles con Aletheia](/stego/aletheia/v03/stego-puzzles-es/).
-- [Comparativa de herramientas de esteganografía en imágenes.](/stego/aletheia/v03/tool-comparison-es/)
-- [Entrenamiento de modelos para Aletheia](/stego/aletheia/v03/training-es/).
+- [Introducción al estegoanálisis con Aletheia.](/stego/aletheia/current/intro-es/)
+- [Cómo identificar el esquema de esteganografía.](/stego/aletheia/current/identify-es/)
+- [Ataque práctico a Steghide.](/stego/aletheia/current/steghide-attack-es/)
+- [Ataque práctico a F5.](/stego/aletheia/current/f5-attack-es/)
+- [Ataque práctico a esquemas LSB replacement: OpenStego y OpenPuff.](/stego/aletheia/current/lsbr-attack-es/)
+- [Resolución de stego-puzzles con Aletheia](/stego/aletheia/current/stego-puzzles-es/).
+- [Comparativa de herramientas de esteganografía en imágenes.](/stego/aletheia/current/tool-comparison-es/)
+- [Entrenamiento de modelos para Aletheia](/stego/aletheia/current/training-es/).
 
 
 <div style='margin-top:40px'></div>

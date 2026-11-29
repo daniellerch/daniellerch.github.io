@@ -40,5 +40,5 @@ In the evaluated setting, Steghide is less detectable than Outguess and F5, but 
 
 - [StegoRank main article](/stegorank-en/)
 - [StegoLab](/stegolab-en/)
-- [Aletheia](/stego/aletheia/v03/intro-en/)
+- [Aletheia](/stego/aletheia/current/intro-en/)
 - [Steganography tools list](/stego/intro/tools-en/)

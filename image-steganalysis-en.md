@@ -87,7 +87,7 @@ least significant bits of pixel samples.
 Simple LSB replacement creates a parity effect: modified even values become odd,
 and modified odd values become even. This disturbs statistical relationships
 between pairs of values and can be detected by specialized attacks. Practical
-examples include [LSB replacement steganalysis with Aletheia](/stego/aletheia/v03/lsbr-attack-en/).
+examples include [LSB replacement steganalysis with Aletheia](/stego/aletheia/current/lsbr-attack-en/).
 
 LSB matching and adaptive spatial methods are harder to detect with simple
 parity tests, so stronger detectors usually analyze residuals, neighboring
@@ -103,8 +103,8 @@ miss important evidence.
 
 Older JPEG steganography methods such as F5 and Steghide can often be detected
 with targeted attacks or tool-specific analysis. See the practical Aletheia
-guides for [F5 steganalysis](/stego/aletheia/v03/f5-attack-en/) and
-[Steghide steganalysis](/stego/aletheia/v03/steghide-attack-en/).
+guides for [F5 steganalysis](/stego/aletheia/current/f5-attack-en/) and
+[Steghide steganalysis](/stego/aletheia/current/steghide-attack-en/).
 
 Modern JPEG steganalysis often uses features extracted from DCT coefficients,
 calibration, residual models, or neural networks. These detectors are sensitive
@@ -136,13 +136,13 @@ specific model, not as universal proof.
 [Aletheia](https://github.com/daniellerch/aletheia) is an open source image
 steganalysis tool for detecting hidden messages in images. It includes commands
 and models for several common steganography families. The practical guide
-[image steganalysis with Aletheia](/stego/aletheia/v03/intro-en/) is a good
+[image steganalysis with Aletheia](/stego/aletheia/current/intro-en/) is a good
 entry point.
 
 Useful related resources:
 
-- [Identifying the steganographic scheme with Aletheia](/stego/aletheia/v03/identify-en/)
-- [Comparison of image steganography tools](/stego/aletheia/v03/tool-comparison-en/)
+- [Identifying the steganographic scheme with Aletheia](/stego/aletheia/current/identify-en/)
+- [Comparison of image steganography tools](/stego/aletheia/current/tool-comparison-en/)
 - [StegoRank image steganography detectability comparison](/stegorank-en/)
 - [StegoLab tools and research code](/stegolab-en/)
 - [Steganography tools](/stego/intro/tools-en/)

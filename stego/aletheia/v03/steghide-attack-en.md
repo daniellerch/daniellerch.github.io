@@ -9,6 +9,8 @@ meta-description: "Blog post about the detection of JPEG images embedded with St
 meta-keywords: "steganography, steganalysis, images"
 lang-suffix: "-en"
 comments: false
+canonical: "/stego/aletheia/current/steghide-attack-en/"
+sitemap: false
 ---
 
 <center style='margin-bottom:30px'>Aletheia <a href='https://github.com/daniellerch/aletheia/tree/v0.3'>v0.3</a></center>

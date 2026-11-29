@@ -90,7 +90,7 @@ que cambia bits menos significativos de las muestras.
 LSB replacement simple crea un efecto de paridad: los valores pares modificados
 pasan a impares, y los impares modificados pasan a pares. Esto altera relaciones
 estadísticas entre pares de valores y puede detectarse con ataques
-especializados. Un ejemplo práctico es el [estegoanálisis de LSB replacement con Aletheia](/stego/aletheia/v03/lsbr-attack-es/).
+especializados. Un ejemplo práctico es el [estegoanálisis de LSB replacement con Aletheia](/stego/aletheia/current/lsbr-attack-es/).
 
 LSB matching y los métodos espaciales adaptativos son más difíciles de detectar
 con pruebas simples de paridad. Por eso, detectores más fuertes analizan
@@ -104,8 +104,8 @@ los píxeles puede ocultar evidencias importantes.
 
 Métodos JPEG antiguos como F5 y Steghide a menudo pueden detectarse con ataques
 específicos o análisis orientado a herramientas. Consulta las guías prácticas de
-Aletheia sobre [estegoanálisis de F5](/stego/aletheia/v03/f5-attack-es/) y
-[estegoanálisis de Steghide](/stego/aletheia/v03/steghide-attack-es/).
+Aletheia sobre [estegoanálisis de F5](/stego/aletheia/current/f5-attack-es/) y
+[estegoanálisis de Steghide](/stego/aletheia/current/steghide-attack-es/).
 
 El estegoanálisis JPEG moderno suele usar características extraídas de
 coeficientes DCT, calibración, modelos residuales o redes neuronales. Estos
@@ -137,13 +137,13 @@ bajo un modelo concreto, no como una prueba universal.
 [Aletheia](https://github.com/daniellerch/aletheia) es una herramienta libre de
 estegoanálisis para detectar mensajes ocultos en imágenes. Incluye comandos y
 modelos para varias familias habituales de esteganografía. La guía práctica
-[estegoanálisis en imágenes con Aletheia](/stego/aletheia/v03/intro-es/) es un
+[estegoanálisis en imágenes con Aletheia](/stego/aletheia/current/intro-es/) es un
 buen punto de entrada.
 
 Recursos relacionados:
 
-- [Identificar el esquema esteganográfico con Aletheia](/stego/aletheia/v03/identify-es/)
-- [Comparación de herramientas de esteganografía en imágenes](/stego/aletheia/v03/tool-comparison-es/)
+- [Identificar el esquema esteganográfico con Aletheia](/stego/aletheia/current/identify-es/)
+- [Comparación de herramientas de esteganografía en imágenes](/stego/aletheia/current/tool-comparison-es/)
 - [Comparativa de detectabilidad en StegoRank](/stegorank-es/)
 - [Herramientas y código de StegoLab](/stegolab-es/)
 - [Herramientas de esteganografía](/stego/intro/tools-es/)

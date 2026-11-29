@@ -17,6 +17,8 @@ software_schema:
   programmingLanguage: "Python"
   codeRepository: "https://github.com/daniellerch/aletheia"
   keywords: "esteganografía, estegoanálisis, estegoanálisis de imágenes, detección de mensajes ocultos"
+canonical: "/stego/aletheia/current/intro-es/"
+sitemap: false
 ---
 
 <center style='margin-bottom:30px'>Aletheia <a href='https://github.com/daniellerch/aletheia/tree/v0.3'>v0.3</a></center>

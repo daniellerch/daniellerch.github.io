@@ -155,7 +155,7 @@ supported scenarios.
 For broader practical context, see:
 
 - [Steganography tools](/stego/intro/tools-en/)
-- [Comparison of image steganography tools](/stego/aletheia/v03/tool-comparison-en/)
+- [Comparison of image steganography tools](/stego/aletheia/current/tool-comparison-en/)
 - [StegoLab tools and research code](/stegolab-en/)
 - [StegoRank image steganography comparison](/stegorank-en/)
 

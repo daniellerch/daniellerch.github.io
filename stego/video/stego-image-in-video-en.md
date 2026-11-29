@@ -600,4 +600,4 @@ coefficients on which the message depends, extraction may fail.
 - [Steganography in lossless raster images](/stego/books/stegopython/bitmapimages-en/).
 - [Steganography in JPEG images](/stego/books/stegopython/jpegimages-en/).
 - [Steganography in video](/stego/books/stegopython/video-en/).
-- [Image steganography tool comparison](/stego/aletheia/v03/tool-comparison-en/).
+- [Image steganography tool comparison](/stego/aletheia/current/tool-comparison-en/).

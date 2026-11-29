@@ -32,7 +32,7 @@ li > span {
 ### Introduction:
 - [Steganography FAQ](/stego/intro/faq-en/).
 - [Steganography Tools](/stego/intro/tools-en/).
-- [Comparison of Image Steganography Tools](/stego/aletheia/v03/tool-comparison-en/).
+- [Comparison of Image Steganography Tools](/stego/aletheia/current/tool-comparison-en/).
 - [Text steganography with ChatGPT](/stego/text/chatgpt-en/).
 - [LSB steganography in images and audio](/stego/intro/lsb-en/).
 
@@ -49,13 +49,13 @@ li > span {
 <hr style='border:1px solid #ccc'>
 
 ### Practical steganalysis with Aletheia:
-- [Introduction to steganalysis using Aletheia](/stego/aletheia/v03/intro-en/).
-- [Identifying the steganographic scheme](/stego/aletheia/v03/identify-en/).
-- [Practical attack on Steghide](/stego/aletheia/v03/steghide-attack-en/).
-- [Practical attack on F5](/stego/aletheia/v03/f5-attack-en/).
-- [Practical attack on LSB replacement: OpenStego and OpenPuff](/stego/aletheia/v03/lsbr-attack-en/).
-- [Solving Stego-Puzzles with Aletheia](/stego/aletheia/v03/stego-puzzles-en/).
-- [Training models for Aletheia](/stego/aletheia/v03/training-en/).
+- [Introduction to steganalysis using Aletheia](/stego/aletheia/current/intro-en/).
+- [Identifying the steganographic scheme](/stego/aletheia/current/identify-en/).
+- [Practical attack on Steghide](/stego/aletheia/current/steghide-attack-en/).
+- [Practical attack on F5](/stego/aletheia/current/f5-attack-en/).
+- [Practical attack on LSB replacement: OpenStego and OpenPuff](/stego/aletheia/current/lsbr-attack-en/).
+- [Solving Stego-Puzzles with Aletheia](/stego/aletheia/current/stego-puzzles-en/).
+- [Training models for Aletheia](/stego/aletheia/current/training-en/).
 
 
 

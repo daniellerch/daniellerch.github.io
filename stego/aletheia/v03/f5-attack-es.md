@@ -9,6 +9,8 @@ meta-description: "Artículo sobre cómo detectar el esquema de esteganografía 
 meta-keywords: "esteganografía, estegoanálisis, imágenes"
 lang-suffix: "-es"
 comments: false
+canonical: "/stego/aletheia/current/f5-attack-es/"
+sitemap: false
 ---
 
 <center style='margin-bottom:30px'>Aletheia <a href='https://github.com/daniellerch/aletheia/tree/v0.3'>v0.3</a></center>
