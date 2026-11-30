@@ -144,24 +144,28 @@ Let's look at an example where we find hidden information:
 
 
 ```bash
-$ ./aletheia.py spa sample_images/lena_lsbr.png
-Hidden data found in channel R 0.09308090623358549
-Hidden data found in channel G 0.09238585295279302
-Hidden data found in channel B 0.11546638236749293
+$ ./aletheia.py spa sample_images/auto/spatial/00084_lsbr.png
+Using threshold: 0.05
+Hidden data found in channel R 0.321
+Hidden data found in channel G 0.441
+Hidden data found in channel B 0.443
 
-$ ./aletheia.py ws sample_images/lena_lsbr.png
-Hidden data found in channel R 0.10590840834668327
-Hidden data found in channel G 0.07463418193363092
-Hidden data found in channel B 0.07968467118722876
+$ ./aletheia.py ws sample_images/auto/spatial/00084_lsbr.png
+Using threshold: 0.05
+Hidden data found in channel R 0.363
+Hidden data found in channel G 0.345
+Hidden data found in channel B 0.37
 ```
 
 Although we might not have found anything:
 
 ```bash
-$ ./aletheia.py spa sample_images/lena.png
+$ ./aletheia.py spa sample_images/auto/spatial/00084_cover.png
+Using threshold: 0.05
 No hidden data found
 
-$ ./aletheia.py ws sample_images/lena.png
+$ ./aletheia.py ws sample_images/auto/spatial/00084_cover.png
+Using threshold: 0.05
 No hidden data found
 ```
 
@@ -177,24 +181,36 @@ in other articles:
 Let's see an example in which we detect different steganography schemes:
 
 ```bash
-$ ./aletheia.py auto sample_images/alaska2
+$ ./aletheia.py auto sample_images/auto/spatial
 
-                       LSBR      LSBM  SteganoGAN  HILL *
----------------------------------------------------------
-25422.png               0.0       0.0      0.0      0.0   
-27693_steganogan.png   [0.9]     [1.0]    [1.0]    [0.9]  
-74051_hill.png          0.0       0.0      0.0     [0.9]  
-36466_steganogan.png   [0.9]     [1.0]    [1.0]    [1.0]  
-04686.png               0.0       0.0      0.0      0.0   
-37831_lsbm.png         [1.0]     [1.0]     0.0     [0.7]  
-34962_hill.png          0.0       0.0      0.0     [0.5]  
-00839_hill.png          0.0      [0.8]     0.0     [1.0]  
-74648_lsbm.png         [1.0]     [1.0]     0.0     [0.6]  
-74664.png               0.0       0.0      0.0      0.0   
-55453_lsbm.png         [0.6]     [0.9]     0.0     [0.9]  
-67104_steganogan.png   [0.9]     [0.9]    [1.0]    [0.8]  
+                      LSBR^   LSBM          HILL          UNIWARD *
+--------------------------------------------------------------------
+00759_uniw.png       [0.2]    0.0  (1.0)   [0.7] (0.8)   [0.9] (0.9)
+00084_lsbr.png       [0.4]   [0.9] (0.9)   [0.9] (0.5)   [0.9] (1.0)
+00084_cover.png        0      0.0  (1.0)    0.1  (0.9)    0.1  (0.8)
+00420_cover.png        0      0.0  (0.9)    0.0  (1.0)    0.0  (1.0)
+00420_lsbr.png       [0.4]   [0.9] (0.9)   [0.9] (0.7)   [0.9] (0.6)
+00124_lsbr.png       [0.4]   [0.9] (1.0)   [0.9] (0.5)   [0.9] (0.8)
+00124_cover.png        0      0.0  (1.0)    0.0  (1.0)    0.0  (0.9)
+00084_lsbm.png       [0.1]   [0.9] (1.0)   [0.9] (0.5)   [0.9] (0.9)
+00759_cover.png      [0.2]    0.0  (1.0)    0.1  (1.0)    0.2  (0.9)
+00124_lsbm.png         0     [0.9] (1.0)   [0.9] (0.5)   [0.9] (1.0)
+00604_uniw.png         0      0.0  (1.0)   [0.9] (0.6)   [0.9] (0.7)
+00604_cover.png        0      0.0  (1.0)    0.0  (1.0)    0.0  (0.8)
+00604_lsbr.png       [0.4]   [0.9] (0.9)   [0.9] (0.5)   [0.9] (0.5)
+00312_hill.png         0      0.4  (0.8)   [0.9] (1.0)   [0.9] (0.5)
+00312_cover.png        0      0.0  (1.0)    0.0  (1.0)    0.0  (1.0)
+00312_lsbr.png       [0.5]   [0.9] (1.0)   [0.9] (0.5)   [0.9] (1.0)
+00420_hill.png         0      0.2  (0.7)   [0.9] (1.0)   [0.9] (0.6)
+00759_lsbr.png       [0.5]   [0.9] (1.0)   [0.9] (0.9)   [0.9] (0.7)
 
-* Probability of steganographic content using the indicated method.
+Data after the end of the image: none
+Metadata: nothing suspicious
+
+ *  Probability of steganographic content using the indicated method
+    (shown at most as 0.9).
+( ) Accuracy (confidence) of the results using the DCI-SI technique.
+ ^  In LSBR the estimated payload is shown instead of the probability.
 
 ```
 

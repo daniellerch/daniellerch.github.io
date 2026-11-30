@@ -270,25 +270,36 @@ Que como hemos visto anteriormente, variaba significativamente. Los detalles
 sobre el ataque pueden encontrarse en el artículo 
 *Steganalysis of JPEG Images: Breaking the F5 Algorithm* [[ 3 ](#referencias)].
 
-Aletheia implementa este ataque, que se puede ejecutar con un comando
-como el siguiente:
+Aletheia implementa este ataque. Veamos un ejemplo.
+
+Primero creamos una imagen stego con el simulador de F5 de Aletheia, a partir
+de una de las imágenes JPEG incluidas con Aletheia (calidad 75), ocultando
+0.40 bits por coeficiente AC no nulo:
 
 ```bash
-./aletheia.py calibration sample_images/lena_f5.jpg
+./aletheia.py f5-sim sample_images/input/jpeg-color/00124.jpg 0.40 f5-0.40
+```
+
+Después ejecutamos el ataque:
+
+```bash
+./aletheia.py calibration f5-0.40/00124.jpg
 Using threshold: 0.1
 Note: beta is the estimated fraction of nonzero AC luminance coefficients
 modified by F5, not the payload. A previous JPEG compression is estimated
 and compensated, but recompressed images can still give false positives.
 
-Hidden data found. Modified nonzero AC coefficients (beta): 0.509
+Hidden data found. Modified nonzero AC coefficients (beta): 0.213
 ```
 
 El resultado es *beta*, la fracción estimada de coeficientes AC no nulos de
 la luminancia modificados por la inserción. No es el payload. Aletheia indica
 que hay información oculta cuando beta es mayor que 0.10 (el umbral se puede
 pasar como segundo argumento). Con este umbral no hubo falsos positivos en
-covers de ALASKA2, y se detecta F5 a partir de unos 0.2 bits por coeficiente
-AC no nulo.
+covers de ALASKA2. Cuando la imagen original no era JPEG, se detecta F5 a
+partir de unos 0.2 bits por coeficiente AC no nulo. Cuando era JPEG, F5 la
+vuelve a comprimir y hacen falta payloads mayores, como muestran los
+ejemplos siguientes.
 
 Si una imagen JPEG se vuelve a guardar como JPEG (doble compresión), una
 calibración simple no reproduce su estadística y beta puede ser alta sin que
@@ -302,47 +313,34 @@ recomprimidas aún pueden dar falsos positivos.
 
 En el ejemplo anterior, la detección ha sido satisfactoria, aunque cuando
 la cantidad de información oculta es reducida, no es muy fiable. En los
-siguientes ejemplos vemos qué ocurre con payloads bajos (0.75, 0.50, 0.40 y 0.30).
+siguientes ejemplos vemos qué ocurre con payloads bajos (0.20 y 0.10). El
+mensaje es aleatorio, así que los valores cambian ligeramente de una
+ejecución a otra.
 
 
 ```bash
-./aletheia.py calibration sample_images/lena_nsf5_0.75.jpg 
-Using threshold: 0.1
-Note: beta is the estimated fraction of nonzero AC luminance coefficients
-modified by F5, not the payload. A previous JPEG compression is estimated
-and compensated, but recompressed images can still give false positives.
-
-Hidden data found. Modified nonzero AC coefficients (beta): 0.228
+./aletheia.py f5-sim sample_images/input/jpeg-color/00124.jpg 0.20 f5-0.20
+./aletheia.py f5-sim sample_images/input/jpeg-color/00124.jpg 0.10 f5-0.10
 ```
 
 ```bash
-./aletheia.py calibration sample_images/lena_nsf5_0.50.jpg 
+./aletheia.py calibration f5-0.20/00124.jpg
 Using threshold: 0.1
 Note: beta is the estimated fraction of nonzero AC luminance coefficients
 modified by F5, not the payload. A previous JPEG compression is estimated
 and compensated, but recompressed images can still give false positives.
 
-Hidden data found. Modified nonzero AC coefficients (beta): 0.145
+No hidden data found. beta: 0.078
 ```
 
 ```bash
-./aletheia.py calibration sample_images/lena_nsf5_0.40.jpg 
+./aletheia.py calibration f5-0.10/00124.jpg
 Using threshold: 0.1
 Note: beta is the estimated fraction of nonzero AC luminance coefficients
 modified by F5, not the payload. A previous JPEG compression is estimated
 and compensated, but recompressed images can still give false positives.
 
-Hidden data found. Modified nonzero AC coefficients (beta): 0.118
-```
-
-```bash
-./aletheia.py calibration sample_images/lena_nsf5_0.30.jpg 
-Using threshold: 0.1
-Note: beta is the estimated fraction of nonzero AC luminance coefficients
-modified by F5, not the payload. A previous JPEG compression is estimated
-and compensated, but recompressed images can still give false positives.
-
-No hidden data found. beta: 0.07
+No hidden data found. beta: 0.037
 ```
 
 

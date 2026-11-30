@@ -162,10 +162,11 @@ la imagen que queremos analizar. Por lo tanto, podemos efectuar el
 ataque con un comando como el siguiente:
 
 ```bash
-$ ./aletheia.py ws sample_images/lena_lsbr.png 
-Hidden data found in channel R 0.10590840834668327
-Hidden data found in channel G 0.07463418193363092
-Hidden data found in channel B 0.07968467118722876
+$ ./aletheia.py ws sample_images/auto/spatial/00084_lsbr.png
+Using threshold: 0.05
+Hidden data found in channel R 0.363
+Hidden data found in channel G 0.345
+Hidden data found in channel B 0.37
 ```
 
 Como se puede ver en la salida de Aletheia, encontramos información
@@ -372,10 +373,11 @@ el ataque WS, etc. En el primer apartado hemos visto un ejemplo de uso del
 ataque WS. Ahora, vemos un ejemplo del ataque SPA.
 
 ```bash
-./aletheia.py spa sample_images/lena_lsbr.png
-Hidden data found in channel R 0.09308090623358549
-Hidden data found in channel G 0.09238585295279302
-Hidden data found in channel B 0.11546638236749293
+./aletheia.py spa sample_images/auto/spatial/00084_lsbr.png
+Using threshold: 0.05
+Hidden data found in channel R 0.321
+Hidden data found in channel G 0.441
+Hidden data found in channel B 0.443
 ``` 
 
 Como vemos, encuentra información oculta en los tres canales.
@@ -398,10 +400,14 @@ Corresponde a la sección:
 Se puede realizar dicho ataque con un comando como el siguiente:
 
 ```bash
-./aletheia.py calibration sample_images/lena_f5.jpg
-Hidden data found in channel 0: 0.4802783178664965
-Hidden data found in channel 1: 0.46723791165593515
-Hidden data found in channel 2: 0.45050276128936173
+./aletheia.py f5-sim sample_images/input/jpeg-color/00124.jpg 0.40 f5-0.40
+./aletheia.py calibration f5-0.40/00124.jpg
+Using threshold: 0.1
+Note: beta is the estimated fraction of nonzero AC luminance coefficients
+modified by F5, not the payload. A previous JPEG compression is estimated
+and compensated, but recompressed images can still give false positives.
+
+Hidden data found. Modified nonzero AC coefficients (beta): 0.213
 ```
 
 Más detalles sobre este ataque en el artículo:
@@ -555,7 +561,7 @@ Ocultamos un mensaje en una imagen PNG, protegida por contraseña:
 
 
 ```bash
-$ openstego embed -p 123456 -mf secret.txt -cf sample_images/lena.png -sf stego.png
+$ openstego embed -p 123456 -mf secret.txt -cf sample_images/input/spatial-color/00084.png -sf stego.png
 ```
 
 A continuación, usamos Aletheia para encontrar la contraseña y extraer el mensaje:

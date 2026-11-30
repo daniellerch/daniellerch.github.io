@@ -125,7 +125,15 @@ Existen diferentes opciones, como por ejemplo la base de datos
 Para evitar fugas de información, conviene usar imágenes que no hayan sido 
 usadas para entrenar los modelos de Aletheia. Para ello disponemos del
 conjunto de imágenes 
-[sample_images/alaska2jpg_tst](https://github.com/daniellerch/aletheia/tree/master/sample_images/alaska2jpg_tst).
+[sample_images/alaska2jpg_tst](https://github.com/daniellerch/aletheia/tree/v0.3/sample_images/alaska2jpg_tst)
+de la versión 0.3 de Aletheia. Ya no se incluye en el repositorio, pero se
+puede recuperar desde el directorio de Aletheia con:
+
+```bash
+$ git fetch --tags
+$ git checkout v0.3 -- sample_images/alaska2jpg_tst
+```
+
 Podemos usar estas imágenes como nuestro directorio "cover-dir".
 
 Para crear las imágenes stego podemos usar cualquiera de los simuladores

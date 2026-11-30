@@ -300,7 +300,7 @@ Ocultamos un mensaje en una imagen PNG, protegida por contraseña:
 
 
 ```bash
-$ openstego embed -p 123456 -mf secret.txt -cf sample_images/lena.png -sf stego.png
+$ openstego embed -p 123456 -mf secret.txt -cf sample_images/input/spatial-color/00084.png -sf stego.png
 ```
 
 A continuación, usamos Aletheia para encontrar la contraseña y extraer el mensaje:
