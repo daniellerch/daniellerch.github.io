@@ -314,7 +314,7 @@ podemos usar el comando **effnetb0-dci-predict**.
 
 Para hacerlo preparamos imágenes de otra base de datos diferente, para ver
 en qué medida hay CSM y si podemos aprovechar el modelo entrenado. Usamos
-la base de datos [Bossbase](http://agents.fel.cvut.cz/stegodata/BossBase-1.01-cover.tar.bz2).
+la base de datos [Bossbase](https://dde.binghamton.edu/download/ImageDB/BOSSbase_1.01.zip).
 Preparamos 1000 imágenes JPEG con calidad 80 y incrustamos la mitad usando
 Steghide como se ha explicado anteriormente, por lo que nos quedan 500 imágenes
 *cover* y 500 imágenes *stego*. Las guardamos en un directorio llamado

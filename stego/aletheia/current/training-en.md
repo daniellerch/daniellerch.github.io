@@ -298,7 +298,7 @@ Again, we do not know if there is CSM, so the results might not be reliable.
 
 If we are analyzing a set of images that come from the same actor, and we consider that they may have similar statistical characteristics, we can use the **effnetb0-dci-predict** command.
 
-To do this, we prepare images from another different database, to see to what extent there is CSM and if we can take advantage of the trained model. We use the [Bossbase](http://agents.fel.cvut.cz/stegodata/BossBase-1.01-cover.tar.bz2) database. We prepare 1000 JPEG images with quality 80 and embed half using Steghide as explained above, leaving us with 500 cover and 500 stego images. We save them in a directory called **testset-A**. Next, we embed over all the images of **testset-A**, saving the result in a directory called **testset-B**.
+To do this, we prepare images from another different database, to see to what extent there is CSM and if we can take advantage of the trained model. We use the [Bossbase](https://dde.binghamton.edu/download/ImageDB/BOSSbase_1.01.zip) database. We prepare 1000 JPEG images with quality 80 and embed half using Steghide as explained above, leaving us with 500 cover and 500 stego images. We save them in a directory called **testset-A**. Next, we embed over all the images of **testset-A**, saving the result in a directory called **testset-B**.
 
 We have prepared a test set with CSM, let's see the results:
 

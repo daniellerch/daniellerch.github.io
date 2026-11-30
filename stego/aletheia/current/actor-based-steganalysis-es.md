@@ -119,13 +119,15 @@ antes de ejecutar el comando "create-actors".
 
 Veamos primero como preparar las imágenes cover y las imágenes stego, si no
 disponemos de ellas. Para generar imágenes cover, solo tenemos que descargarlas.
-Existen diferentes opciones, como por ejemplo la base de datos 
-[Alaska2](https://www.kaggle.com/competitions/alaska2-image-steganalysis/data).
+Existen diferentes opciones, como por ejemplo la base de datos ALASKA2
+[[ 3 ](#referencias)], que puede descargarse desde
+[Kaggle](https://www.kaggle.com/competitions/alaska2-image-steganalysis/data).
 Para evitar fugas de información, conviene usar imágenes que no hayan sido 
-usadas para entrenar los modelos de Aletheia. Para ello disponemos del
-conjunto de imágenes 
-[sample_images/alaska2jpg_tst](https://github.com/daniellerch/aletheia/tree/v0.3/sample_images/alaska2jpg_tst)
-de la versión 0.3 de Aletheia. Ya no se incluye en el repositorio, pero se
+usadas para entrenar los modelos de Aletheia, que se entrenaron con ALASKA2.
+Las imágenes cover de ALASKA2 que Aletheia reservó para test (no se usaron
+en el entrenamiento) se incluían en la versión 0.3 de Aletheia, en el
+directorio
+[sample_images/alaska2jpg_tst](https://github.com/daniellerch/aletheia/tree/v0.3/sample_images/alaska2jpg_tst). Ya no se incluye en el repositorio, pero se
 puede recuperar desde el directorio de Aletheia con:
 
 ```bash
@@ -243,6 +245,10 @@ Adicionalmente, en este artículo nos centraremos en el uso del comando "dci".
 2. Detection of Classifier Inconsistencies in Image Steganalysis. Daniel Lerch-Hostalot,
    David Megías. July 2019. Proceedings of the ACM Workshop on Information Hiding and 
    Multimedia Security.
+
+3. ALASKA#2: Challenging Academic Research on Steganalysis with Realistic Images.
+   Rémi Cogranne, Quentin Giboulot, Patrick Bas. IEEE International Workshop on
+   Information Forensics and Security (WIFS), 2020.
 
 
 
