@@ -22,11 +22,11 @@ comments: false
 
 1. [Cómo funciona la técnica del LSB replacement](#cómo-funciona-la-técnica-del-lsb-replacement)
 2. [OpenStego](#openstego)
-3. [OpenPuff](#openstego)
+3. [OpenPuff](#openpuff)
 4. [Exploración inicial](#exploración-inicial)
 5. [Estegoanálisis estructural](#estegoanálisis-estructural)
 6. [Ataque de fuerza bruta a OpenStego](#ataque-de-fuerza-bruta-a-openstego)
-7. [LSB *matching*: una alternativa sencilla al LSB replacement](#lsb-matching-una-alternativa-sencilla-al-lsb-replacement)
+7. [LSB *matching*: una alternativa sencilla al LSB replacement](#lsb-matching-una-alternativa-sencilla-a-lsb-replacement)
 
 
 <br>
@@ -190,37 +190,37 @@ Podemos ver que, efectivamente, OpenStego usa LSB *replacement* comparando una i
 $ ./aletheia.py print-diffs monarch.png monarch_openstego.png
 
 Channel 1:
-[(98, 99, 1), (108, 109, 1), (155, 154, -1), (182, 183, 1), ...]
-[(157, 156, -1), (134, 135, 1), (78, 79, 1), (74, 75, 1), ...]
-[(88, 89, 1), (116, 117, 1), (121, 120, -1), (128, 129, 1), ...]
-[(131, 130, -1), (111, 110, -1), (96, 97, 1), (99, 98, -1), ...]
-[(128, 129, 1), (139, 138, -1), (145, 144, -1), (123, 122, -1), ...]
-[(208, 209, 1), (149, 148, -1), (101, 100, -1), (77, 76, -1), ...]
-[(104, 105, 1), (134, 135, 1), (128, 129, 1), (131, 130, -1), ...]
-[(98, 99, 1), (98, 99, 1), (107, 106, -1), (138, 139, 1), ...]
-[(217, 216, -1), (174, 175, 1), (151, 150, -1), (84, 85, 1), ...]
+[(98, 99, 1), (129, 128, -1), (132, 133, 1), (160, 161, 1), (206, 207, 1)]
+[(219, 218, -1), (221, 220, -1), (212, 213, 1), (155, 154, -1), (154, 155, 1)]
+[(143, 142, -1), (167, 166, -1), (134, 135, 1), (112, 113, 1), (98, 99, 1)]
+[(82, 83, 1), (78, 79, 1), (81, 80, -1), (76, 77, 1), (89, 88, -1)]
+[(103, 102, -1), (113, 112, -1), (116, 117, 1), (114, 115, 1), (121, 120, -1)]
+[(130, 131, 1), (132, 133, 1), (109, 108, -1), (106, 107, 1), (103, 102, -1)]
+[(102, 103, 1), (101, 100, -1), (99, 98, -1), (98, 99, 1), (100, 101, 1)]
+[(118, 119, 1), (122, 123, 1), (128, 129, 1), (123, 122, -1), (137, 136, -1)]
+[(139, 138, -1), (141, 140, -1), (141, 140, -1), (145, 144, -1), (125, 124, -1)]
 
 ...
 ```
 
-Vemos que los píxeles suelen modificarse en una unidad. Por ejemplo, el valor el original del primer píxel modificado es 98, que se modifica pasando a ser 99, una operación de +1. El tercero, es un píxel con valor 155 que pasa a ser 154, una operación de -1. El detalle importante en el que hay que fijarse es que las operaciones no son +1 o -1 indiscriminadamente (lo que nos indicaría que se trata de LSB *matching*), sino que los píxeles impares siempre se modifican con -1 y los pares con +1. Esto nos indica que se está usando LSB *replacement*, pues es es precisamente, el efecto de reemplazar el bit menos significativo de cada píxel.
+Vemos que los píxeles suelen modificarse en una unidad. Por ejemplo, el valor original del primer píxel modificado es 98, que se modifica pasando a ser 99, una operación de +1. El segundo es un píxel con valor 129 que pasa a ser 128, una operación de -1. El detalle importante en el que hay que fijarse es que las operaciones no son +1 o -1 indiscriminadamente (lo que nos indicaría que se trata de LSB *matching*), sino que los píxeles impares siempre se modifican con -1 y los pares con +1. Esto nos indica que se está usando LSB *replacement*, pues es precisamente, el efecto de reemplazar el bit menos significativo de cada píxel.
 
 
 Si ejecutamos el mismo comando con las imágenes de OpenPuff, obtenemos resultados similares:
 
 ```bash
-./aletheia.py print-diffs peppers3.png peppers3_openpuff.png 
+$ ./aletheia.py print-diffs peppers3.png peppers3_openpuff.png
 
 Channel 1:
-[(147, 146, -1), (177, 176, -1), (177, 176, -1), (169, 168, -1), ...]
-[(181, 180, -1), (180, 181, 1), (179, 178, -1), (178, 179, 1), ...]
-[(176, 177, 1), (175, 174, -1), (165, 164, -1), (170, 171, 1), ...]
-[(184, 185, 1), (159, 158, -1), (144, 145, 1), (186, 187, 1), ...]
-[(191, 190, -1), (192, 193, 1), (186, 187, 1), (187, 186, -1), ...]
-[(144, 145, 1), (149, 148, -1), (199, 198, -1), (200, 201, 1), ...]
-[(201, 200, -1), (198, 199, 1), (201, 200, -1), (200, 201, 1), ...]
-[(180, 181, 1), (179, 178, -1), (180, 181, 1), (183, 182, -1), ...]
-[(183, 182, -1), (183, 182, -1), (183, 182, -1), (209, 208, -1), ...]
+[(147, 146, -1), (177, 176, -1), (177, 176, -1), (169, 168, -1), (180, 181, 1)]
+[(181, 180, -1), (180, 181, 1), (179, 178, -1), (178, 179, 1), (177, 176, -1)]
+[(176, 177, 1), (175, 174, -1), (165, 164, -1), (170, 171, 1), (178, 179, 1)]
+[(184, 185, 1), (159, 158, -1), (144, 145, 1), (186, 187, 1), (191, 190, -1)]
+[(191, 190, -1), (192, 193, 1), (186, 187, 1), (187, 186, -1), (152, 153, 1)]
+[(144, 145, 1), (149, 148, -1), (199, 198, -1), (200, 201, 1), (198, 199, 1)]
+[(201, 200, -1), (198, 199, 1), (201, 200, -1), (200, 201, 1), (197, 196, -1)]
+[(180, 181, 1), (179, 178, -1), (180, 181, 1), (183, 182, -1), (184, 185, 1)]
+[(183, 182, -1), (183, 182, -1), (183, 182, -1), (209, 208, -1), (92, 93, 1)]
 
 ...
 ```
@@ -234,12 +234,14 @@ Puesto que sabemos que se está usando LSB *replacement*, podemos usar todas los
 
 Imágenes originales:
 ```bash
-$ ./aletheia.py spa monarch.png 
+$ ./aletheia.py spa monarch.png
+Using threshold: 0.05
 No hidden data found
 
-$ ./aletheia.py spa peppers3.png 
-No hidden data found
-
+$ ./aletheia.py spa peppers3.png
+Using threshold: 0.05
+Hidden data found in channel G 0.089
+Hidden data found in channel B 0.098
 ```
 
 
@@ -247,15 +249,17 @@ No hidden data found
 Imágenes con  mensaje oculto.
 
 ```bash
-$ ./aletheia.py spa monarch_openstego.png 
-Hiden data found in channel R 0.07493448209001959
-Hiden data found in channel G 0.0676341653177243
-Hiden data found in channel B 0.05826279404860022
+$ ./aletheia.py spa monarch_openstego.png
+Using threshold: 0.05
+Hidden data found in channel R 0.151
+Hidden data found in channel G 0.136
+Hidden data found in channel B 0.117
 
-$ ../aletheia.py spa peppers3_openpuff.png 
-Hidden data found in channel R 0.1464232217001414
-Hidden data found in channel G 0.15585640405139609
-Hidden data found in channel B 0.11567700466149547
+$ ./aletheia.py spa peppers3_openpuff.png
+Using threshold: 0.05
+Hidden data found in channel R 0.293
+Hidden data found in channel G 0.312
+Hidden data found in channel B 0.231
 ```
 
 ### El ataque WS (Weighted Stego)
@@ -263,26 +267,36 @@ Hidden data found in channel B 0.11567700466149547
 Imágenes originales:
 
 ```bash
-$ ./aletheia.py ws monarch.png 
+$ ./aletheia.py ws monarch.png
+Using threshold: 0.05
 No hidden data found
 
-$ ./aletheia.py ws stego/aletheia/current/resources/peppers3.png 
+$ ./aletheia.py ws peppers3.png
+Using threshold: 0.05
 No hidden data found
 ```
 
 Imágenes con mensaje oculto.
 
 ```bash
-$ ./aletheia.py ws monarch_openstego.png 
-Hiden data found in channel R 0.07295581176434245
-Hiden data found in channel G 0.07493768934615823
-Hiden data found in channel B 0.06355771697762562
+$ ./aletheia.py ws monarch_openstego.png
+Using threshold: 0.05
+Hidden data found in channel R 0.146
+Hidden data found in channel G 0.15
+Hidden data found in channel B 0.127
 
-$ ./aletheia.py ws stego/aletheia/current/resources/peppers3_openpuff.png 
-Hidden data found in channel R 0.13275428291180907
-Hidden data found in channel G 0.13427208873412433
-Hidden data found in channel B 0.11806703947840881
+$ ./aletheia.py ws peppers3_openpuff.png
+Using threshold: 0.05
+Hidden data found in channel R 0.266
+Hidden data found in channel G 0.269
+Hidden data found in channel B 0.236
 ```
+
+SPA da un falso positivo con la imagen cover **peppers3.png** (canales G y
+B), mientras que WS no. Los ataques estructurales son muy fiables, pero
+conviene ejecutar más de uno antes de sacar conclusiones. Los valores son el
+*payload* estimado, en bits por píxel de cada canal.
+
 
 <br>
 ## Ataque de fuerza bruta a OpenStego
@@ -306,9 +320,8 @@ $ openstego embed -p 123456 -mf secret.txt -cf sample_images/input/spatial-color
 A continuación, usamos Aletheia para encontrar la contraseña y extraer el mensaje:
 
 ```bash
-./aletheia.py brute-force-openstego stego.png resources/passwords.txt 
+./aletheia.py brute-force-openstego stego.png passwords.txt
 Using 16 processes
-Completed: 0.0%    
 Password found: 123456
 ```
 
@@ -340,7 +353,7 @@ hacerlo sumando o restando uno aleatoriamente, cuando sea necesario:
 
 |            R |                 G |                 B |
 | 10100000     | 0011110**1** (+1) | 001101**10** (+1) |
-| 10000000     | 0110111**0** (-1) | 00101010          | 
+| 10000000     | 0110111**0** (-1) | 0010101**0** (-1) | 
 | 01010100     | 01111101          | 01111101          |
 
 

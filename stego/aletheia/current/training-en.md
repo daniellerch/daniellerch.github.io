@@ -72,8 +72,8 @@ The parameters used are as follows:
 - **steghide-sim**: We are going to use the Steghide simulator
 - **cover**: Directory where the cover images are located.
 - **0.05-0.50**: Indicates that embedding will be done using an insertion ratio per pixel 
-(or in JPG images, per non-zero DCT coefficient) randomly chosen 
-between 0.04 and 0.50 of the total
+(or in JPG images, per non-zero AC DCT coefficient) randomly chosen 
+between 0.05 and 0.50
 - **stego**: Directory where we will save the stego images.
 
 
@@ -231,15 +231,15 @@ If we are using a dataset for DCI, we simply have to
 change some directories: 
 
 ```bash
-./aletheia.py effnetb0 trset-s0/A_train/cover trset-s0/A_train/stego \
-        trset-s0/A_valid/cover trset-s0/A_valid/stego A-model 0 100 32
+./aletheia.py effnetb0 trset-dci-s0/A_train/cover trset-dci-s0/A_train/stego \
+        trset-dci-s0/A_valid/cover trset-dci-s0/A_valid/stego A-model 0 100 32
 ```
 
 Training B models is very similar, although in this case it is necessary to have datasets for DCI. The only difference is that we have to use stego and double images. The command is as follows:
 
 ```bash
-./aletheia.py effnetb0 trset-s0/B_train/stego trset-s0/B_train/double \
-        trset-s0/B_valid/stego trset-s0/B_valid/double B-model 0 100 32
+./aletheia.py effnetb0 trset-dci-s0/B_train/stego trset-dci-s0/B_train/double \
+        trset-dci-s0/B_valid/stego trset-dci-s0/B_valid/double B-model 0 100 32
 ```
 
 Once the process is finished, we have models ready to be used.
@@ -257,7 +257,7 @@ $ ./aletheia.py effnetb0-score trset-s0/test/cover/ trset-s0/test/stego A-model.
 Or using the DCI dataset:
 
 ```bash
-$ ./aletheia.py effnetb0-score trset-s0/A_test/cover/ trset-s0/A_test/stego A-model.h5 0
+$ ./aletheia.py effnetb0-score trset-dci-s0/A_test/cover/ trset-dci-s0/A_test/stego A-model.h5 0
 0.945
 ```
 
@@ -269,7 +269,7 @@ As can be seen, the results are quite high. However, in this case, we do not kno
 If we want to make direct predictions, for example, of images that we do not know if they are cover or stego, we can use the **effnetb0-predict** command:
 
 ```bash
-$ ./aletheia.py effnetb0-predict trset-s0/A_test/stego A-model.h5 0
+$ ./aletheia.py effnetb0-predict trset-s0/test/stego A-model.h5 0
 ...
 trset-s0/test/stego/75896.jpg 1.0
 trset-s0/test/stego/76067.jpg 0.005
@@ -303,7 +303,7 @@ To do this, we prepare images from another different database, to see to what ex
 We have prepared a test set with CSM, let's see the results:
 
 ```bash
-$ ./aletheia.py effnetb0-dci-predict testset-A testset-B A-mode.h5 B-model.h5 0
+$ ./aletheia.py effnetb0-dci-predict testset-A testset-B A-model.h5 B-model.h5 0
 ...
 testset-A/971.jpg 0
 testset-A/9711.jpg 0
@@ -339,10 +339,10 @@ As we can see, the DCI method tells us that using these models we will be correc
 
 For reference, the actual results when predicting images from this test set are 98%, not so far from the prediction made by DCI.
 
-Let's now see an example with high CSM. We will use the [LFW-FACES](https://paperswithcode.com/dataset/lfw) database. We proceed as in the previous example, obtaining a set of 500 cover and 500 stego images. These are the results:
+Let's now see an example with high CSM. We will use the [LFW-FACES](https://vis-www.cs.umass.edu/lfw/) database. We proceed as in the previous example, obtaining a set of 500 cover and 500 stego images. These are the results:
 
 ```bash
-$ ./aletheia.py effnetb0-dci-predict testset-A testset-B A-mode.h5 B-model.h5 0
+$ ./aletheia.py effnetb0-dci-predict testset-A testset-B A-model.h5 B-model.h5 0
 ...
 A/Wang_Yingfan_0002.jpg INC
 A/Wang_Yingfan_0003.jpg INC

@@ -33,7 +33,7 @@ For background on formats, payload and embedding domains, see
    1. [Outguess](#outguess)
    2. [F5](#f5)
    3. [Steghide](#steghide)
-   4. [HStego](#hstego)
+   4. [HStego](#hstego-1)
 
 <br>
 ## Comparative chart
@@ -76,7 +76,7 @@ the message being embedded to the total available capacity for embedding,
 when using a single-bit-per-element method. In uncompressed images, a payload of 0.4 
 signifies that the message size (measured in bits) is equivalent to 40% of the 
 total pixel count. For JPEG images, a payload value of 0.4 implies that the 
-message constitutes 40% of the total non-zero DCT coefficients.
+message constitutes 40% of the total non-zero AC DCT coefficients.
 
 <br>
 ## Results in Uncompressed Images
@@ -84,7 +84,7 @@ message constitutes 40% of the total non-zero DCT coefficients.
 ### LSB replacement (OpenStego, OpenPuff)
 
 The data insertion technique 
-[LSB *replacement*](/stego/intro/lsb-en/#embedding-information-with-lsb-replacement)
+[LSB *replacement*](/stego/intro/lsb-en/#information-embedding-with-lsb-replacement)
 is undoubtedly the most popular technique for embedding data in images and audio.
 Many image steganography tools use this technique, some of which are very popular, such as [OpenStego](https://www.openstego.com/) 
 and [OpenPuff](https://embeddedsw.net/OpenPuff_Steganography_Home.html).
@@ -109,7 +109,7 @@ learning-based detection, with only SteganoGAN proving easier to detect.
 ### LSB matching
 
 The data insertion technique 
-[LSB *matching*](/stego/intro/lsb-en/#embedding-information-with-lsb-matching)
+[LSB *matching*](/stego/intro/lsb-en/#information-embedding-with-lsb-matching)
 is very similar to LSB replacement. The only difference is that, instead
 of replacing the least significant bit, we change its value by adding one 
 or subtracting one from the byte value. This way, we achieve the same 
@@ -131,7 +131,7 @@ However, this should not be taken as an indication that it's the least secure me
 Nevertheless, given the circumstances mentioned, the use of SteganoGAN is currently not advised
 
 
-### S-UNIWARD
+### HStego
 
 HStego is a tool for hiding data in uncompressed and JPEG images. This tool uses modern adaptive steganography methods together with a payload limit intended to reduce detectability under supported scenarios; this should not be read as a guarantee of undetectability.
 

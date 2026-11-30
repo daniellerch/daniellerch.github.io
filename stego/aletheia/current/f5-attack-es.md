@@ -21,12 +21,12 @@ comments: false
 
 <div class='menu'></div>
 
-1. [Cómo funcionan F5 y nsF5](#como-funcionan-f5-y-nsF5)
+1. [Cómo funcionan F5 y nsF5](#cómo-funcionan-f5-y-nsf5)
 2. [Exploración inicial](#exploración-inicial)
-3. [Ataque de calibración](#ataque de calibración)
+3. [Ataque de calibración](#ataque-de-calibración)
 4. [Estegoanálisis con *Deep Learning*](#estegoanálisis-con-deep-learning)
 5. [¿Podemos confiar en el modelo?](#podemos-confiar-en-el-modelo)
-7. [Referencias](#referencias)
+6. [Referencias](#referencias)
 
 
 
@@ -41,8 +41,9 @@ JPEG. A diferencia de métodos anteriores, como
 F5 no modifica tanto el histograma de coeficientes DCT, por lo que es capaz de
 evitar los ataques estadísticos que existían cuando se publicó.
 
-Para ocultar información, F5 suma 1 a los coeficientes con valor positivo y
-resta uno a los coeficientes con valor negativo. Los coeficientes
+Para ocultar información, F5 reduce el valor absoluto de los coeficientes:
+resta 1 a los coeficientes con valor positivo y suma 1 a los coeficientes
+con valor negativo. Los coeficientes
 con valor cero no se modifican, pues esto alteraría la estadística de la 
 imagen significativamente. 
 
@@ -51,8 +52,8 @@ Esta forma de ocultar información introduce un problema de comunicación.
 El receptor 
 extraerá el mensaje leyendo el LSB de los coeficientes diferentes de cero,
 puesto que los ceros no se usan. Pero si al modificar un coeficiente con 
-valor 1 o -1, este se ha convertido en en cero, el receptor perdería ese
-bit. La solución empleada por F5, cuando se producte esta situación, 
+valor 1 o -1, este se ha convertido en cero, el receptor perdería ese
+bit. La solución empleada por F5, cuando se produce esta situación, 
 consiste en ocultar de nuevo el mismo bit en el coeficiente siguiente. 
 Si bien esto resuelve el problema de comunicación, incrementa 
 considerablemente el número de coeficientes modificados. Como consecuencia, 
@@ -87,6 +88,11 @@ echo "My secret data" > secret.txt
 java Embed -e secret.txt lena3.jpg lena3_f5.jpg 
 ```
 
+> NOTA: Con Java 9 o posterior, F5 necesita la opción
+> `--add-exports=java.base/sun.security.provider=ALL-UNNAMED`
+> (Aletheia la añade automáticamente). F5 además vuelve a comprimir la
+> imagen, con calidad 80 salvo que se indique otra con `-q`.
+
 <br>
 El nombre **nsF5** [[ 2 ](#referencias)] viene de *non shrinkage F5*. Este
 algoritmo usa técnicas de  **WPC** o *Wet Paper codes* para ocultar 
@@ -111,8 +117,9 @@ una imagen de prueba con el siguiente comando:
 ```
 
 > NOTA: En el comando anterior 0,2 corresponde al *payload*, es decir,
-> estamos ocultando un mensaje cuyo tamaño es del 20% del número total
-> de coeficientes diferentes de cero.
+> estamos ocultando 0,2 bits por coeficiente AC diferente de cero. El
+> simulador **f5-sim** y el resto de simuladores JPEG usan la misma
+> definición.
 
 Con una imagen *cover* y su correspondiente imagen *stego* podemos usar
 Aletheia para ver el tipo de modificaciones que se realizan. Lo hacemos
@@ -155,7 +162,8 @@ se van modificando. La información se muestra en tripletas de valores.
 El primer valor de la tripleta corresponde al valor original del coeficiente, 
 el segundo corresponde al valor del coeficiente modificado y el tercero a la 
 diferencia entre ambos.  Así, podemos ver como los valores negativos siempre
-decrecen y los valores positivos siempre crecen. También podemos ver que no
+crecen y los valores positivos siempre decrecen, es decir, su valor
+absoluto siempre disminuye. También podemos ver que no
 hay ningún caso en el que se modifique un cero.
 
 En la segunda parte de la salida de Aletheia vemos un resumen de la variación 
@@ -353,9 +361,10 @@ Cuando ya tenemos una fuerte sospecha del algoritmo que se está usando
 podemos usar directamente el modelo adecuado para realizar la predicción.
 
 Aletheia dispone de múltiples modelos de *Deep Learning* ya entrenados, 
-esperando a ser usados. Para F5, disponemos del modelo
-**aletheia-models/effnetb0-A-alaska2-f5.h5**, que usa la red neural
-EfficientNet B0 [[ 4 ](#referencias)].
+esperando a ser usados. Para nsF5, disponemos del modelo
+**aletheia-models/effnetb0-A-alaska2-nsf5.h5**, que usa la red neuronal
+EfficientNet B0 [[ 4 ](#referencias)]. También hay un modelo para F5
+(**effnetb0-A-alaska2-f5.h5**).
 
 
 
@@ -365,16 +374,16 @@ Realicemos una predicción para el actor A1:
 ```bash
 ./aletheia.py effnetb0-predict actors/A1 aletheia-models/effnetb0-A-alaska2-nsf5.h5 0
 ...
-actors/A1/1.jpg 0.086
-actors/A1/10.jpg 0.143
-actors/A1/2.jpg 0.418
-actors/A1/3.jpg 0.226
-actors/A1/4.jpg 0.11
-actors/A1/5.jpg 0.074
-actors/A1/6.jpg 0.393
-actors/A1/7.jpg 0.668
-actors/A1/8.jpg 0.256
-actors/A1/9.jpg 0.282
+actors/A1/1.jpg 0.059
+actors/A1/10.jpg 0.177
+actors/A1/2.jpg 0.23
+actors/A1/3.jpg 0.119
+actors/A1/4.jpg 0.059
+actors/A1/5.jpg 0.116
+actors/A1/6.jpg 0.155
+actors/A1/7.jpg 0.194
+actors/A1/8.jpg 0.528
+actors/A1/9.jpg 0.301
 ```
 
 Y otra para el actor A3:
@@ -382,16 +391,16 @@ Y otra para el actor A3:
 ```bash
 ./aletheia.py effnetb0-predict actors/A3 aletheia-models/effnetb0-A-alaska2-nsf5.h5 0
 ...
-actors/A3/1.jpg 0.643
-actors/A3/10.jpg 0.121
-actors/A3/2.jpg 0.999
-actors/A3/3.jpg 0.542
-actors/A3/4.jpg 0.6
-actors/A3/5.jpg 0.918
-actors/A3/6.jpg 0.922
-actors/A3/7.jpg 0.636
-actors/A3/8.jpg 0.931
-actors/A3/9.jpg 0.874
+actors/A3/1.jpg 0.996
+actors/A3/10.jpg 0.085
+actors/A3/2.jpg 1.0
+actors/A3/3.jpg 0.962
+actors/A3/4.jpg 0.77
+actors/A3/5.jpg 0.995
+actors/A3/6.jpg 0.959
+actors/A3/7.jpg 0.217
+actors/A3/8.jpg 1.0
+actors/A3/9.jpg 0.941
 ```
 
 Como podemos ver, para esos dos actores, los resultados son bastante buenos.
@@ -560,10 +569,15 @@ Otra opción, puede ser aplicar la técnica de calibración explicada
 anteriormente, que aunque menos fiable, no tiene el problema del CSM,
 pues solo usa la imagen a analizar.
 
-Como referencia, el porcentaje de aciertos del ataque de Calibración
-en la base de datos Alaska2 es de un **65%**, mientras que usando
-la red EfficientNet B0 es de un **78**. Por lo que puede ser una
-buena alternativa cuando el DCI nos indica que el modelo no es fiable.
+Como referencia, en nuestras pruebas con imágenes de ALASKA2 el ataque de
+calibración no dio ningún falso positivo en 40 imágenes cover y, cuando la
+imagen original no era JPEG, detectó F5 en el 25%, el 83% y el 100% de las
+imágenes con *payloads* de 0,10, 0,20 y 0,40. Cuando la imagen original era
+JPEG, hacen falta *payloads* mayores, como hemos visto antes. El modelo
+EfficientNet B0 para nsF5 tiene una precisión de un **81%** en el conjunto
+de test de ALASKA2. Por lo que la calibración puede ser una buena
+alternativa cuando el DCI nos indica que el modelo no es fiable, sobre todo
+con *payloads* grandes.
 
 
 #### **¿Qué pasa cuando tenemos pocas imágenes (<10) del mismo actor?**

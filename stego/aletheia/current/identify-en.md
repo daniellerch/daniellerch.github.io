@@ -37,10 +37,29 @@ stegoanalysis tool, so we will rely on the detection methods that this tool
 implements. That is, we will not attempt to identify steganography schemes 
 for which we do not have detection methods.
 
-On the other hand, we will assume that trivial steganography methods such as 
-file concatenation, allowed by some file formats, drawing letters using 
-hard-to-see colors, data in a fully transparent alpha channel, and similar 
-tricks have already been verified.
+Before anything else, it is worth ruling out the simplest methods, which 
+are also very common: files appended after the end of the image, data in 
+comments or metadata, and messages in the least significant bits of images 
+with flat areas. Aletheia checks them with the **eof-check**, 
+**metadata-check** and **bit-planes** commands, which need only one image, 
+take milliseconds and give conclusive results (the **auto** command runs 
+the first two). For example:
+
+```bash
+$ ./aletheia.py eof-check suspicious_images/
+1.jpg: No data after the end of the image
+2.jpg: Hidden data found after the end of the image: 187 bytes at offset 52964, ZIP archive (or a ZIP-based document)
+
+$ ./aletheia.py metadata-check suspicious_images/
+1.jpg: No suspicious metadata
+2.jpg: No suspicious metadata
+```
+
+These commands are explained in the 
+[introduction to Aletheia](/stego/aletheia/current/intro-en/#quick-checks-appended-data-metadata-and-bit-planes).
+Other tricks, such as drawing letters using hard-to-see colors or data in a 
+fully transparent alpha channel, are covered in the article about 
+[stego-puzzles](/stego/aletheia/current/stego-puzzles-en/).
 
 It should be noted that what we are going to do is an **initial exploration**, 
 and that therefore, it only helps us to get a first idea about which 

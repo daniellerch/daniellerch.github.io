@@ -22,7 +22,7 @@ comments: false
 
 ## Contenido
 
-1. [Introducción](#introduccion)
+1. [Introducción](#introducción)
 2. [Bases de datos de imágenes](#bases-de-datos-de-imágenes)
 3. [Preparación de conjuntos de datos](#preparación-de-conjuntos-de-datos)
 4. [Entrenamiento de modelos](#entrenamiento-de-modelos)
@@ -73,8 +73,8 @@ Los parámetros usados son los siguientes:
 - **steghide-sim**: Vamos a usar el simulador de Steghide
 - **cover**: Directorio en el que se encuentran las imágenes *cover*.
 - **0.05-0.50**: Indicamos que se incrustará usando un ratio de inserción por píxel 
-(o en imágenes JPG, por coeficiente DCT diferente de cero) elegido 
-aleatoriamente entre el 0.04 y 0.50 del total
+(o en imágenes JPG, por coeficiente AC DCT diferente de cero) elegido 
+aleatoriamente entre 0.05 y 0.50
 - **stego**: Directorio en el que vamos a guardar las imágenes *stego*.
 
 
@@ -233,8 +233,8 @@ Si estamos usando un conjunto de datos para DCI, simplemente tenemos que
 cambiar algunos directorios: 
 
 ```bash
-./aletheia.py effnetb0 trset-s0/A_train/cover trset-s0/A_train/stego \
-        trset-s0/A_valid/cover trset-s0/A_valid/stego A-model 0 100 32
+./aletheia.py effnetb0 trset-dci-s0/A_train/cover trset-dci-s0/A_train/stego \
+        trset-dci-s0/A_valid/cover trset-dci-s0/A_valid/stego A-model 0 100 32
 ```
 
 
@@ -244,8 +244,8 @@ que usar imágens *stego* y *double*. El comando es el siguiente:
 
 
 ```bash
-./aletheia.py effnetb0 trset-s0/B_train/stego trset-s0/B_train/double \
-                       trset-s0/B_valid/stego trset-s0/B_valid/double B-model 0 100 32
+./aletheia.py effnetb0 trset-dci-s0/B_train/stego trset-dci-s0/B_train/double \
+                       trset-dci-s0/B_valid/stego trset-dci-s0/B_valid/double B-model 0 100 32
 ```
 
 Una vez terminado el proceso, ya disponemos de modelos preparados para ser usados.
@@ -266,7 +266,7 @@ $ ./aletheia.py effnetb0-score trset-s0/test/cover/ trset-s0/test/stego A-model.
 O usando el conjunto de datos DCI:
 
 ```bash
-$ ./aletheia.py effnetb0-score trset-s0/A_test/cover/ trset-s0/A_test/stego A-model.h5 0
+$ ./aletheia.py effnetb0-score trset-dci-s0/A_test/cover/ trset-dci-s0/A_test/stego A-model.h5 0
 0.945
 ```
 
@@ -281,7 +281,7 @@ Si queremos hacer predicciones directamente, por ejemplo, de imágenes que no
 sabemos si son *cover* o *stego*, podemos usar el comando **effnetb0-predict**:
 
 ```bash
-$ ./aletheia.py effnetb0-predict trset-s0/A_test/stego A-model.h5 0
+$ ./aletheia.py effnetb0-predict trset-s0/test/stego A-model.h5 0
 trset-s0/test/stego/75896.jpg 1.0
 trset-s0/test/stego/76067.jpg 0.005
 trset-s0/test/stego/76146.jpg 1.0
@@ -325,7 +325,7 @@ Hemos preparado un conjunto de prueba con CSM, veamos los resultados:
 
 
 ```bash
-$ ./aletheia.py effnetb0-dci-predict testset-A testset-B A-mode.h5 B-model.h5 0
+$ ./aletheia.py effnetb0-dci-predict testset-A testset-B A-model.h5 B-model.h5 0
 ...
 testset-A/971.jpg 0
 testset-A/9711.jpg 0
@@ -366,12 +366,12 @@ de prueba son del 98%, un poco alejado de la predicción hecha por DCI.
 
 
 Veamos ahora un ejemplo con CSM alto. Usaremos la base de datos 
-[LFW-FACES](https://paperswithcode.com/dataset/lfw).
+[LFW-FACES](https://vis-www.cs.umass.edu/lfw/).
 Procederemos igual que en el ejemplo anteior, obteniendo un conjunto de 500
 imágenes *cover* y 500 imágenes *stego*. Estos son los resultados:
 
 ```bash
-$ ./aletheia.py effnetb0-dci-predict testset-A testset-B A-mode.h5 B-model.h5 0
+$ ./aletheia.py effnetb0-dci-predict testset-A testset-B A-model.h5 B-model.h5 0
 ...
 A/Wang_Yingfan_0002.jpg INC
 A/Wang_Yingfan_0003.jpg INC

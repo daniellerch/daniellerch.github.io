@@ -26,7 +26,8 @@ comments: false
 3. [Information Hidden in the Alpha Channel](#information-hidden-in-the-alpha-channel)
 4. [EOF Techniques](#eof-techniques)
 5. [Metadata](#metadata)
-6. [Conclusion](#conclusion)
+6. [Messages in the bit planes](#messages-in-the-bit-planes)
+7. [Conclusion](#conclusion)
 
 <br>
 ## Introduction
@@ -74,11 +75,9 @@ original color.
 
 This technique is not hard to detect. It can be done, for example,
 using a filter that highlights the edges, ideal for our case, since we
-want to look for changes in color. The following Python code applies a
-high-pass filter through
-[convolution](https://en.wikipedia.org/wiki/Kernel_(image_processing)).
-
-This operation can be performed using the following Aletheia command:
+want to look for changes in color. We can apply a high-pass filter through
+[convolution](https://en.wikipedia.org/wiki/Kernel_(image_processing))
+with the following Aletheia command:
 
 ```bash
 $ ./aletheia.py hpf bender_stego.png bender_stego_broken.png
@@ -116,7 +115,7 @@ see how the information related to the pixel value is structured:
 
 ```python
 from imageio import imread
-I = misc.imread('homer.png')
+I = imread('homer.png')
 print(I[0,0])
 ```
 
@@ -236,7 +235,16 @@ Hello World!
 
 This method can be used in different file formats (not necessarily images). Some popular examples, besides GIF, are file formats like PNG or JPEG, among others.
 
-If the file is not a ZIP, as in this case, the extraction process can be a bit more complicated. In this instance, and also as a stegoanalysis tool, we have a command available in Aletheia:
+To find out whether an image has data after its end, without extracting it, we can use the **eof-check** command, which also identifies the type of data:
+
+```bash
+./aletheia.py eof-check groot_stego.gif
+Hidden data found after the end of the image: 175 bytes at offset 4099685, ZIP archive (or a ZIP-based document)
+```
+
+Data that cameras add after the image, such as the additional images of a multi-picture JPEG, is reported as such and not as hidden data. The **auto** command also runs this check on every image.
+
+If the file is not a ZIP, as in this case, the extraction process can be a bit more complicated. In this instance, and also as a steganalysis tool, we have a command available in Aletheia:
 
 
 ```
@@ -279,11 +287,52 @@ We can read the metadata using the Aletheia tool with the following command:
 ```bash
 ./aletheia.py print-metadata image.jpg
 ResolutionUnit           : 1
-YResolution              : (1, 1)
+YResolution              : 1.0
 YCbCrPositioning         : 1
-XResolution              : (1, 1)
+XResolution              : 1.0
 Artist                   : Hello World
 ```
+
+The **metadata-check** command looks for data hidden in comments, text 
+chunks of PNG images and unknown segments, for example a ZIP file or a long 
+base64 string, and for the signature of the encoder used by F5. It does not 
+inspect the EXIF fields, which are better read with **print-metadata**.
+
+```bash
+./aletheia.py metadata-check image_with_comment.jpg
+Hidden data indication: JPEG comment contains ZIP archive (or a ZIP-based document) (187 bytes)
+```
+
+
+<br>
+## Messages in the bit planes
+
+Another common technique in stego-puzzles is to hide the message in the 
+least significant bits (LSB) of the pixels, starting at the beginning of 
+the image. In natural images this cannot be seen with the naked eye, but in 
+the image formed by the LSB of each pixel (the bit plane 0) it often can. 
+The **bit-planes** command saves each bit plane of each channel as a black 
+and white image:
+
+```bash
+./aletheia.py bit-planes stego.png planes
+24 bit planes saved in planes
+```
+
+This is bit 0 of the red channel of an image with a text hidden in its first 
+rows. The text appears as a striped band at the top:
+
+<img class='image-center' src="{{ site.baseurl }}/stego/aletheia/current/resources/bit_plane_text_R0.png"/>
+
+The higher planes show the content of the image. For example, bit 7 of the 
+same channel:
+
+<img class='image-center' src="{{ site.baseurl }}/stego/aletheia/current/resources/bit_plane_text_R7.png"/>
+
+If the message is random or encrypted, it is hard to see in natural images, 
+but very easy in images with flat areas, such as logos or drawings. In these 
+cases the structural attacks (SPA, WS, etc.) also detect it.
+
 
 
 
@@ -291,7 +340,7 @@ Artist                   : Hello World
 <br>
 ## Conclusion
 
-Solving stego-puzzles encompasses a fascinating range of techniques and methods, as we have explored in this article. Using Aletheia, we have seen how hidden messages in images can be detected through drawn texts, information hidden in the alpha channel, using EOF techniques, and hiding data as metadata. Despite the security limitations of these techniques, their application in hacking challenges and stego-puzzles offers a valuable and educational perspective in the field of steganography.
+Solving stego-puzzles encompasses a fascinating range of techniques and methods, as we have explored in this article. Using Aletheia, we have seen how hidden messages in images can be detected through drawn texts, information hidden in the alpha channel, using EOF techniques, hiding data as metadata and in the bit planes. Despite the security limitations of these techniques, their application in hacking challenges and stego-puzzles offers a valuable and educational perspective in the field of steganography.
 
 
 

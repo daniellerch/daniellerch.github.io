@@ -37,12 +37,13 @@ sobre [esteganografía en imágenes](/image-steganography-es/).
 
 1. [Comandos de Aletheia](#comandos-de-aletheia)
 2. [Herramientas automatizadas](#herramientas-automatizadas)
-3. [Ataques estructurales](#ataques-estructurales)
-4. [Ataques de calibración](#ataques-de-calibración)
-5. [Simuladores](#simuladores)
-6. [Estegoanálisis basado en *Machine/Deep Learning*](#estegoanálisis-basado-en-machinedeep-learning)
-7. [Ataques de fuerza bruta](#ataques-de-fuerza-bruta)
-8. [Otras herramientas](#otras-herramientas)
+3. [Comprobaciones rápidas: datos añadidos, metadatos y planos de bits](#comprobaciones-rápidas-datos-añadidos-metadatos-y-planos-de-bits)
+4. [Ataques estructurales](#ataques-estructurales)
+5. [Ataques de calibración](#ataques-de-calibración)
+6. [Simuladores](#simuladores)
+7. [Estegoanálisis basado en *Machine/Deep Learning*](#estegoanálisis-basado-en-machinedeep-learning)
+8. [Ataques de fuerza bruta](#ataques-de-fuerza-bruta)
+9. [Otras herramientas](#otras-herramientas)
 
 
 <br>
@@ -61,7 +62,6 @@ un listado de los comandos disponibles.
 
 ```bash
 $ ./aletheia.py
-
 ./aletheia.py <command>
 
 COMMANDS:
@@ -69,12 +69,14 @@ COMMANDS:
   Automated tools:
   - auto:      Try different steganalysis methods.
   - dci:       Predict a set of images using DCI evaluation.
+  - dci-si:    Predict an image using the DCI-SI method.
 
   Structural LSB detectors (Statistical attacks to LSB replacement):
   - spa:           Sample Pairs Analysis.
   - rs:            RS attack.
   - ws:            Weighted Stego Attack.
   - triples:       Triples Attack.
+  - aump:          AUMP detector.
 
   Calibration attacks to JPEG steganography:
   - calibration:   Calibration attack on F5.
@@ -108,14 +110,25 @@ COMMANDS:
   - steghide-sim:         Steghide simulator.
   - outguess-sim:         Outguess simulator.
   - steganogan-sim:       SteganoGAN simulator.
+  - f5-sim:               F5 simulator.
 
   ML-based steganalysis:
   - split-sets:            Prepare sets for training and testing.
   - split-sets-dci:        Prepare sets for training and testing (DCI).
   - create-actors:         Prepare actors for training and testing.
+  - srnet:                 Train a model with SRNet.
+  - srnet-score:           Score with SRNet.
+  - srnet-predict:         Predict with SRNet.
   - effnetb0:              Train a model with EfficientNet B0.
   - effnetb0-score:        Score with EfficientNet B0.
   - effnetb0-predict:      Predict with EfficientNet B0.
+  - srnet-shift:           Train SRNet with cyclic-shift augmentation.
+  - srnet-shift-pairs:     Train SRNet with shifts and cover/stego pairs.
+  - srnet-shift-score:     Score with the shift-augmented SRNet.
+  - srnet-shift-predict:   Predict with the shift-augmented SRNet.
+  - effnetb0-shift:        Train EfficientNet B0 with cyclic-shift augmentation.
+  - effnetb0-shift-score:  Score with the shift-augmented EfficientNet B0.
+  - effnetb0-shift-predict: Predict with the shift-augmented EfficientNet B0.
   - effnetb0-dci-score:    DCI Score with EfficientNet B0.
   - effnetb0-dci-predict:  DCI Prediction with EfficientNet B0.
   - e4s:                   Train Ensemble Classifiers for Steganalysis.
@@ -134,15 +147,17 @@ COMMANDS:
   - hpf:                   High-pass filter.
   - print-diffs:           Differences between two images.
   - print-dct-diffs:       Differences between the DCT coefficients of two JPEG images.
-  - print-pixels:          Print a range of píxels.
+  - print-pixels:          Print a range of pixels.
   - print-coeffs:          Print a range of JPEG coefficients.
   - rm-alpha:              Opacity of the alpha channel to 255.
   - plot-histogram:        Plot histogram.
-  - plot-histogram-diff:   Plot histogram of differences.
   - plot-dct-histogram:    Plot DCT histogram.
-  - eof-extrat:            Extract the data after EOF.
+  - bit-planes:            Save the bit planes of each channel as images.
+  - eof-check:             Detect data after the end of the image.
+  - metadata-check:        Detect suspicious metadata and encoder signatures.
+  - eof-extract:           Extract the data after EOF.
   - print-metadata:        Print Exif metadata.
-
+  - download-external:     Download all the external code (Octave, F5, e4s).
 ```
 
 
@@ -154,11 +169,11 @@ solo tenemos que ejecutar dicho comando:
 
 ```bash
 $ ./aletheia.py ws
-./aletheia.py ws <image>
+./aletheia.py ws <image> [threshold]
 ```
 
-Como podemos ver, este comando solo necesita recibir como parámetro
-la imagen que queremos analizar. Por lo tanto, podemos efectuar el
+Como podemos ver, este comando necesita la imagen que queremos analizar
+y, opcionalmente, el umbral de detección. Por lo tanto, podemos efectuar el
 ataque con un comando como el siguiente:
 
 ```bash
@@ -189,6 +204,7 @@ la sección:
   Automated tools:
   - auto:      Try different steganalysis methods.
   - dci:       Predict a set of images using DCI evaluation.
+  - dci-si:    Predict an image using the DCI-SI method.
 ```
 
 **El comando "auto"**:
@@ -346,9 +362,71 @@ planas, donde la inserción simulada es muy fácil de detectar.
 
 
 <br>
+## Comprobaciones rápidas: datos añadidos, metadatos y planos de bits
+
+Antes de usar ataques estadísticos o modelos, conviene descartar las formas
+más sencillas de ocultar datos, que también son muy habituales: ficheros
+añadidos tras el final de la imagen, datos guardados en comentarios o
+metadatos, y mensajes ocultos en los bits menos significativos de imágenes
+con zonas planas. Estas comprobaciones solo necesitan la imagen, tardan
+milisegundos y, cuando encuentran algo, el resultado es concluyente. El
+comando **auto** ejecuta las dos primeras en todas las imágenes.
+
+El comando **eof-check** busca datos tras el final de una imagen JPEG, PNG
+o GIF y los identifica por su firma:
+
+```bash
+$ ./aletheia.py eof-check sample_images/input/special/eof-payload.png
+Hidden data found after the end of the image: 187 bytes at offset 368751, ZIP archive (or a ZIP-based document)
+```
+
+Los datos que las cámaras añaden tras la imagen, como el *gain map* de un
+JPEG multiimagen, se indican como tales y no como datos ocultos. Los datos
+se pueden extraer con **eof-extract**.
+
+El comando **metadata-check** busca datos en comentarios, *chunks* de texto
+y segmentos desconocidos, y la firma del codificador JPEG que usa F5:
+
+```bash
+$ ./aletheia.py metadata-check sample_images/input/special/metadata-comment-zip.jpg
+Hidden data indication: JPEG comment contains ZIP archive (or a ZIP-based document) (187 bytes)
+
+$ ./aletheia.py metadata-check sample_images/input/special/f5-signature.jpg
+Hidden data indication: F5 signature: gd-jpeg comment written by the Java encoder of F5, not by gd/libjpeg
+```
+
+F5 escribe el mismo comentario que la librería gd, pero con su propio
+codificador Java, cuya estructura de fichero es distinta de la de gd
+(libjpeg). Steghide y OutGuess no dejan firma.
+
+Finalmente, el comando **bit-planes** guarda cada plano de bits de cada
+canal como una imagen en blanco y negro, lo que permite ver mensajes
+ocultos de forma secuencial en el LSB:
+
+```bash
+$ ./aletheia.py bit-planes sample_images/input/special/lsb-sequential-text.png planes
+24 bit planes saved in planes
+```
+
+Este es el bit 0 (el LSB) del canal rojo. El texto oculto al principio de
+la imagen aparece como una franja rayada en la parte superior:
+
+<img class='image-center' src="{{ site.baseurl }}/stego/aletheia/current/resources/bit_plane_text_R0.png"/>
+
+En imágenes naturales el plano LSB ya parece ruido, por lo que un mensaje
+aleatorio o cifrado no se ve. En imágenes con zonas planas, sí:
+
+<img class='image-center' src="{{ site.baseurl }}/stego/aletheia/current/resources/bit_plane_flat_R0.png"/>
+
+El comando **bit-planes** no admite imágenes JPEG, pues el mensaje no está
+en los píxeles, ni imágenes con paleta (GIF, PNG con paleta), pues sus
+píxeles son índices de una tabla de colores.
+
+
+<br>
 ## Ataques estructurales
 
-Los ataques estrucucturales estan diseñados para detectar algoritmos que 
+Los ataques estructurales están diseñados para detectar algoritmos que 
 usan la técnica de sustitución del bit menos significativo (LSB 
 *replacement*). Esta técnica es usada por herramientas como 
 [OpenStego](https://www.openstego.com/) o
@@ -359,16 +437,16 @@ Corresponde a la sección:
 
 ```bash
   Structural LSB detectors (Statistical attacks to LSB replacement):
-  - sp:            Sample Pairs Analysis (Octave vesion).
-  - ws:            Weighted Stego Attack.
-  - triples:       Triples Attack.
   - spa:           Sample Pairs Analysis.
   - rs:            RS attack.
+  - ws:            Weighted Stego Attack.
+  - triples:       Triples Attack.
+  - aump:          AUMP detector.
 ```
 
 
 
-Aletheia implementa ataques estructurados como el ataque RS, el ataque SPA, 
+Aletheia implementa ataques estructurales como el ataque RS, el ataque SPA, 
 el ataque WS, etc. En el primer apartado hemos visto un ejemplo de uso del
 ataque WS. Ahora, vemos un ejemplo del ataque SPA.
 
@@ -380,7 +458,25 @@ Hidden data found in channel G 0.441
 Hidden data found in channel B 0.443
 ``` 
 
-Como vemos, encuentra información oculta en los tres canales.
+Como podemos ver, encuentra información oculta en los tres canales.
+
+Aletheia también implementa el detector AUMP, que además de decidir si hay
+datos ocultos estima el *payload*:
+
+```bash
+$ ./aletheia.py aump sample_images/auto/spatial/00084_lsbr.png
+Using threshold: 3
+Hidden data found in channel R. Estimated payload: 0.31 (AUMP statistic: 11.126)
+Hidden data found in channel G. Estimated payload: 0.34 (AUMP statistic: 12.265)
+Hidden data found in channel B. Estimated payload: 0.363 (AUMP statistic: 12.904)
+```
+
+La estimación del *payload* de AUMP suele quedar un 10-15% por debajo de la
+real.
+
+Todos estos ataques rechazan las imágenes JPEG (un mensaje en el LSB de los
+píxeles no sobrevive a la compresión JPEG, y las imágenes JPEG
+descomprimidas dan falsos positivos) y las imágenes con paleta.
 
 <br>
 ## Ataques de calibración
@@ -451,6 +547,7 @@ Corresponde a la sección:
   - steghide-sim:         Steghide simulator.
   - outguess-sim:         Outguess simulator.
   - steganogan-sim:       SteganoGAN simulator.
+  - f5-sim:               F5 simulator.
 ```
 
 En el siguiente ejemplo ocultamos mensajes aleatorios usando la 
@@ -501,9 +598,19 @@ Las herramientas usadas para crear y usar modelos de
   - split-sets:            Prepare sets for training and testing.
   - split-sets-dci:        Prepare sets for training and testing (DCI).
   - create-actors:         Prepare actors for training and testing.
+  - srnet:                 Train a model with SRNet.
+  - srnet-score:           Score with SRNet.
+  - srnet-predict:         Predict with SRNet.
   - effnetb0:              Train a model with EfficientNet B0.
   - effnetb0-score:        Score with EfficientNet B0.
   - effnetb0-predict:      Predict with EfficientNet B0.
+  - srnet-shift:           Train SRNet with cyclic-shift augmentation.
+  - srnet-shift-pairs:     Train SRNet with shifts and cover/stego pairs.
+  - srnet-shift-score:     Score with the shift-augmented SRNet.
+  - srnet-shift-predict:   Predict with the shift-augmented SRNet.
+  - effnetb0-shift:        Train EfficientNet B0 with cyclic-shift augmentation.
+  - effnetb0-shift-score:  Score with the shift-augmented EfficientNet B0.
+  - effnetb0-shift-predict: Predict with the shift-augmented EfficientNet B0.
   - effnetb0-dci-score:    DCI Score with EfficientNet B0.
   - effnetb0-dci-predict:  DCI Prediction with EfficientNet B0.
   - e4s:                   Train Ensemble Classifiers for Steganalysis.
@@ -543,6 +650,7 @@ Corresponde a la sección:
 
 ```bash
   Find password by brute force using a list of passwords:
+  - brute-force-f5:            Brute force a password using F5
   - brute-force-steghide:      Brute force a password using StegHide
   - brute-force-outguess:      Brute force a password using Outguess
   - brute-force-openstego:     Brute force a password using OpenStego
@@ -552,50 +660,39 @@ Corresponde a la sección:
 
 Podemos realizar ataques a diferentes herramientas de esteganografía. 
 Aquí, vamos a ver solo dos ataques, pues todos son similares.
-
+Aletheia incluye imágenes de prueba para estos ataques en
+**sample_images/bruteforce**, junto con una pequeña lista de contraseñas.
 
 Primero, veamos como realizar un ataque a la conocida herramienta
-[OpenStego](https://www.openstego.com/). 
-
-Ocultamos un mensaje en una imagen PNG, protegida por contraseña:
-
+[OpenStego](https://www.openstego.com/). Un mensaje se puede ocultar en una
+imagen PNG, protegido por contraseña, con un comando como el siguiente:
 
 ```bash
-$ openstego embed -p 123456 -mf secret.txt -cf sample_images/input/spatial-color/00084.png -sf stego.png
+$ openstego embed -p <password> -mf secret.txt -cf cover.png -sf stego.png
 ```
 
 A continuación, usamos Aletheia para encontrar la contraseña y extraer el mensaje:
 
 ```bash
-./aletheia.py brute-force-openstego stego.png resources/passwords.txt 
+$ ./aletheia.py brute-force-openstego sample_images/bruteforce/openstego-password.png sample_images/bruteforce/passwords.txt
 Using 16 processes
-Completed: 0.0%    
-Password found: 123456
+Password found: aletheia-test-password
 ```
-
-
-
 
 Ahora realizaremos un ataque a [Steghide](http://steghide.sourceforge.net/).
-Ocultamos un mensaje usando esta herramienta, en una imagen JPEG:
+Un mensaje se puede ocultar en una imagen JPEG con:
 
 ```bash
-$ steghide embed -cf cover.jpg -sf test.jpg -p 12345ab
-Hello World!
-embedding standard input in "cover.jpg"... done
-writing stego file "image.jpg"... done
+$ steghide embed -cf cover.jpg -sf stego.jpg -ef secret.txt -p <password>
 ```
 
-A continuación, usamos Aletheia para encontrar la contraseña y extraer el mensaje:
+Y usamos Aletheia para encontrar la contraseña:
 
 ```bash
-./aletheia.py brute-force-steghide test.jpg resources/passwords.txt 
+$ ./aletheia.py brute-force-steghide sample_images/bruteforce/steghide-password.jpg sample_images/bruteforce/passwords.txt
 Using 16 processes
-Completed: 0.4%    
-Password found: 12345ab
+Password found: aletheia-test-password
 ```
-
-
 
 
 
@@ -610,14 +707,29 @@ tareas. Todos ellos están agrupados en la última sección:
   - hpf:                   High-pass filter.
   - print-diffs:           Differences between two images.
   - print-dct-diffs:       Differences between the DCT coefficients of two JPEG images.
+  - print-pixels:          Print a range of pixels.
+  - print-coeffs:          Print a range of JPEG coefficients.
   - rm-alpha:              Opacity of the alpha channel to 255.
   - plot-histogram:        Plot histogram.
-  - plot-histogram-diff:   Plot histogram of differences.
   - plot-dct-histogram:    Plot DCT histogram.
+  - bit-planes:            Save the bit planes of each channel as images.
+  - eof-check:             Detect data after the end of the image.
+  - metadata-check:        Detect suspicious metadata and encoder signatures.
+  - eof-extract:           Extract the data after EOF.
+  - print-metadata:        Print Exif metadata.
+  - download-external:     Download all the external code (Octave, F5, e4s).
 ```
 
 
-No explicaremos estos comandos. Solo mencionar, que los dos comandos más
+Los comandos **bit-planes**, **eof-check**, **metadata-check**,
+**eof-extract** y **print-metadata** se explican en el apartado de
+[comprobaciones rápidas](#comprobaciones-rápidas-datos-añadidos-metadatos-y-planos-de-bits)
+y en el artículo sobre [stego-puzzles](/stego/aletheia/current/stego-puzzles-es/).
+El comando **download-external** descarga todo el código externo que
+necesitan algunos comandos (código Octave, F5 y e4s), tras aceptar sus
+licencias.
+
+No explicaremos el resto de estos comandos. Solo mencionar, que los dos comandos más
 interesantes son **print-diffs** y **print-dct-diffs**. Estos nos permiten ver las
 diferencias entre una imagen *cover* y la misma imagen *stego* (con un mensaje oculto).
 Esto resulta muy útil cuando analizamos una herramienta de esteganografía y no sabemos

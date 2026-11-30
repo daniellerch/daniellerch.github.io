@@ -26,7 +26,7 @@ comments: false
 3. [Calibration attack](#calibration-attack)
 4. [Steganalysis with Deep Learning](#steganalysis-with-deep-learning)
 5. [Can we trust the model?](#can-we-trust-the-model)
-7. [References](#references)
+6. [References](#references)
 
 
 <br>
@@ -38,8 +38,9 @@ in JPEG images. Unlike previous methods, like
 F5 does not modify the DCT coefficient histogram as much, so it is able 
 to avoid the statistical attacks that existed when it was published.
 
-To hide information, F5 adds 1 to the coefficients with a positive value 
-and subtracts one from the coefficients with a negative value. 
+To hide information, F5 decreases the absolute value of the coefficients: 
+it subtracts 1 from the coefficients with a positive value and adds 1 to 
+the coefficients with a negative value. 
 The coefficients with a zero value are not modified, as this would alter 
 the statistic of the image significantly.
 
@@ -57,8 +58,8 @@ This problem is known as *shrinkage*.
 
 
 On the other hand, F5 uses *matrix embedding* techniques to hide 
-the information. This allows to hide the same amount of data.
-with fewer changes to the image, 
+the information. This allows it to hide the same amount of data with 
+fewer changes to the image.
 
 The original implementation of F5 is written in Java and can be 
 easily found on the Internet, although there is no official 
@@ -88,6 +89,11 @@ echo "My secret data" > secret.txt
 java Embed -e secret.txt lena3.jpg lena3_f5.jpg 
 ```
 
+> NOTE: With Java 9 or later, F5 needs the option 
+> `--add-exports=java.base/sun.security.provider=ALL-UNNAMED` 
+> (Aletheia adds it automatically). F5 also compresses the image again, 
+> with quality 80 unless another quality is given with `-q`.
+
 <br>
 The name **nsF5** [[2](#references)] comes from *non shrinkage F5*. 
 This algorithm uses **WPC** or *Wet Paper codes* techniques to hide 
@@ -113,8 +119,9 @@ with the following command:
 ```
 
 > NOTE: In the previous command 0.2 corresponds to the *payload*, 
-> that is, we are hiding a message whose size is 20% of the total 
-> number of coefficients other than zero.
+> that is, we are hiding 0.2 bits per nonzero AC coefficient. The same 
+> definition is used by the **f5-sim** simulator and by the other JPEG 
+> simulators.
 
 With a cover image and its corresponding stego image we can use 
 Aletheia to see the type of modifications that are made. We do
@@ -157,7 +164,8 @@ change. Information is displayed in triplets of values. The first value
 of the triplet corresponds to the original value of the coefficient, 
 the second corresponds to the value of the modified coefficient and the 
 third to the difference between the two. Thus, we can see how negative 
-values always decrease and positive values always increase. We can also 
+values always increase and positive values always decrease, that is, 
+their absolute value always decreases. We can also 
 see that there is no case in which a zero is modified.
 
 In the second part of Aletheia's output we see a summary of the variation 
@@ -350,9 +358,10 @@ If we suspect that a particular steganography method is being used,
 we can directly use the appropriate model to make the prediction.
 
 Aletheia has multiple Deep Learning models already trained, waiting 
-to be used. For F5, we have the model 
-**aletheia-models/effnetb0-A-alaska2-f5.h5**, 
+to be used. For nsF5, we have the model 
+**aletheia-models/effnetb0-A-alaska2-nsf5.h5**, 
 which uses the neural network EfficientNet B0 [[4](#references)].
+There is also a model for F5 (**effnetb0-A-alaska2-f5.h5**).
 
 
 
@@ -363,16 +372,16 @@ Let's make a prediction for actor A1:
 ```bash
 ./aletheia.py effnetb0-predict actors/A1 aletheia-models/effnetb0-A-alaska2-nsf5.h5 0
 ...
-actors/A1/1.jpg 0.086
-actors/A1/10.jpg 0.143
-actors/A1/2.jpg 0.418
-actors/A1/3.jpg 0.226
-actors/A1/4.jpg 0.11
-actors/A1/5.jpg 0.074
-actors/A1/6.jpg 0.393
-actors/A1/7.jpg 0.668
-actors/A1/8.jpg 0.256
-actors/A1/9.jpg 0.282
+actors/A1/1.jpg 0.059
+actors/A1/10.jpg 0.177
+actors/A1/2.jpg 0.23
+actors/A1/3.jpg 0.119
+actors/A1/4.jpg 0.059
+actors/A1/5.jpg 0.116
+actors/A1/6.jpg 0.155
+actors/A1/7.jpg 0.194
+actors/A1/8.jpg 0.528
+actors/A1/9.jpg 0.301
 ```
 
 Let's now make a prediction for actor A3:
@@ -380,16 +389,16 @@ Let's now make a prediction for actor A3:
 ```bash
 ./aletheia.py effnetb0-predict actors/A3 aletheia-models/effnetb0-A-alaska2-nsf5.h5 0
 ...
-actors/A3/1.jpg 0.643
-actors/A3/10.jpg 0.121
-actors/A3/2.jpg 0.999
-actors/A3/3.jpg 0.542
-actors/A3/4.jpg 0.6
-actors/A3/5.jpg 0.918
-actors/A3/6.jpg 0.922
-actors/A3/7.jpg 0.636
-actors/A3/8.jpg 0.931
-actors/A3/9.jpg 0.874
+actors/A3/1.jpg 0.996
+actors/A3/10.jpg 0.085
+actors/A3/2.jpg 1.0
+actors/A3/3.jpg 0.962
+actors/A3/4.jpg 0.77
+actors/A3/5.jpg 0.995
+actors/A3/6.jpg 0.959
+actors/A3/7.jpg 0.217
+actors/A3/8.jpg 1.0
+actors/A3/9.jpg 0.941
 ```
 
 As we can see, for those two actors, the results are quite good.
@@ -409,7 +418,7 @@ of the prediction is greatly reduced.
 
 
 
-In the next section, we will use Aletheia's **DCI** [[5](# references)] 
+In the next section, we will use Aletheia's **DCI** [[5](#references)] 
 method, which allows us to deal with the CSM.
 
 
@@ -566,10 +575,14 @@ Another option may be to apply the calibration technique explained above,
 which although less reliable, does not have the problem of the CSM, since 
 it only uses the image to be analyzed.
 
-As a reference, the accuracy of the Calibration attack applied to the 
-Alaska2 testing set is about **65%**. The accuracy of EfficientNet B0 
-with the same set is about **78%**. So it can be a good alternative 
-when the DCI indicates that the model is not reliable.
+As a reference, in our tests with ALASKA2 images the calibration attack 
+gave no false positives on 40 cover images and, when the original image 
+was not a JPEG, detected F5 in 25%, 83% and 100% of the images with 
+payloads of 0.10, 0.20 and 0.40. When the original image was a JPEG, larger 
+payloads are needed, as shown above. The EfficientNet B0 model for nsF5 
+has an accuracy of about **81%** on the ALASKA2 test set. So calibration 
+can be a good alternative when the DCI indicates that the model is not 
+reliable, especially with large payloads.
 
 
 

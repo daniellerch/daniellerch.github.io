@@ -21,8 +21,8 @@ comments: false
 
 1. [Motivación](#motivación)
 2. [Preparación de datos](#preparación-de-datos)
-3. [Estegoanálisis de actores](#Estegoanálisis-de-actores)
-4. [Casos de estudio](#Casos de estudio)
+3. [Estegoanálisis de actores](#estegoanálisis-de-actores)
+4. [Casos de estudio](#casos-de-estudio)
    1. [Caso de estudio #1](#caso-de-estudio-1)
    2. [Caso de estudio #2](#caso-de-estudio-2)
    3. [Caso de estudio #3](#caso-de-estudio-3)
@@ -54,7 +54,7 @@ mayor cantidad de datos para evaluar fortalece la precisión del análisis
 en general.
 
 El análisis grupal de imágenes ofrece posibilidades como la aplicación de 
-técnicas de detección de inconsistencias de clasificación otécnicas DCI 
+técnicas de detección de inconsistencias de clasificación o técnicas DCI 
 [[ 2 ](#referencias)] (Detection of Classifier Inconsistencies). 
 Este enfoque permite examinar un conjunto de imágenes para determinar si la 
 clasificación es consistente, permitiendo conocer la fiabilidad de los 
@@ -89,17 +89,16 @@ Si ejecutamos el comando sin parámetros, podemos ver que parámetros requiere:
 $ ./aletheia.py create-actors
 ./aletheia.py create-actors <cover-dir> <stego-dir> <output-dir> <#innocent> <#guilty> <min-max> <seed>
 
-     cover-dir:    Directory containing cover images
-     stego-dir:    Directory containing stego images
-     output-dir:   Output directory where actors will be created
-     #innocent     Number of innocent actors
-     #guilty:      Number of guilty actors
-     min-max:      Range of images for each actor
-     seed:         Seed for reproducible results
-
+  - cover-dir:    Directory containing cover images
+  - stego-dir:    Directory containing stego images
+  - output-dir:   Output directory where actors will be created
+  - #innocent     Number of innocent actors
+  - #guilty:      Number of guilty actors
+  - min-max:      Range of images for each actor
+  - seed:         Seed for reproducible results
 ```
 
-Este comando usa un directorio que contiene imágenes cover "cover-dir)"
+Este comando usa un directorio que contiene imágenes cover "cover-dir"
 y un directorio que contiene imágenes stego "stego-dir" para crear actores 
 inocentes y culpables. Usaremos los parámetros "#innocent" y "#guilty", 
 para indicar el número de actores inocentes y el número de actores culpables 
@@ -108,7 +107,7 @@ los actores culpables generados tendrán como mínimo una imagen stego, el resto
 pueden ser cover (se elige aleatoriamente el número de cover y de stego). 
 El parámetro "min-max" nos permite indicar el rango de imágenes que se usarán 
 para cada actor. Por ejemplo, si seleccionamos como rango 10-50, cada actor 
-que se genere tendrá entre 10 y 50 imagenes (un número seleccionado 
+que se genere tendrá entre 10 y 50 imágenes (un número seleccionado 
 aleatoriamente). Finalmente "seed" nos permite seleccionar una semilla 
 (un número) para inicializar el generador de números aleatorios. Esto nos 
 permitirá poder repetir la misma selección de imágenes si en el futuro 
@@ -142,11 +141,11 @@ que proporciona Aletheia. Para este ejemplo vamos a usar el simulador de
 
 ```bash
 $ mkdir stego-images
-$ /aletheia.py nsf5-color-sim sample_images/alaska2jpg_tst/ 0.10-0.50 stego-images/
+$ ./aletheia.py nsf5-color-sim sample_images/alaska2jpg_tst/ 0.10-0.50 stego-images/
 ```
 
-De esta manera obtenemos imágenes stego a partir de las imágenes cover, i
-incrustando mensajes de un tamaño seleccionado aletaroriamente entre 0.10 y 0.50.
+De esta manera obtenemos imágenes stego a partir de las imágenes cover,
+incrustando mensajes de un tamaño seleccionado aleatoriamente entre 0.10 y 0.50.
 Esto significa que el tamaño del mensaje será de entre un 10% y un 50% del 
 total disponible para incrustar información.
 
@@ -209,10 +208,10 @@ Aletheia proporciona muchas herramientas para realizar estegoanálisis de
 imágenes. En el apartado siguiente vamos a ver diferentes casos de estudio,
 en los que veremos como usar Aletheia en escenarios con actores. Algunas
 de las herramientas que usaremos son las mismas que usamos para escenarios
-no basados en actores, que ja se han visto en 
+no basados en actores, que ya se han visto en 
 [otros artículos sobre estegoanálisis con Aletheia](/stegolab-es/#aletheia).
 
-Adicionalmente, en este artículo nos centrearemos en el uso del comando "dci".
+Adicionalmente, en este artículo nos centraremos en el uso del comando "dci".
 
 <span style='color:red'> XXX </span>
 

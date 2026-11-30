@@ -27,7 +27,7 @@ comments: false
 3. [Steganalysis using Deep Learning](#steganalysis-using-deep-learning)
 4. [Can we trust the model?](#can-we-trust-the-model)
 5. [Bruteforce attack](#bruteforce-attack)
-5. [References](#references)
+6. [References](#references)
 
 
 <br>
@@ -223,6 +223,7 @@ Let's make a prediction for actor A2:
 
 ```bash
 ./aletheia.py effnetb0-predict actors/A2 aletheia-models/effnetb0-A-alaska2-steghide.h5 0
+...
 actors/A2/1.jpg 1.0
 actors/A2/10.jpg 1.0
 actors/A2/2.jpg 1.0
@@ -411,10 +412,9 @@ Aletheia gives us the possibility to carry out a brute force attack to find the 
 Let's see an example:
 
 ```bash
-./aletheia.py brute-force-steghide test.jpg resources/passwords.txt 
+./aletheia.py brute-force-steghide sample_images/bruteforce/steghide-password.jpg sample_images/bruteforce/passwords.txt
 Using 16 processes
-Completed: 0.4%    
-Password found: 12345ab
+Password found: aletheia-test-password
 ```
 
 

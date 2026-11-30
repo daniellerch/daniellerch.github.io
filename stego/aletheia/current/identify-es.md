@@ -39,10 +39,29 @@ en los métodos de detección que incorpora esta herramienta. Es decir, no
 intentaremos identificar esquemas de esteganografía para los que no disponemos
 de métodos de detección.
 
-Por otra parte, supondremos que ya se han verificado métodos de esteganografía
-triviales como el concatenado de archivos, que permiten algunos formatos de 
-imagen, el dibujado de letras usando colores difíciles de ver, datos en un
-canal alfa totalmente transparente y trucos similares.
+Antes que nada, conviene descartar los métodos más sencillos, que también
+son muy habituales: ficheros añadidos tras el final de la imagen, datos en
+comentarios o metadatos, y mensajes en los bits menos significativos de
+imágenes con zonas planas. Aletheia los comprueba con los comandos
+**eof-check**, **metadata-check** y **bit-planes**, que solo necesitan una
+imagen, tardan milisegundos y dan resultados concluyentes (el comando
+**auto** ejecuta los dos primeros). Por ejemplo:
+
+```bash
+$ ./aletheia.py eof-check suspicious_images/
+1.jpg: No data after the end of the image
+2.jpg: Hidden data found after the end of the image: 187 bytes at offset 52964, ZIP archive (or a ZIP-based document)
+
+$ ./aletheia.py metadata-check suspicious_images/
+1.jpg: No suspicious metadata
+2.jpg: No suspicious metadata
+```
+
+Estos comandos se explican en la
+[introducción a Aletheia](/stego/aletheia/current/intro-es/#comprobaciones-rápidas-datos-añadidos-metadatos-y-planos-de-bits).
+Otros trucos, como el dibujado de letras usando colores difíciles de ver o
+los datos en un canal alfa totalmente transparente, se tratan en el
+artículo sobre [stego-puzzles](/stego/aletheia/current/stego-puzzles-es/).
 
 Cabe destacar que lo que vamos a hacer es una **exploración inicial**, y que
 por lo tanto, únicamente nos sirve para hacernos una primera idea de cuáles 

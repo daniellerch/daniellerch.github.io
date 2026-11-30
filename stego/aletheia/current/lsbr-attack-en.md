@@ -22,7 +22,7 @@ steganalysis tool [Aletheia](https://github.com/daniellerch/aletheia).
 
 1. [How LSB replacement works](#how-lsb-replacement-works)
 2. [OpenStego](#openstego)
-3. [OpenPuff](#openstego)
+3. [OpenPuff](#openpuff)
 4. [Initial exploration](#initial-exploration)
 5. [Structural steganalysis](#structural-steganalysis)
 6. [Brute force attack on OpenStego](#brute-force-attack-on-openstego)
@@ -179,38 +179,38 @@ We can see that OpenStego does indeed use LSB replacement by comparing an origin
 $ ./aletheia.py print-diffs monarch.png monarch_openstego.png
 
 Channel 1:
-[(98, 99, 1), (108, 109, 1), (155, 154, -1), (182, 183, 1), ...]
-[(157, 156, -1), (134, 135, 1), (78, 79, 1), (74, 75, 1), ...]
-[(88, 89, 1), (116, 117, 1), (121, 120, -1), (128, 129, 1), ...]
-[(131, 130, -1), (111, 110, -1), (96, 97, 1), (99, 98, -1), ...]
-[(128, 129, 1), (139, 138, -1), (145, 144, -1), (123, 122, -1), ...]
-[(208, 209, 1), (149, 148, -1), (101, 100, -1), (77, 76, -1), ...]
-[(104, 105, 1), (134, 135, 1), (128, 129, 1), (131, 130, -1), ...]
-[(98, 99, 1), (98, 99, 1), (107, 106, -1), (138, 139, 1), ...]
-[(217, 216, -1), (174, 175, 1), (151, 150, -1), (84, 85, 1), ...]
+[(98, 99, 1), (129, 128, -1), (132, 133, 1), (160, 161, 1), (206, 207, 1)]
+[(219, 218, -1), (221, 220, -1), (212, 213, 1), (155, 154, -1), (154, 155, 1)]
+[(143, 142, -1), (167, 166, -1), (134, 135, 1), (112, 113, 1), (98, 99, 1)]
+[(82, 83, 1), (78, 79, 1), (81, 80, -1), (76, 77, 1), (89, 88, -1)]
+[(103, 102, -1), (113, 112, -1), (116, 117, 1), (114, 115, 1), (121, 120, -1)]
+[(130, 131, 1), (132, 133, 1), (109, 108, -1), (106, 107, 1), (103, 102, -1)]
+[(102, 103, 1), (101, 100, -1), (99, 98, -1), (98, 99, 1), (100, 101, 1)]
+[(118, 119, 1), (122, 123, 1), (128, 129, 1), (123, 122, -1), (137, 136, -1)]
+[(139, 138, -1), (141, 140, -1), (141, 140, -1), (145, 144, -1), (125, 124, -1)]
 
 ...
 ```
 
-We see that pixels are usually modified by one unit. For example, the original value of the first modified pixel is 98, which is modified to 99, a +1 operation. The third is a pixel with value 155 which becomes 154, an operation of -1. The important detail to pay attention to is that the operations are not indiscriminately +1 or -1 (which would indicate that it is LSB matching), but that the odd pixels are always modified with -1 and the even with +1. This tells us that LSB replacement is being used, since it is precisely the effect of replacing the least significant bit of each pixel.
+We see that pixels are usually modified by one unit. For example, the original value of the first modified pixel is 98, which is modified to 99, a +1 operation. The second is a pixel with value 129 which becomes 128, an operation of -1. The important detail to pay attention to is that the operations are not indiscriminately +1 or -1 (which would indicate that it is LSB matching), but that the odd pixels are always modified with -1 and the even with +1. This tells us that LSB replacement is being used, since it is precisely the effect of replacing the least significant bit of each pixel.
 
 
 If we run the same command with the OpenPuff images, we get similar results:
 
 
 ```bash
-./aletheia.py print-diffs peppers3.png peppers3_openpuff.png 
+$ ./aletheia.py print-diffs peppers3.png peppers3_openpuff.png
 
 Channel 1:
-[(147, 146, -1), (177, 176, -1), (177, 176, -1), (169, 168, -1), ...]
-[(181, 180, -1), (180, 181, 1), (179, 178, -1), (178, 179, 1), ...]
-[(176, 177, 1), (175, 174, -1), (165, 164, -1), (170, 171, 1), ...]
-[(184, 185, 1), (159, 158, -1), (144, 145, 1), (186, 187, 1), ...]
-[(191, 190, -1), (192, 193, 1), (186, 187, 1), (187, 186, -1), ...]
-[(144, 145, 1), (149, 148, -1), (199, 198, -1), (200, 201, 1), ...]
-[(201, 200, -1), (198, 199, 1), (201, 200, -1), (200, 201, 1), ...]
-[(180, 181, 1), (179, 178, -1), (180, 181, 1), (183, 182, -1), ...]
-[(183, 182, -1), (183, 182, -1), (183, 182, -1), (209, 208, -1), ...]
+[(147, 146, -1), (177, 176, -1), (177, 176, -1), (169, 168, -1), (180, 181, 1)]
+[(181, 180, -1), (180, 181, 1), (179, 178, -1), (178, 179, 1), (177, 176, -1)]
+[(176, 177, 1), (175, 174, -1), (165, 164, -1), (170, 171, 1), (178, 179, 1)]
+[(184, 185, 1), (159, 158, -1), (144, 145, 1), (186, 187, 1), (191, 190, -1)]
+[(191, 190, -1), (192, 193, 1), (186, 187, 1), (187, 186, -1), (152, 153, 1)]
+[(144, 145, 1), (149, 148, -1), (199, 198, -1), (200, 201, 1), (198, 199, 1)]
+[(201, 200, -1), (198, 199, 1), (201, 200, -1), (200, 201, 1), (197, 196, -1)]
+[(180, 181, 1), (179, 178, -1), (180, 181, 1), (183, 182, -1), (184, 185, 1)]
+[(183, 182, -1), (183, 182, -1), (183, 182, -1), (209, 208, -1), (92, 93, 1)]
 
 ...
 ```
@@ -225,27 +225,31 @@ Since we know LSB replacement is being used, we can use all the attacks Aletheia
 
 Cover images:
 ```bash
-$ ./aletheia.py spa monarch.png 
+$ ./aletheia.py spa monarch.png
+Using threshold: 0.05
 No hidden data found
 
-$ ./aletheia.py spa peppers3.png 
-No hidden data found
-
+$ ./aletheia.py spa peppers3.png
+Using threshold: 0.05
+Hidden data found in channel G 0.089
+Hidden data found in channel B 0.098
 ```
 
 
 Stego images:
 
 ```bash
-$ ./aletheia.py spa monarch_openstego.png 
-Hiden data found in channel R 0.07493448209001959
-Hiden data found in channel G 0.0676341653177243
-Hiden data found in channel B 0.05826279404860022
+$ ./aletheia.py spa monarch_openstego.png
+Using threshold: 0.05
+Hidden data found in channel R 0.151
+Hidden data found in channel G 0.136
+Hidden data found in channel B 0.117
 
-$ ../aletheia.py spa peppers3_openpuff.png 
-Hidden data found in channel R 0.1464232217001414
-Hidden data found in channel G 0.15585640405139609
-Hidden data found in channel B 0.11567700466149547
+$ ./aletheia.py spa peppers3_openpuff.png
+Using threshold: 0.05
+Hidden data found in channel R 0.293
+Hidden data found in channel G 0.312
+Hidden data found in channel B 0.231
 ```
 
 ### The WS attack (Weighted Stego)
@@ -253,26 +257,36 @@ Hidden data found in channel B 0.11567700466149547
 Cover images:
 
 ```bash
-$ ./aletheia.py ws monarch.png 
+$ ./aletheia.py ws monarch.png
+Using threshold: 0.05
 No hidden data found
 
-$ ./aletheia.py ws stego/aletheia/current/resources/peppers3.png 
+$ ./aletheia.py ws peppers3.png
+Using threshold: 0.05
 No hidden data found
 ```
 
 Stego images:
 
 ```bash
-$ ./aletheia.py ws monarch_openstego.png 
-Hiden data found in channel R 0.07295581176434245
-Hiden data found in channel G 0.07493768934615823
-Hiden data found in channel B 0.06355771697762562
+$ ./aletheia.py ws monarch_openstego.png
+Using threshold: 0.05
+Hidden data found in channel R 0.146
+Hidden data found in channel G 0.15
+Hidden data found in channel B 0.127
 
-$ ./aletheia.py ws stego/aletheia/current/resources/peppers3_openpuff.png 
-Hidden data found in channel R 0.13275428291180907
-Hidden data found in channel G 0.13427208873412433
-Hidden data found in channel B 0.11806703947840881
+$ ./aletheia.py ws peppers3_openpuff.png
+Using threshold: 0.05
+Hidden data found in channel R 0.266
+Hidden data found in channel G 0.269
+Hidden data found in channel B 0.236
 ```
+
+SPA gives a false positive with the **peppers3.png** cover image (channels G 
+and B), while WS does not. Structural attacks are very reliable, but it is 
+worth running more than one before drawing conclusions. The values are the 
+estimated payload, in bits per pixel of each channel.
+
 
 <br>
 ## Brute force attack on OpenStego
@@ -294,9 +308,8 @@ $ openstego embed -p 123456 -mf secret.txt -cf sample_images/input/spatial-color
 Next, we use Aletheia to find the password and extract the message:
 
 ```bash
-./aletheia.py brute-force-openstego stego.png resources/passwords.txt 
+./aletheia.py brute-force-openstego stego.png passwords.txt
 Using 16 processes
-Completed: 0.0%    
 Password found: 123456
 ```
 
@@ -320,7 +333,7 @@ and we want to hide the byte **01000001** corresponding to the letter 'A', we ca
 
 |            R |                 G |                 B |
 | 10100000     | 0011110**1** (+1) | 001101**10** (+1) |
-| 10000000     | 0110111**0** (-1) | 00101010          | 
+| 10000000     | 0110111**0** (-1) | 0010101**0** (-1) | 
 | 01010100     | 01111101          | 01111101          |
 
 As can be seen from the example, the fundamental difference between LSB replacement and LSB matching is that the latter produces carry while the former does not. In fact, LSB replacement never adds one to an odd value and never subtracts one from an even value, producing the anomaly exploited by structural detection methods.

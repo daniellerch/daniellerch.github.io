@@ -23,7 +23,7 @@ detección, consulta [estegoanálisis en imágenes](/image-steganalysis-es/).
 <div class='menu'></div>
 
 1. [Gráfica comparativa](#gráfica-comparativa)
-2. [Descripción del experimento](#descripcción del experimento)
+2. [Descripción del experimento](#descripción-del-experimento)
 3. [Resultados en imágenes sin comprimir](#resultados-en-imágenes-sin-comprimir)
    1. [LSB replacement (OpenStego, OpenPuff)](#lsb-replacement-openstego-openpuff)
    2. [LSB matching](#lsb-matching)
@@ -31,12 +31,12 @@ detección, consulta [estegoanálisis en imágenes](/image-steganalysis-es/).
    4. [HStego](#hstego)
 4. [Resultados en JPEG](#resultados-en-jpeg)
    1. [Outguess](#outguess)
-   2. [F5](#F5)
+   2. [F5](#f5)
    3. [Steghide](#steghide)
-   4. [HStego](#hstego)
+   4. [HStego](#hstego-1)
 
 <br>
-## Gráfica cómparativa
+## Gráfica comparativa
 
 En este artículo comparamos diferentes métodos de esteganografía en imágenes
 para ver cuáles son más difíciles de detectar. Separamos la comparativa en
@@ -80,7 +80,7 @@ Aquí, tentendemos por *payload* el tamaño del mensaje respecto al total
 disponible para ocultar incrustando un solo bit por elemento. Por ejemplo,
 en imágenes sin comprimir, un payload de 0.4 nos indicaría que el tamaño del mensaje
 (en bits) es del 40% del total de píxeles. En imágenes JPEG nos indicaría que
-el tamaño del mensaje es del 40% del total de coeficientes DCT que no son cero.
+el tamaño del mensaje es del 40% del total de coeficientes AC DCT que no son cero.
 
 
 <br>

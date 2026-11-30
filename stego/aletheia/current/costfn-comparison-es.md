@@ -22,20 +22,20 @@ comments: false
 <div class='menu'></div>
 
 1. [Gráfica comparativa](#gráfica-comparativa)
-2. [Descripción del experimento](#descripcción del experimento)
+2. [Descripción del experimento](#descripción-del-experimento)
 3. [Resultados en mapas de bits](#resultados-en-mapas-de-bits)
    1. [Mismo coste](#mismo-coste)
    2. [HILL](#hill)
    3. [S-UNIWARD](#s-uniward)
 4. [Resultados en JPEG](#resultados-en-jpeg)
-   1. [Mismo coste](#mismo-coste)
-   2. [nsF5](#nsF5)
+   1. [Mismo coste](#mismo-coste-1)
+   2. [nsF5](#nsf5)
    3. [J-MiPOD](#j-mipod)
    4. [J-UNIWARD](#j-uniward)
    5. [J-UNIWARD + Wiener](#j-uniward--wiener)
 
 <br>
-## Gráfica cómparativa
+## Gráfica comparativa
 
 En este artículo comparamos diferentes funciones de coste para esteganografía 
 en imágenes, con el objetivo de ver cuáles son más difíciles de detectar.
@@ -83,9 +83,9 @@ mensaje oculto) y 500 imágenes *stego* (con información oculta, conforme al
 *payload* indicado en la gráfica).
 
 Cabe destacar, que la incrustación de los mensajes para generar los datos
-del exeperimento usan un simulador que permite incrustar en el límite 
+del experimento usan un simulador que permite incrustar en el límite 
 teórico, en lugar de incrustar un mensaje real. Por lo que el resultado
-obtenido corresponde a imágenes ligeramente más difíciles de detecar.
+obtenido corresponde a imágenes ligeramente más difíciles de detectar.
 
 <br>
 ## Resultados en mapas de bits
@@ -123,7 +123,7 @@ mejorada del conocido método de esteganografía [F5](https://www.semanticschola
 
 No se trata de una función de coste como las anteriores, puesto que lo único que
 hace es asignar dos costes: un coste alto para los coeficientes DCT con valor
-cero y un coste bajo al resto. Concrematemente se trata de un esquema de 
+cero y un coste bajo al resto. Concretamente se trata de un esquema de 
 Wet Paper codes (WPC), en el que los coeficientes que no queremos mojar 
 
 

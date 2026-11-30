@@ -27,7 +27,7 @@ comments: false
 3. [Estegoanálisis con *Deep Learning*](#estegoanálisis-con-deep-learning)
 4. [¿Podemos confiar en el modelo?](#podemos-confiar-en-el-modelo)
 5. [Ataque de fuerza bruta](#ataque-de-fuerza-bruta)
-5. [Referencias](#referencias)
+6. [Referencias](#referencias)
 
 
 <br>
@@ -220,6 +220,7 @@ Y otra para el actor A2:
 
 ```bash
 ./aletheia.py effnetb0-predict actors/A2 aletheia-models/effnetb0-A-alaska2-steghide.h5 0
+...
 actors/A2/1.jpg 1.0
 actors/A2/10.jpg 1.0
 actors/A2/2.jpg 1.0
@@ -411,10 +412,9 @@ datos ocultos usando Steghide, podemos probar esta opción.
 Veamos un comando de ejemplo:
 
 ```bash
-./aletheia.py brute-force-steghide test.jpg resources/passwords.txt 
+./aletheia.py brute-force-steghide sample_images/bruteforce/steghide-password.jpg sample_images/bruteforce/passwords.txt
 Using 16 processes
-Completed: 0.4%    
-Password found: 12345ab
+Password found: aletheia-test-password
 ```
 
 
