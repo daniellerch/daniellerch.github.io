@@ -190,22 +190,29 @@ parámetro "auto" de Aletheia.
 Para el actor A1:
 
 ```bash
-aletheia.py auto actors/A1
+$ ./aletheia.py auto actors/A1
 
-                     Outguess  Steghide   nsF5  J-UNIWARD *
------------------------------------------------------------
-2.jpg                   0.0      0.0      0.4      0.2   
-4.jpg                   0.0      0.0      0.1      0.4   
-10.jpg                  0.0      0.0      0.1      0.0   
-6.jpg                   0.0      0.0      0.4      0.5   
-7.jpg                   0.0      0.0     [0.7]    [0.7]  
-8.jpg                   0.0      0.0      0.3      0.3   
-9.jpg                   0.0      0.0      0.3      0.4   
-1.jpg                   0.0      0.0      0.1      0.1   
-3.jpg                   0.0      0.0      0.2      0.4   
-5.jpg                   0.0      0.4      0.1     [0.5]  
+                      F5^    Steghide      nsF5          J-UNIWARD *
+-----------------------------------------------------------------------
+10.jpg                 0.1     0.0  (1.0)    0.4  (0.7)    0.1  (0.9)
+4.jpg                  0.0     0.0  (1.0)    0.1  (1.0)    0.4  (0.8)
+2.jpg                  0.0     0.0  (1.0)    0.3  (0.9)    0.3  (0.5)
+8.jpg                  0.0     0.0  (1.0)   [0.7] (0.7)    0.5  (0.8)
+6.jpg                  0.0     0.0  (1.0)    0.4  (0.8)    0.4  (0.7)
+5.jpg                  0.0     0.1  (1.0)    0.2  (1.0)   [0.7] (0.7)
+3.jpg                  0.1     0.0  (1.0)    0.3  (1.0)    0.3  (0.9)
+7.jpg                  0.0     0.0  (0.8)    0.3  (0.9)   [0.6] (0.7)
+9.jpg                  0.0     0.0  (1.0)    0.3  (0.9)   [0.5] (0.7)
+1.jpg                  0.0     0.0  (1.0)    0.1  (1.0)    0.1  (0.8)
 
-* Probability of steganographic content using the indicated method.
+Data after the end of the image: none
+Metadata: nothing suspicious
+
+ *  Probability of steganographic content using the indicated method
+    (shown at most as 0.9).
+( ) Accuracy (confidence) of the results using the DCI-SI technique.
+ ^  Instead of the probability: in LSBR the estimated payload, and in F5
+    the calibration beta (modified nonzero AC coefficients, from 0.10).
 ```
 
 Vemos que únicamente una imagen aparece como *stego* para nsF5. En este
@@ -216,25 +223,34 @@ para el algoritmo J-UNIWARD.
 Para el actor A3:
 
 ```bash
-./aletheia.py auto actors/A3
+$ ./aletheia.py auto actors/A3
 
-                     Outguess  Steghide   nsF5  J-UNIWARD *
------------------------------------------------------------
-2.jpg                   0.0      0.0     [1.0]    [1.0]
-4.jpg                   0.0      0.0     [0.6]     0.3
-10.jpg                  0.0      0.0      0.1      0.3
-6.jpg                   0.0      0.0     [0.9]    [1.0]
-7.jpg                   0.0      0.0     [0.6]     0.5
-8.jpg                   0.0      0.0     [0.9]     0.4
-9.jpg                   0.0     [1.0]    [0.9]     0.4
-1.jpg                   0.0      0.0     [0.6]    [0.5]
-3.jpg                   0.0      0.0     [0.5]     0.1
-5.jpg                   0.0      0.0     [0.9]     0.2
+                      F5^    Steghide      nsF5          J-UNIWARD *
+-----------------------------------------------------------------------
+10.jpg                 0.0     0.0  (1.0)    0.2  (1.0)    0.3  (0.7)
+4.jpg                  0.0     0.0  (1.0)   [0.5] (0.9)    0.1  (0.8)
+2.jpg                 [0.1]    0.0  (1.0)   [0.9] (0.8)   [0.9] (0.5)
+8.jpg                  0.1     0.0  (1.0)   [0.9] (1.0)   [0.5] (0.7)
+6.jpg                  0.0     0.0  (1.0)   [0.9] (1.0)   [0.9] (1.0)
+5.jpg                  0.0     0.0  (1.0)   [0.9] (1.0)    0.2  (0.8)
+3.jpg                  0.1     0.0  (1.0)   [0.9] (1.0)    0.2  (0.6)
+7.jpg                  0.0     0.0  (1.0)   [0.6] (0.9)   [0.6] (0.9)
+9.jpg                  0.0    [0.6] (0.6)   [0.9] (1.0)   [0.6] (0.8)
+1.jpg                  0.0     0.0  (1.0)   [0.9] (1.0)   [0.9] (1.0)
 
-* Probability of steganographic content using the indicated method.
+Data after the end of the image: none
+Metadata: nothing suspicious
+
+ *  Probability of steganographic content using the indicated method
+    (shown at most as 0.9).
+( ) Accuracy (confidence) of the results using the DCI-SI technique.
+ ^  Instead of the probability: in LSBR the estimated payload, and in F5
+    the calibration beta (modified nonzero AC coefficients, from 0.10).
 ```
 
-Vemos que casi todas las imágenes dan positivas para F5. Debe tenerse en 
+Vemos que casi todas las imágenes dan positivas para nsF5. La columna F5
+(el ataque de calibración) solo marca una imagen: los *payloads* de este
+actor son pequeños para ese ataque, que veremos más adelante. Debe tenerse en 
 cuenta que diferentes métodos pueden usar técnicas similares, por lo que 
 es habitual obtener positivos con diferentes algoritmos de esteganografía.
 
@@ -303,11 +319,13 @@ Hidden data found. Modified nonzero AC coefficients (beta): 0.213
 El resultado es *beta*, la fracción estimada de coeficientes AC no nulos de
 la luminancia modificados por la inserción. No es el payload. Aletheia indica
 que hay información oculta cuando beta es mayor que 0.10 (el umbral se puede
-pasar como segundo argumento). Con este umbral no hubo falsos positivos en
-covers de ALASKA2. Cuando la imagen original no era JPEG, se detecta F5 a
-partir de unos 0.2 bits por coeficiente AC no nulo. Cuando era JPEG, F5 la
-vuelve a comprimir y hacen falta payloads mayores, como muestran los
-ejemplos siguientes.
+pasar como segundo argumento). Con este umbral, el 4% de 300 covers de
+ALASKA2 y el 6% de las mismas covers recomprimidas con calidad 80 se indican
+como F5. Con F5 a su calidad por defecto, 80, detecta un 70% de las imágenes
+con 0.2 bits por coeficiente AC no nulo y más del 90% con 0.4, y los
+payloads pequeños son difíciles de detectar, como muestran los ejemplos
+siguientes. Los resultados medidos están en
+[README-ATTACKS](https://github.com/daniellerch/aletheia/blob/master/README-ATTACKS.md).
 
 Si una imagen JPEG se vuelve a guardar como JPEG (doble compresión), una
 calibración simple no reproduce su estadística y beta puede ser alta sin que
@@ -569,11 +587,14 @@ Otra opción, puede ser aplicar la técnica de calibración explicada
 anteriormente, que aunque menos fiable, no tiene el problema del CSM,
 pues solo usa la imagen a analizar.
 
-Como referencia, en nuestras pruebas con imágenes de ALASKA2 el ataque de
-calibración no dio ningún falso positivo en 40 imágenes cover y, cuando la
-imagen original no era JPEG, detectó F5 en el 25%, el 83% y el 100% de las
-imágenes con *payloads* de 0,10, 0,20 y 0,40. Cuando la imagen original era
-JPEG, hacen falta *payloads* mayores, como hemos visto antes. El modelo
+Como referencia, con F5 a su calidad por defecto, 80, el ataque de
+calibración detecta un 20-30%, un 70% y un 95% de las imágenes con
+*payloads* de 0,10, 0,20 y 0,40, con un 4-12% de falsos positivos según las
+imágenes (ver
+[README-ATTACKS](https://github.com/daniellerch/aletheia/blob/master/README-ATTACKS.md)).
+Además, la herramienta F5 de Westfeld deja en el fichero una firma que el
+comando **metadata-check** encuentra en todas las imágenes F5 y en ninguna
+cover de esas pruebas. El modelo
 EfficientNet B0 para nsF5 tiene una precisión de un **81%** en el conjunto
 de test de ALASKA2. Por lo que la calibración puede ser una buena
 alternativa cuando el DCI nos indica que el modelo no es fiable, sobre todo

@@ -89,67 +89,97 @@ es usar este comando.
 Veamos un ejemplo en el que el esquema más probable parece ser Steghide.
 
 ```bash
-./aletheia.py auto actors/A2
+$ ./aletheia.py auto actors/A2
 
-                     Outguess  Steghide   nsF5  J-UNIWARD *
------------------------------------------------------------
-2.jpg                  [1.0]    [1.0]    [0.9]     0.3   
-4.jpg                  [1.0]    [1.0]    [0.7]     0.3   
-10.jpg                  0.0     [1.0]     0.3      0.2   
-6.jpg                   0.0     [1.0]     0.1      0.0   
-7.jpg                  [1.0]    [1.0]     0.3      0.1   
-8.jpg                   0.0     [1.0]     0.1      0.2   
-9.jpg                  [0.8]    [1.0]    [0.7]     0.1   
-1.jpg                  [1.0]    [1.0]    [0.8]     0.1   
-3.jpg                  [1.0]    [1.0]    [1.0]     0.3   
-5.jpg                   0.0      0.1     [0.7]    [0.6]  
+                      F5^    Steghide      nsF5          J-UNIWARD *
+-----------------------------------------------------------------------
+10.jpg                 0.1    [0.8] (0.5)    0.3  (0.9)    0.2  (0.6)
+4.jpg                  0.0    [0.9] (1.0)   [0.8] (0.8)    0.3  (0.9)
+2.jpg                  0.0    [0.9] (0.7)   [0.9] (0.9)    0.3  (0.8)
+8.jpg                  0.0    [0.9] (0.8)    0.4  (0.8)    0.2  (0.7)
+6.jpg                  0.1    [0.9] (0.5)    0.4  (0.8)    0.0  (0.9)
+5.jpg                  0.0     0.1  (0.5)   [0.6] (0.6)   [0.6] (0.5)
+3.jpg                  0.0    [0.9] (0.6)   [0.9] (1.0)    0.4  (0.9)
+7.jpg                  0.0    [0.9] (1.0)   [0.9] (1.0)    0.1  (0.5)
+9.jpg                  0.0    [0.9] (0.5)   [0.7] (0.9)    0.3  (0.8)
+1.jpg                  0.0    [0.9] (0.6)   [0.8] (0.5)   [0.5] (0.9)
 
+Data after the end of the image: none
+Metadata: nothing suspicious
+
+ *  Probability of steganographic content using the indicated method
+    (shown at most as 0.9).
+( ) Accuracy (confidence) of the results using the DCI-SI technique.
+ ^  Instead of the probability: in LSBR the estimated payload, and in F5
+    the calibration beta (modified nonzero AC coefficients, from 0.10).
 ```
 
 Veamos ahora otro ejemplo en el que el esquema más probable parece ser nsF5:
 
 ```bash
-./aletheia.py auto actors/A3
+$ ./aletheia.py auto actors/A3
 
-                     Outguess  Steghide   nsF5  J-UNIWARD *
------------------------------------------------------------
-2.jpg                   0.0      0.0     [1.0]    [1.0]  
-4.jpg                   0.0      0.0     [0.6]     0.3   
-10.jpg                  0.0      0.0      0.1      0.3   
-6.jpg                   0.0      0.0     [0.9]    [1.0]  
-7.jpg                   0.0      0.0     [0.6]     0.5   
-8.jpg                   0.0      0.0     [0.9]     0.4   
-9.jpg                   0.0     [1.0]    [0.9]     0.4   
-1.jpg                   0.0      0.0     [0.6]    [0.5]  
-3.jpg                   0.0      0.0     [0.5]     0.1   
-5.jpg                   0.0      0.0     [0.9]     0.2   
+                      F5^    Steghide      nsF5          J-UNIWARD *
+-----------------------------------------------------------------------
+10.jpg                 0.0     0.0  (1.0)    0.2  (1.0)    0.3  (0.7)
+4.jpg                  0.0     0.0  (1.0)   [0.5] (0.9)    0.1  (0.8)
+2.jpg                 [0.1]    0.0  (1.0)   [0.9] (0.8)   [0.9] (0.5)
+8.jpg                  0.1     0.0  (1.0)   [0.9] (1.0)   [0.5] (0.7)
+6.jpg                  0.0     0.0  (1.0)   [0.9] (1.0)   [0.9] (1.0)
+5.jpg                  0.0     0.0  (1.0)   [0.9] (1.0)    0.2  (0.8)
+3.jpg                  0.1     0.0  (1.0)   [0.9] (1.0)    0.2  (0.6)
+7.jpg                  0.0     0.0  (1.0)   [0.6] (0.9)   [0.6] (0.9)
+9.jpg                  0.0    [0.6] (0.6)   [0.9] (1.0)   [0.6] (0.8)
+1.jpg                  0.0     0.0  (1.0)   [0.9] (1.0)   [0.9] (1.0)
 
-* Probability of steganographic content using the indicated method.
+Data after the end of the image: none
+Metadata: nothing suspicious
+
+ *  Probability of steganographic content using the indicated method
+    (shown at most as 0.9).
+( ) Accuracy (confidence) of the results using the DCI-SI technique.
+ ^  Instead of the probability: in LSBR the estimated payload, and in F5
+    the calibration beta (modified nonzero AC coefficients, from 0.10).
 ```
 
-Y finalmente, veamos un ejemplo para Outguess:
+Y finalmente, veamos qué ocurre con imágenes de un actor que usa OutGuess,
+un método que el comando **auto** no analiza: los modelos de OutGuess de
+Aletheia detectan la recompresión con calidad 75 que OutGuess hace siempre,
+no el mensaje, así que también señalan cualquier imagen recomprimida sin
+mensaje.
 
 ```bash
-./aletheia.py auto actors/A5
+$ ./aletheia.py auto actors/A5
 
-                     Outguess  Steghide   nsF5  J-UNIWARD *
------------------------------------------------------------
-2.jpg                  [1.0]    [1.0]    [0.7]    [1.0]  
-4.jpg                  [1.0]    [1.0]     0.4     [0.8]  
-10.jpg                 [1.0]    [1.0]     0.3     [1.0]  
-6.jpg                  [1.0]    [1.0]     0.4     [1.0]  
-7.jpg                  [1.0]     0.0     [0.8]    [1.0]  
-8.jpg                  [1.0]    [1.0]    [1.0]    [1.0]  
-9.jpg                  [1.0]    [1.0]     0.4     [0.7]  
-1.jpg                  [1.0]    [1.0]    [1.0]    [0.9]  
-3.jpg                  [1.0]    [1.0]    [0.9]    [1.0]  
-5.jpg                  [1.0]    [1.0]    [0.8]    [1.0]  
+                      F5^    Steghide      nsF5          J-UNIWARD *
+-----------------------------------------------------------------------
+10.jpg                 0.0    [0.9] (0.7)   [0.9] (1.0)   [0.9] (0.8)
+4.jpg                  0.0    [0.8] (0.5)   [0.6] (0.8)   [0.7] (0.5)
+2.jpg                  0.0    [0.9] (0.5)   [0.9] (0.5)    0.5  (0.8)
+8.jpg                 [0.2]   [0.9] (0.8)   [0.9] (0.7)   [0.9] (0.5)
+6.jpg                  0.1    [0.9] (0.5)   [0.7] (0.9)   [0.9] (1.0)
+5.jpg                  0.1    [0.9] (0.8)   [0.8] (0.5)   [0.7] (0.7)
+3.jpg                  0.0    [0.9] (0.8)   [0.9] (0.5)   [0.7] (0.9)
+7.jpg                 [0.2]   [0.7] (0.6)   [0.6] (0.7)   [0.9] (0.5)
+9.jpg                  0.0    [0.9] (0.7)   [0.6] (0.7)   [0.9] (0.5)
+1.jpg                  0.0    [0.9] (1.0)   [0.9] (1.0)   [0.9] (0.5)
 
-* Probability of steganographic content using the indicated method.
+Data after the end of the image: none
+Metadata: nothing suspicious
+
+ *  Probability of steganographic content using the indicated method
+    (shown at most as 0.9).
+( ) Accuracy (confidence) of the results using the DCI-SI technique.
+ ^  Instead of the probability: in LSBR the estimated payload, and in F5
+    the calibration beta (modified nonzero AC coefficients, from 0.10).
 ```
 
-Aunque en este último caso es un poco más complicado saber qué método se usa,
-puesto que otros modelos lo detectan con bastante fiabilidad.
+Todos los modelos dan positivos, pero ninguno destaca. Cuando ocurre esto
+con imágenes que pueden haber pasado por una herramienta que **auto** no
+cubre, como OutGuess, los ataques de fuerza bruta (**brute-force-outguess**)
+pueden confirmarlo. El comando **double-compression** no ayuda en este caso:
+OutGuess vuelve a comprimir con calidad 75 imágenes que tenían una calidad
+mayor, y una recompresión a menor calidad no deja una huella detectable.
 
 
 <br>

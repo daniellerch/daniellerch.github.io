@@ -78,6 +78,7 @@ COMMANDS:
 
   Calibration attacks to JPEG steganography:
   - calibration:   Calibration attack on F5.
+  - double-compression: Detect a previous JPEG compression.
 
   Feature extractors:
   - srm:           Full Spatial Rich Models.
@@ -215,26 +216,38 @@ Let's see an example:
 
 
 ```bash
-$ ./aletheia.py auto actors/A2/
+$ ./aletheia.py auto actors/A2
 
-                     Outguess  Steghide   nsF5  J-UNIWARD *
------------------------------------------------------------
-2.jpg                  [1.0]    [1.0]    [0.9]     0.3
-4.jpg                  [1.0]    [1.0]    [0.7]     0.3
-10.jpg                  0.0     [1.0]     0.3      0.2
-6.jpg                   0.0     [1.0]     0.1      0.0
-7.jpg                  [1.0]    [1.0]     0.3      0.1
-8.jpg                   0.0     [1.0]     0.1      0.2
-9.jpg                  [0.8]    [1.0]    [0.7]     0.1
-1.jpg                  [1.0]    [1.0]    [0.8]     0.1
-3.jpg                  [1.0]    [1.0]    [1.0]     0.3
-5.jpg                   0.0      0.1     [0.7]    [0.6]
+                      F5^    Steghide      nsF5          J-UNIWARD *
+-----------------------------------------------------------------------
+10.jpg                 0.1    [0.8] (0.5)    0.3  (0.9)    0.2  (0.6)
+4.jpg                  0.0    [0.9] (1.0)   [0.8] (0.8)    0.3  (0.9)
+2.jpg                  0.0    [0.9] (0.7)   [0.9] (0.9)    0.3  (0.8)
+8.jpg                  0.0    [0.9] (0.8)    0.4  (0.8)    0.2  (0.7)
+6.jpg                  0.1    [0.9] (0.5)    0.4  (0.8)    0.0  (0.9)
+5.jpg                  0.0     0.1  (0.5)   [0.6] (0.6)   [0.6] (0.5)
+3.jpg                  0.0    [0.9] (0.6)   [0.9] (1.0)    0.4  (0.9)
+7.jpg                  0.0    [0.9] (1.0)   [0.9] (1.0)    0.1  (0.5)
+9.jpg                  0.0    [0.9] (0.5)   [0.7] (0.9)    0.3  (0.8)
+1.jpg                  0.0    [0.9] (0.6)   [0.8] (0.5)   [0.5] (0.9)
 
-* Probability of steganographic content using the indicated method.
+Data after the end of the image: none
+Metadata: nothing suspicious
+
+ *  Probability of steganographic content using the indicated method
+    (shown at most as 0.9).
+( ) Accuracy (confidence) of the results using the DCI-SI technique.
+ ^  Instead of the probability: in LSBR the estimated payload, and in F5
+    the calibration beta (modified nonzero AC coefficients, from 0.10).
 ```
 
 
 From which we deduce that the most probable steganography scheme is Steghide.
+
+The **F5** column is not a model: it shows the *beta* of the calibration 
+attack, which we will see later, in brackets when it is above 0.10. The 
+last lines are the quick checks for data after the end of the image and in 
+the metadata, also explained below.
 
 This command internally uses the 
 [effnetb0](https://github.com/daniellerch/aletheia/tree/master/aletheia-models), 
@@ -293,27 +306,34 @@ are not suitable.
 
 We use the auto command with the B4 test actor:
 
-```bash                                                                                                                  
-$ ./aletheia.py auto actors/B4                                                                                           
-                                                                                                                         
-                     Outguess  Steghide   nsF5  J-UNIWARD *                                                              
------------------------------------------------------------                                                              
-2.jpg                   0.0      0.0     [0.9]    [0.5]                                                                  
-4.jpg                  [0.7]    [1.0]     0.3     [0.5]                                                                  
-10.jpg                  0.0     [1.0]     0.1      0.3                                                                   
-6.jpg                   0.0      0.0      0.3     [0.9]                                                                  
-7.jpg                  [1.0]     0.0      0.0     [0.6]                                                                  
-8.jpg                   0.0      0.0      0.3     [0.5]                                                                  
-9.jpg                   0.0      0.0      0.1     [0.9]                                                                  
-1.jpg                   0.0     [1.0]     0.1     [0.6]                                                                  
-3.jpg                   0.0      0.0      0.3      0.4                                                                   
-5.jpg                   0.0      0.0     [0.9]    [0.6]                                                                  
-                                                                                                                         
-* Probability of steganographic content using the indicated method.                                                      
+```bash
+$ ./aletheia.py auto actors/B4
+
+                      F5^    Steghide      nsF5          J-UNIWARD *
+-----------------------------------------------------------------------
+10.jpg                 0.0    [0.9] (0.5)    0.5  (0.9)    0.5  (0.5)
+4.jpg                  0.0    [0.9] (0.9)   [0.5] (0.5)   [0.8] (0.5)
+2.jpg                  0.0    [0.6] (0.5)    0.2  (0.8)   [0.5] (0.5)
+8.jpg                  0.0     0.3  (0.7)   [0.7] (0.8)   [0.7] (0.5)
+6.jpg                  0.0     0.0  (1.0)    0.3  (0.8)   [0.9] (0.5)
+5.jpg                  0.0     0.0  (0.8)   [0.7] (0.9)   [0.6] (0.5)
+3.jpg                 [0.4]   [0.7] (0.6)   [0.7] (0.9)   [0.7] (0.5)
+7.jpg                  0.0     0.0  (1.0)    0.1  (1.0)   [0.9] (0.5)
+9.jpg                  0.1     0.4  (0.8)    0.3  (0.6)   [0.9] (0.5)
+1.jpg                 [0.3]    0.4  (0.8)    0.2  (0.7)   [0.8] (0.5)
+
+Data after the end of the image: none
+Metadata: nothing suspicious
+
+ *  Probability of steganographic content using the indicated method
+    (shown at most as 0.9).
+( ) Accuracy (confidence) of the results using the DCI-SI technique.
+ ^  Instead of the probability: in LSBR the estimated payload, and in F5
+    the calibration beta (modified nonzero AC coefficients, from 0.10).
 ```      
 
 
-Using the **auto** command, we see that the method most likely predicted is **J-UNIWARD**. Now, we are interested in knowing if the models are reliable for making this prediction.
+Using the **auto** command, we see that the method most likely predicted is **J-UNIWARD**. Now, we are interested in knowing if the models are reliable for making this prediction. The reliability that **auto** shows in parentheses is already a warning: 0.5 in all the images, that is, no better than chance.
 
 We execute the **dci** command, this time for J-UNIWARD:
 
@@ -474,6 +494,7 @@ It belongs to the section:
 ```bash
   Calibration attacks to JPEG steganography:
   - calibration:   Calibration attack on F5.
+  - double-compression: Detect a previous JPEG compression.
 ```
 
 This attack can be carried out with a command like the following:
@@ -488,6 +509,27 @@ and compensated, but recompressed images can still give false positives.
 
 Hidden data found. Modified nonzero AC coefficients (beta): 0.213
 ```
+
+A previous JPEG compression can also be detected on its own, with the 
+**double-compression** command. It looks for the bumps and gaps that a 
+second quantization leaves in the histograms of the DCT coefficients, and 
+when it finds them it estimates the quality of the first compression:
+
+```bash
+$ ./aletheia.py double-compression sample_images/input/special/double-compression.jpg
+Using threshold: 0.09
+Double compression detected (statistic 1.0). Estimated first quality: 73
+```
+
+This image was compressed with quality 75 and saved again with quality 90. 
+The detector is reliable when the second compression has a similar or 
+higher quality than the first (as F5 does, with quality 80 by default), but 
+it does not detect a recompression with the same quality or with a lower 
+one.
+
+The measured performance of the calibration attack, the double compression 
+detector and the structural attacks is in 
+[README-ATTACKS](https://github.com/daniellerch/aletheia/blob/master/README-ATTACKS.md).
 
 More details about this attack in the article:
 - [Practical attack on F5](/stego/aletheia/current/f5-attack-en/).
