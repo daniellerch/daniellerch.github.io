@@ -272,25 +272,24 @@ Steghide.
 Para ello usamos el comando **dci** de la siguiente manera:
 
 ```bash
-$ ./aletheia.py dci steghide-sim actors/A2/
-Preparind the B set ...
-Using 16 threads
-actors/A2/2.jpg          1
-actors/A2/4.jpg          1 (inc)
+$ ./aletheia.py dci steghide-sim actors/A2
+...
+actors/A2/1.jpg          1
 actors/A2/10.jpg         1 (inc)
+actors/A2/2.jpg          1
+actors/A2/3.jpg          1 (inc)
+actors/A2/4.jpg          1
+actors/A2/5.jpg          0 (inc)
 actors/A2/6.jpg          1 (inc)
 actors/A2/7.jpg          1 (inc)
 actors/A2/8.jpg          1
 actors/A2/9.jpg          1 (inc)
-actors/A2/1.jpg          1
-actors/A2/3.jpg          1
-actors/A2/5.jpg          0 (inc)
 DCI prediction score: 0.7
 ```
 
-Como podemos ver, obtenemos una predición DCI de 0,7. Esto significa que los
+Como podemos ver, obtenemos una predicción DCI de 0,7. Esto significa que los
 modelos usados aciertan, aproximadamente, el 70% de las veces. Si consideramos
-que este porcentage de aciertos es suficiente, podemos confiar en el resultado.
+que este porcentaje de aciertos es suficiente, podemos confiar en el resultado.
 
 
 Vamos a ver ahora, qué ocurre cuando, debido al problema del CSM, los modelos
@@ -324,25 +323,22 @@ fiables para realizar esta predicción.
 Ejecutamos el comando **dci**, esta vez para J-UNIWARD:
 
 ```bash
-$ ./aletheia.py dci j-uniward-color-sim actors/B4 0
-
-Preparind the B set ...
-Using 16 threads
-actors/B4/2.jpg          1 (inc)
-actors/B4/4.jpg          1 (inc)
+$ ./aletheia.py dci j-uniward-color-sim actors/B4
+...
+actors/B4/1.jpg          1 (inc)
 actors/B4/10.jpg         0 (inc)
-actors/B4/6.jpg          1
+actors/B4/2.jpg          1 (inc)
+actors/B4/3.jpg          1 (inc)
+actors/B4/4.jpg          1 (inc)
+actors/B4/5.jpg          1 (inc)
+actors/B4/6.jpg          1 (inc)
 actors/B4/7.jpg          1 (inc)
 actors/B4/8.jpg          1 (inc)
 actors/B4/9.jpg          1 (inc)
-actors/B4/1.jpg          1 (inc)
-actors/B4/3.jpg          0 (inc)
-actors/B4/5.jpg          1 (inc)
-DCI prediction score: 0.55
-
+DCI prediction score: 0.5
 ```
 
-Como podemos ver, la predicción que ser realiza es de 0,55. Un 55% de 
+Como podemos ver, la predicción que se realiza es de 0,5. Un 50% de 
 probabilidad de acierto es muy baja, por lo que no es conveniente confiar
 en los resultados obtenidos. Se trata de un caso de CSM.
 

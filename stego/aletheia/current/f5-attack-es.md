@@ -453,47 +453,47 @@ y A3, que no tienen CSM.
 Con el actor A1:
 
 ```bash
-./aletheia.py dci nsf5-color-sim actors/A1
+$ ./aletheia.py dci nsf5-color-sim actors/A1
 ...
-actors/A1/2.jpg          0
-actors/A1/4.jpg          0 (inc)
+actors/A1/1.jpg          0
 actors/A1/10.jpg         0
-actors/A1/6.jpg          0
-actors/A1/7.jpg          1
-actors/A1/8.jpg          0
-actors/A1/9.jpg          0 (inc)
-actors/A1/1.jpg          0 (inc)
+actors/A1/2.jpg          0
 actors/A1/3.jpg          0
-actors/A1/5.jpg          0 (inc)
-DCI prediction score: 0.8
+actors/A1/4.jpg          0
+actors/A1/5.jpg          0
+actors/A1/6.jpg          0
+actors/A1/7.jpg          0
+actors/A1/8.jpg          1 (inc)
+actors/A1/9.jpg          0
+DCI prediction score: 0.95
 ```
 
 Vemos imágenes marcadas como "inc", que son **inconsistencias** en la clasificación
 detectadas por DCI, los resultados obtenidos en estas predicciones son los menos
-fiables. Tenemos una predicción DCI del 80%, por lo que el modelo es bastante
+fiables. Tenemos una predicción DCI del 95%, por lo que el modelo es
 fiable y, como podemos ver, casi todas las imágenes clasifican como *cover*.
 
 
 Con el actor A3:
 
 ```bash
-./aletheia.py dci nsf5-color-sim actors/A3
+$ ./aletheia.py dci nsf5-color-sim actors/A3
 ...
-actors/A3/2.jpg          1 (inc)
-actors/A3/4.jpg          1 (inc)
-actors/A3/10.jpg         0 (inc)
-actors/A3/6.jpg          1
-actors/A3/7.jpg          1
-actors/A3/8.jpg          1 (inc)
-actors/A3/9.jpg          1
-actors/A3/1.jpg          1 (inc)
+actors/A3/1.jpg          1
+actors/A3/10.jpg         0
+actors/A3/2.jpg          1
 actors/A3/3.jpg          1
-actors/A3/5.jpg          1 (inc)
-DCI prediction score: 0.7
+actors/A3/4.jpg          1
+actors/A3/5.jpg          1
+actors/A3/6.jpg          1
+actors/A3/7.jpg          0
+actors/A3/8.jpg          1
+actors/A3/9.jpg          1
+DCI prediction score: 1.0
 ``` 
 
-En este caso el modelo resulta un poco menos fiable, pues tenemos una
-predicción DCI del 70%. Casi todas las imágenes clasifican como *stego*.
+En este caso no hay inconsistencias y la predicción DCI es del 100%.
+Casi todas las imágenes clasifican como *stego*.
 
 
 
@@ -509,45 +509,45 @@ Aletheia en este
 Empecemos con B1, un actor inocente:
 
 ```bash
-./aletheia.py dci nsf5-color-sim actors/B1
+$ ./aletheia.py dci nsf5-color-sim actors/B1
 ...
-actors/B1/2.jpg          0
-actors/B1/4.jpg          1 (inc)
-actors/B1/10.jpg         0
-actors/B1/6.jpg          0 (inc)
-actors/B1/7.jpg          0 (inc)
+actors/B1/1.jpg          1 (inc)
+actors/B1/10.jpg         0 (inc)
+actors/B1/2.jpg          1 (inc)
+actors/B1/3.jpg          1 (inc)
+actors/B1/4.jpg          0 (inc)
+actors/B1/5.jpg          1 (inc)
+actors/B1/6.jpg          1 (inc)
+actors/B1/7.jpg          1 (inc)
 actors/B1/8.jpg          0 (inc)
-actors/B1/9.jpg          0 (inc)
-actors/B1/1.jpg          0 (inc)
-actors/B1/3.jpg          1
-actors/B1/5.jpg          0 (inc)
-DCI prediction score: 0.65
+actors/B1/9.jpg          1
+DCI prediction score: 0.55
 ```
 
 Para este conjunto de imágenes el modelo no parece muy fiable y 
-así nos lo indica la predicción DCI del 65%. 
+así nos lo indica la predicción DCI del 55%. 
 
 
 Ahora veamos qué ocurre con B3, un actor culpable que usa nsF5:
 
 ```bash
-./aletheia.py dci nsf5-color-sim actors/B3/
+$ ./aletheia.py dci nsf5-color-sim actors/B3
 ...
-actors/B3/2.jpg          1 (inc)
-actors/B3/4.jpg          0 (inc)
+actors/B3/1.jpg          1
 actors/B3/10.jpg         1 (inc)
-actors/B3/6.jpg          1 (inc)
-actors/B3/7.jpg          0
-actors/B3/8.jpg          0
-actors/B3/9.jpg          1 (inc)
-actors/B3/1.jpg          1 (inc)
+actors/B3/2.jpg          1 (inc)
 actors/B3/3.jpg          1 (inc)
-actors/B3/5.jpg          0 (inc)
-DCI prediction score: 0.6
+actors/B3/4.jpg          1
+actors/B3/5.jpg          0
+actors/B3/6.jpg          1 (inc)
+actors/B3/7.jpg          1
+actors/B3/8.jpg          1 (inc)
+actors/B3/9.jpg          1 (inc)
+DCI prediction score: 0.7
 ```
 
-En este caso el modelo tampoco funciona demasiado bien. La
-predicción DCI es de solo el 60%.
+En este caso la predicción DCI es del 70%, mejor que con B1, pero con muchas
+inconsistencias, por lo que conviene tomar los resultados con cautela.
 
 
 Ante este tipo de escenario surgen dos preguntas importantes:

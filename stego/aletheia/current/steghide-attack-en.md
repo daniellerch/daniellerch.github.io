@@ -287,47 +287,48 @@ the actors A1 and A2, which do not have CSM.
 Let's start with actor A1:
 
 ```bash
-/aletheia.py dci steghide-sim actors/A1
+$ ./aletheia.py dci steghide-sim actors/A1
 ...
-actors/A1/2.jpg          0
-actors/A1/4.jpg          0
+actors/A1/1.jpg          0
 actors/A1/10.jpg         0
+actors/A1/2.jpg          0
+actors/A1/3.jpg          0
+actors/A1/4.jpg          0
+actors/A1/5.jpg          0 (inc)
 actors/A1/6.jpg          0
 actors/A1/7.jpg          0
 actors/A1/8.jpg          0
 actors/A1/9.jpg          0
-actors/A1/1.jpg          0
-actors/A1/3.jpg          0
-actors/A1/5.jpg          0
-DCI prediction score: 1.0
+DCI prediction score: 0.95
 ```
 
-We see that Aletheia is correct in all predictions and that the DCI 
-prediction score is 100%. This means that the results are reliable.
+We see that all images are classified as cover and that the DCI prediction 
+score is 95%, with only one inconsistency. This means that the results are 
+reliable.
 
 
 Let's continue with actor A2:
 
 ```bash
-./aletheia.py dci steghide-sim actors/A2
+$ ./aletheia.py dci steghide-sim actors/A2
 ...
-actors/A2/2.jpg          1
-actors/A2/4.jpg          1
+actors/A2/1.jpg          1
 actors/A2/10.jpg         1 (inc)
+actors/A2/2.jpg          1
+actors/A2/3.jpg          1 (inc)
+actors/A2/4.jpg          1
+actors/A2/5.jpg          0 (inc)
 actors/A2/6.jpg          1 (inc)
 actors/A2/7.jpg          1 (inc)
 actors/A2/8.jpg          1
 actors/A2/9.jpg          1 (inc)
-actors/A2/1.jpg          1
-actors/A2/3.jpg          1
-actors/A2/5.jpg          0 (inc)
-DCI prediction score: 0.75
+DCI prediction score: 0.7
 ```
 
 We see images marked "inc", which are **classification inconsistencies** 
 detected by DCI. In these cases the prediction is not reliable. 
 Aletheia detects almost all images as *stego* and a DCI prediction 
-of 75% tells us that the quality of the model is acceptable.
+of 70% tells us that the quality of the model is acceptable.
 
 Let's now see what happens in CSM cases. Now we are going to use the actors 
 B1 and B2, which come from the image database **Imagenet**, and which, 
@@ -341,40 +342,41 @@ at this [link](https://github.com/daniellerch/aletheia/blob/master/actors/README
 Let's start with B1, an innocent actor:
 
 ```bash
-./aletheia.py dci steghide-sim actors/B1
+$ ./aletheia.py dci steghide-sim actors/B1
 ...
-actors/B1/2.jpg          0
-actors/B1/4.jpg          0
+actors/B1/1.jpg          1 (inc)
 actors/B1/10.jpg         0
+actors/B1/2.jpg          0 (inc)
+actors/B1/3.jpg          0 (inc)
+actors/B1/4.jpg          1 (inc)
+actors/B1/5.jpg          1 (inc)
 actors/B1/6.jpg          0 (inc)
 actors/B1/7.jpg          1 (inc)
 actors/B1/8.jpg          0
 actors/B1/9.jpg          0
-actors/B1/1.jpg          0 (inc)
-actors/B1/3.jpg          0 (inc)
-actors/B1/5.jpg          1 (inc)
-DCI prediction score: 0.75
+DCI prediction score: 0.65
 ```
 
-For this set of images the prediction is quite reliable (75%), even with CSM.
+For this set of images there are many inconsistencies and the DCI prediction 
+is 65%, so the model is not very reliable.
 
 
 Now let's see what happens with B2, a guilty actor using Steghide:
 
 ```bash
-./aletheia.py dci steghide-sim actors/B2/
+$ ./aletheia.py dci steghide-sim actors/B2
 ...
-actors/B2/2.jpg          0 (inc)
-actors/B2/4.jpg          0 (inc)
+actors/B2/1.jpg          1 (inc)
 actors/B2/10.jpg         1 (inc)
-actors/B2/6.jpg          1 (inc)
+actors/B2/2.jpg          0 (inc)
+actors/B2/3.jpg          1 (inc)
+actors/B2/4.jpg          0
+actors/B2/5.jpg          1 (inc)
+actors/B2/6.jpg          1
 actors/B2/7.jpg          0 (inc)
 actors/B2/8.jpg          0 (inc)
 actors/B2/9.jpg          1 (inc)
-actors/B2/1.jpg          1 (inc)
-actors/B2/3.jpg          1 (inc)
-actors/B2/5.jpg          1 (inc)
-DCI prediction score: 0.5
+DCI prediction score: 0.6
 ```
 
 In this case, the DCI prediction tells us that the model is not reliable,

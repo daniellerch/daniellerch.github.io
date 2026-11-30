@@ -269,19 +269,18 @@ Steghide.
 For this, we use the **dci** command in the following way:
 
 ```bash
-$ ./aletheia.py dci steghide-sim actors/A2/
-Preparing the B set ...
-Using 16 threads
-actors/A2/2.jpg          1
-actors/A2/4.jpg          1 (inc)
+$ ./aletheia.py dci steghide-sim actors/A2
+...
+actors/A2/1.jpg          1
 actors/A2/10.jpg         1 (inc)
+actors/A2/2.jpg          1
+actors/A2/3.jpg          1 (inc)
+actors/A2/4.jpg          1
+actors/A2/5.jpg          0 (inc)
 actors/A2/6.jpg          1 (inc)
 actors/A2/7.jpg          1 (inc)
 actors/A2/8.jpg          1
 actors/A2/9.jpg          1 (inc)
-actors/A2/1.jpg          1
-actors/A2/3.jpg          1
-actors/A2/5.jpg          0 (inc)
 DCI prediction score: 0.7
 ```
 
@@ -319,24 +318,22 @@ Using the **auto** command, we see that the method most likely predicted is **J-
 We execute the **dci** command, this time for J-UNIWARD:
 
 ```bash
-$ ./aletheia.py dci j-uniward-color-sim actors/B4 0
-
-Preparing the B set ...
-Using 16 threads
-actors/B4/2.jpg          1 (inc)
-actors/B4/4.jpg          1 (inc)
+$ ./aletheia.py dci j-uniward-color-sim actors/B4
+...
+actors/B4/1.jpg          1 (inc)
 actors/B4/10.jpg         0 (inc)
-actors/B4/6.jpg          1
+actors/B4/2.jpg          1 (inc)
+actors/B4/3.jpg          1 (inc)
+actors/B4/4.jpg          1 (inc)
+actors/B4/5.jpg          1 (inc)
+actors/B4/6.jpg          1 (inc)
 actors/B4/7.jpg          1 (inc)
 actors/B4/8.jpg          1 (inc)
 actors/B4/9.jpg          1 (inc)
-actors/B4/1.jpg          1 (inc)
-actors/B4/3.jpg          0 (inc)
-actors/B4/5.jpg          1 (inc)
-DCI prediction score: 0.55
+DCI prediction score: 0.5
 ```
 
-As we can see, the prediction made is 0.55. A 55% probability of success is very low, so it is not advisable to trust the results obtained. This is a case of CSM.
+As we can see, the prediction made is 0.5. A 50% probability of success is very low, so it is not advisable to trust the results obtained. This is a case of CSM.
 
 
 **IMPORTANT NOTE**: It should be noted that the "dci" command requires the analysis of an actor, not just a single image. This means that we need to have several images of the same actor (with the same statistical properties) to apply this method. About 10 images are usually sufficient, although the accuracy improves with the number of images.
