@@ -178,13 +178,12 @@ with a command like the following:
 
 ```bash
 $ ./aletheia.py ws sample_images/auto/spatial/00084_lsbr.png
-Using threshold: 0.05
-Hidden data found in channel R 0.363
-Hidden data found in channel G 0.345
-Hidden data found in channel B 0.37
+Estimated payload: R 0.362, G 0.345, B 0.362
+Hidden data found
 ```
-As you can see from Aletheia's output, we found hidden information 
-on all three channels.
+As you can see from Aletheia's output, the estimated payload is about 0.35
+bits per pixel in each of the three channels, and Aletheia finds hidden
+information.
 
 
 The dynamics of use is the same for all commands.
@@ -237,8 +236,9 @@ Metadata: nothing suspicious
  *  Probability of steganographic content using the indicated method
     (shown at most as 0.9).
 ( ) Accuracy (confidence) of the results using the DCI-SI technique.
- ^  Instead of the probability: in LSBR the estimated payload, and in F5
-    the calibration beta (modified nonzero AC coefficients, from 0.10).
+ ^  Instead of the probability: in LSBR the estimated payload (WS; '-' if
+    the image does not fit the attack), and in F5 the calibration beta
+    (modified nonzero AC coefficients, from 0.10).
 ```
 
 
@@ -328,8 +328,9 @@ Metadata: nothing suspicious
  *  Probability of steganographic content using the indicated method
     (shown at most as 0.9).
 ( ) Accuracy (confidence) of the results using the DCI-SI technique.
- ^  Instead of the probability: in LSBR the estimated payload, and in F5
-    the calibration beta (modified nonzero AC coefficients, from 0.10).
+ ^  Instead of the probability: in LSBR the estimated payload (WS; '-' if
+    the image does not fit the attack), and in F5 the calibration beta
+    (modified nonzero AC coefficients, from 0.10).
 ```      
 
 

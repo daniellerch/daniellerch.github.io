@@ -214,8 +214,9 @@ Metadata: nothing suspicious
  *  Probability of steganographic content using the indicated method
     (shown at most as 0.9).
 ( ) Accuracy (confidence) of the results using the DCI-SI technique.
- ^  Instead of the probability: in LSBR the estimated payload, and in F5
-    the calibration beta (modified nonzero AC coefficients, from 0.10).
+ ^  Instead of the probability: in LSBR the estimated payload (WS; '-' if
+    the image does not fit the attack), and in F5 the calibration beta
+    (modified nonzero AC coefficients, from 0.10).
 ```
 
 We see that only one image appears as stego for nsF5. In this case it is a 
@@ -247,8 +248,9 @@ Metadata: nothing suspicious
  *  Probability of steganographic content using the indicated method
     (shown at most as 0.9).
 ( ) Accuracy (confidence) of the results using the DCI-SI technique.
- ^  Instead of the probability: in LSBR the estimated payload, and in F5
-    the calibration beta (modified nonzero AC coefficients, from 0.10).
+ ^  Instead of the probability: in LSBR the estimated payload (WS; '-' if
+    the image does not fit the attack), and in F5 the calibration beta
+    (modified nonzero AC coefficients, from 0.10).
 ```
 
 We see that almost all the images are positive for nsF5. The F5 column 

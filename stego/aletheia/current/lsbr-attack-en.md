@@ -226,13 +226,14 @@ Since we know LSB replacement is being used, we can use all the attacks Aletheia
 Cover images:
 ```bash
 $ ./aletheia.py spa monarch.png
-Using threshold: 0.05
+Estimated payload: R 0.02, G 0.004, B -0.019
 No hidden data found
+Note: in color images SPA and RS give many false positives; WS is more reliable (see README-ATTACKS.md)
 
 $ ./aletheia.py spa peppers3.png
-Using threshold: 0.05
-Hidden data found in channel G 0.089
-Hidden data found in channel B 0.098
+Estimated payload: R 0.027, G 0.089, B 0.098
+No hidden data found
+Note: in color images SPA and RS give many false positives; WS is more reliable (see README-ATTACKS.md)
 ```
 
 
@@ -240,16 +241,14 @@ Stego images:
 
 ```bash
 $ ./aletheia.py spa monarch_openstego.png
-Using threshold: 0.05
-Hidden data found in channel R 0.151
-Hidden data found in channel G 0.136
-Hidden data found in channel B 0.117
+Estimated payload: R 0.151, G 0.136, B 0.117
+Hidden data found
+Note: in color images SPA and RS give many false positives; WS is more reliable (see README-ATTACKS.md)
 
 $ ./aletheia.py spa peppers3_openpuff.png
-Using threshold: 0.05
-Hidden data found in channel R 0.293
-Hidden data found in channel G 0.312
-Hidden data found in channel B 0.231
+Estimated payload: R 0.293, G 0.312, B 0.231
+Hidden data found
+Note: in color images SPA and RS give many false positives; WS is more reliable (see README-ATTACKS.md)
 ```
 
 ### The WS attack (Weighted Stego)
@@ -258,11 +257,11 @@ Cover images:
 
 ```bash
 $ ./aletheia.py ws monarch.png
-Using threshold: 0.05
+Estimated payload: R -0.002, G 0.012, B -0.017
 No hidden data found
 
 $ ./aletheia.py ws peppers3.png
-Using threshold: 0.05
+Estimated payload: R 0.012, G -0.026, B -0.021
 No hidden data found
 ```
 
@@ -270,22 +269,23 @@ Stego images:
 
 ```bash
 $ ./aletheia.py ws monarch_openstego.png
-Using threshold: 0.05
-Hidden data found in channel R 0.146
-Hidden data found in channel G 0.15
-Hidden data found in channel B 0.127
+Estimated payload: R 0.146, G 0.15, B 0.127
+Hidden data found
 
 $ ./aletheia.py ws peppers3_openpuff.png
-Using threshold: 0.05
-Hidden data found in channel R 0.266
-Hidden data found in channel G 0.269
-Hidden data found in channel B 0.236
+Estimated payload: R 0.266, G 0.246, B 0.243
+Hidden data found
 ```
 
-SPA gives a false positive with the **peppers3.png** cover image (channels G 
-and B), while WS does not. Structural attacks are very reliable, but it is 
-worth running more than one before drawing conclusions. The values are the 
-estimated payload, in bits per pixel of each channel.
+The values are the estimated payload, in bits per pixel of each channel. In
+color images Aletheia reports hidden data when the three channels reach 0.03
+(tools usually spread the message over R, G and B) or one of them reaches 0.2
+(a message in a single channel). A single channel above 0.05 is not enough:
+natural photographs often give values like those of SPA in channels G and B
+of **peppers3.png**, which is a cover image. Even with this rule, SPA and RS
+give many more false positives than WS in color images, so WS is the attack
+to trust (see the
+[measurements](https://github.com/daniellerch/aletheia/blob/master/README-ATTACKS.md)).
 
 
 <br>
