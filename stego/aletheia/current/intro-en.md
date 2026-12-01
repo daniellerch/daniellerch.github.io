@@ -75,6 +75,8 @@ COMMANDS:
   - ws:            Weighted Stego Attack.
   - triples:       Triples Attack.
   - aump:          AUMP detector.
+  - spa-score:     Accuracy of SPA on a set of cover and stego images.
+  - ws-score:      Accuracy of WS on a set of cover and stego images.
 
   Calibration attacks to JPEG steganography:
   - calibration:   Calibration attack on F5.
@@ -445,6 +447,8 @@ It belongs to the section:
   - ws:            Weighted Stego Attack.
   - triples:       Triples Attack.
   - aump:          AUMP detector.
+  - spa-score:     Accuracy of SPA on a set of cover and stego images.
+  - ws-score:      Accuracy of WS on a set of cover and stego images.
 ```
 
 Aletheia implements structural attacks like RS attack, SPA attack, WS attack, etc. 

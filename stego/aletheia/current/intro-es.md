@@ -77,6 +77,8 @@ COMMANDS:
   - ws:            Weighted Stego Attack.
   - triples:       Triples Attack.
   - aump:          AUMP detector.
+  - spa-score:     Accuracy of SPA on a set of cover and stego images.
+  - ws-score:      Accuracy of WS on a set of cover and stego images.
 
   Calibration attacks to JPEG steganography:
   - calibration:   Calibration attack on F5.
@@ -461,6 +463,8 @@ Corresponde a la sección:
   - ws:            Weighted Stego Attack.
   - triples:       Triples Attack.
   - aump:          AUMP detector.
+  - spa-score:     Accuracy of SPA on a set of cover and stego images.
+  - ws-score:      Accuracy of WS on a set of cover and stego images.
 ```
 
 

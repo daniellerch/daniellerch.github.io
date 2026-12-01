@@ -218,7 +218,7 @@ Channel 1:
 <br>
 ## Structural steganalysis
 
-Since we know LSB replacement is being used, we can use all the attacks Aletheia implements for this type of steganography. Here we will use two attacks: The SPA attack (Sample Pairs Analysis) and the WS (Weighted Stego) attack, two efficient and precise attacks. In all cases, as a reference, we will first carry out an attack on the cover image and then an attack on the image with the hidden message (stego).
+Since we know LSB replacement is being used, we can use all the attacks Aletheia implements for this type of steganography. Here we will use four: the SPA attack (Sample Pairs Analysis), the RS attack, the AUMP detector and the WS (Weighted Stego) attack. In all cases, as a reference, we will first carry out an attack on the cover image and then an attack on the image with the hidden message (stego).
 
 
 ### The SPA attack (Sample Pairs Analysis)
@@ -251,6 +251,75 @@ Hidden data found
 Note: in color images SPA and RS give many false positives; WS is more reliable (see README-ATTACKS.md)
 ```
 
+### The RS attack
+
+Cover images:
+
+```bash
+$ ./aletheia.py rs monarch.png
+Estimated payload: R 0.007, G 0.006, B -0.025
+No hidden data found
+Note: in color images SPA and RS give many false positives; WS is more reliable (see README-ATTACKS.md)
+
+$ ./aletheia.py rs peppers3.png
+Estimated payload: R 0.005, G 0.054, B 0.031
+No hidden data found
+Note: in color images SPA and RS give many false positives; WS is more reliable (see README-ATTACKS.md)
+```
+
+Stego images:
+
+```bash
+$ ./aletheia.py rs monarch_openstego.png
+Estimated payload: R 0.141, G 0.141, B 0.114
+Hidden data found
+Note: in color images SPA and RS give many false positives; WS is more reliable (see README-ATTACKS.md)
+
+$ ./aletheia.py rs peppers3_openpuff.png
+Estimated payload: R 0.285, G 0.275, B 0.199
+Hidden data found
+Note: in color images SPA and RS give many false positives; WS is more reliable (see README-ATTACKS.md)
+```
+
+### The AUMP detector
+
+AUMP does not estimate the payload directly: it gives a statistic for each
+channel, which grows with the amount of hidden data, and reports hidden data
+from 3. It also gives an estimate of the payload, which tends to be 10-15%
+below the real one.
+
+Cover images:
+
+```bash
+$ ./aletheia.py aump monarch.png
+Using threshold: 3
+No hidden data found (AUMP statistic: R -1.858, G 1.8, B -1.569)
+
+$ ./aletheia.py aump peppers3.png
+Using threshold: 3
+No hidden data found (AUMP statistic: R -0.886, G -0.396, B -1.58)
+```
+
+Stego images:
+
+```bash
+$ ./aletheia.py aump monarch_openstego.png
+Using threshold: 3
+Hidden data found in channel R. Estimated payload: 0.11 (AUMP statistic: 16.02)
+Hidden data found in channel G. Estimated payload: 0.133 (AUMP statistic: 19.324)
+Hidden data found in channel B. Estimated payload: 0.109 (AUMP statistic: 14.993)
+
+$ ./aletheia.py aump peppers3_openpuff.png
+Using threshold: 3
+Hidden data found in channel R. Estimated payload: 0.22 (AUMP statistic: 21.025)
+Hidden data found in channel G. Estimated payload: 0.212 (AUMP statistic: 19.617)
+Hidden data found in channel B. Estimated payload: 0.204 (AUMP statistic: 16.992)
+```
+
+Alone, AUMP detects small payloads less often than WS, but its false
+positives are different from those of WS. That is why the `ws`, `spa` and
+`rs` commands use it to confirm their verdict, as explained below.
+
 ### The WS attack (Weighted Stego)
 
 Cover images:
@@ -278,14 +347,51 @@ Hidden data found
 ```
 
 The values are the estimated payload, in bits per pixel of each channel. In
-color images Aletheia reports hidden data when the three channels reach 0.03
-(tools usually spread the message over R, G and B) or one of them reaches 0.2
-(a message in a single channel). A single channel above 0.05 is not enough:
+color images Aletheia reports hidden data when the three channels reach 0.02
+(tools usually spread the message over R, G and B) or one of them reaches 0.3
+(a message in a single channel), and the AUMP detector confirms it, which
+removes most of the false positives. In grayscale images, from 0.035 with the
+confirmation of AUMP, or from 0.08 without it. A single channel above 0.05 is
+not enough:
 natural photographs often give values like those of SPA in channels G and B
 of **peppers3.png**, which is a cover image. Even with this rule, SPA and RS
 give many more false positives than WS in color images, so WS is the attack
 to trust (see the
 [measurements](https://github.com/daniellerch/aletheia/blob/master/README-ATTACKS.md)).
+
+
+### Measuring the accuracy on a set of images: ws-score
+
+To know how well an attack works on a type of images, we can measure it on a
+directory of cover images and a directory with the same images carrying a
+message. For example, with the color images of Aletheia and LSB replacement
+with a payload of 0.10:
+
+```bash
+$ ./aletheia.py lsbr-sim sample_images/input/spatial-color 0.10 stego-0.10
+$ ./aletheia.py ws-score sample_images/input/spatial-color stego-0.10
+Covers reported as cover: 16/16 (100.0%)
+Stego images reported as stego: 16/16 (100.0%)
+score: 1.0
+```
+
+`spa-score` does the same with SPA. Both accept a threshold on any channel
+as a third parameter instead of the verdict rule. With 0.05 there is a false
+positive:
+
+```bash
+$ ./aletheia.py ws-score sample_images/input/spatial-color stego-0.10 0.05
+Using threshold: 0.05 on any channel
+Covers reported as cover: 15/16 (93.8%)
+Stego images reported as stego: 16/16 (100.0%)
+score: 0.96875
+```
+
+The messages are embedded at random, so the results can change slightly
+from one run to another. To measure the false positives reliably many more
+images are needed: the
+[measurements](https://github.com/daniellerch/aletheia/blob/master/README-ATTACKS.md)
+of Aletheia use sets of 1000 images.
 
 
 <br>
