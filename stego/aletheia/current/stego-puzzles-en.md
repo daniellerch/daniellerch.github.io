@@ -83,6 +83,9 @@ with the following Aletheia command:
 $ ./aletheia.py hpf bender_stego.png bender_stego_broken.png
 ```
 
+If the outlines are faint, a gain that multiplies the result can be added,
+for example `./aletheia.py hpf bender_stego.png bender_stego_broken.png 16`.
+
 Below, we can see the result of applying the filter:
 
 <img class='image-center' src="{{ site.baseurl }}/stego/aletheia/current/resources/bender_stego_broken.png"/>

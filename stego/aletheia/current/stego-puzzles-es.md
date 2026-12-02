@@ -85,6 +85,9 @@ con el siguiente comando de Aletheia:
 $ ./aletheia.py hpf bender_stego.png bender_stego_broken.png
 ```
 
+Si los contornos se ven poco, se puede añadir una ganancia que multiplica el resultado,
+por ejemplo `./aletheia.py hpf bender_stego.png bender_stego_broken.png 16`.
+
 A continuación podemos ver el resultado de aplicar el filtro:
 
 <img class='image-center' src="{{ site.baseurl }}/stego/aletheia/current/resources/bender_stego_broken.png"/>
