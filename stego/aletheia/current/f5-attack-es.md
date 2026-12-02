@@ -265,6 +265,49 @@ usando.
 
 
 <br>
+### La firma de la herramienta F5
+
+El comando **metadata-check**, que **auto** también ejecuta (línea
+"Metadata"), busca la firma que la herramienta F5 de Westfeld deja en el
+fichero: un comentario de la librería gd ("CREATOR: gd-jpeg v1.0") escrito
+por el codificador Java de F5, cuya estructura de fichero es distinta de
+la de gd (libjpeg). Las imágenes del actor A3 no la tienen, porque se
+crearon con el simulador de nsF5 de Aletheia y no con la herramienta F5.
+En las imágenes de ejemplo de Aletheia, encuentra las dos imágenes creadas
+con F5:
+
+```bash
+$ ./aletheia.py metadata-check sample_images/auto/jpeg
+00084_cover.jpg: No suspicious metadata
+00084_jpeg-coeff.jpg: No suspicious metadata
+00084_steghide.jpg: No suspicious metadata
+00124_cover.jpg: No suspicious metadata
+00124_f5.jpg: Hidden data indication: F5 signature: gd-jpeg comment written by the Java encoder of F5, not by gd/libjpeg
+00124_jpeg-coeff.jpg: No suspicious metadata
+00124_steghide.jpg: No suspicious metadata
+00312_cover.jpg: No suspicious metadata
+00312_f5.jpg: Hidden data indication: F5 signature: gd-jpeg comment written by the Java encoder of F5, not by gd/libjpeg
+00312_jpeg-coeff.jpg: No suspicious metadata
+00312_nsf5.jpg: No suspicious metadata
+00420_cover.jpg: No suspicious metadata
+00420_jpeg-coeff.jpg: No suspicious metadata
+00420_nsf5.jpg: No suspicious metadata
+00604_cover.jpg: No suspicious metadata
+00604_jpeg-coeff.jpg: No suspicious metadata
+00604_juniw.jpg: No suspicious metadata
+00759_cover.jpg: No suspicious metadata
+00759_jpeg-coeff.jpg: No suspicious metadata
+00759_juniw.jpg: No suspicious metadata
+```
+
+Cuando encuentra esta firma, el resultado es concluyente: la imagen la ha
+guardado la herramienta F5, sea cual sea el *payload*. Otras
+implementaciones de F5, como el simulador de Aletheia, no la dejan, y
+volver a guardar la imagen con otro programa suele eliminar el
+comentario, por lo que su ausencia no demuestra nada.
+
+
+<br>
 ## Ataque de calibración
 
 Cuando una imagen sin comprimir, representada como mapa de bits (bitmap), 

@@ -157,6 +157,8 @@ COMMANDS:
   - eof-check:             Detect data after the end of the image.
   - metadata-check:        Detect suspicious metadata and encoder signatures.
   - eof-extract:           Extract the data after EOF.
+  - lsb-check:             Detect messages written sequentially in the LSBs.
+  - lsb-extract:           Extract a message found by lsb-check.
   - print-metadata:        Print Exif metadata.
   - download-external:     Download all the external code (Octave, F5, e4s).
 ```
@@ -375,8 +377,8 @@ simplest ways of hiding data, which are also very common: files appended
 after the end of the image, data stored in comments or metadata, and 
 messages hidden in the least significant bits of images with flat areas. 
 These checks need only the image, take milliseconds and, when they find 
-something, the result is conclusive. The **auto** command runs the first 
-two on every image.
+something, the result is conclusive. The **auto** command runs all of 
+them except **bit-planes** on every image.
 
 The **eof-check** command looks for data after the end of a JPEG, PNG or 
 GIF image and identifies it by its signature:
@@ -427,6 +429,33 @@ encrypted message is not visible there. In images with flat areas, it is:
 The **bit-planes** command does not accept JPEG images, since the message 
 is not in the pixels, nor palette images (GIF, PNG with a palette), since 
 their pixels are indices into a color table.
+
+
+The **lsb-check** command does not need to see the message: it reads the 
+LSBs in the order in which simple LSB tools write them and looks for a 
+text or a file at the beginning:
+
+```bash
+$ ./aletheia.py lsb-check sample_images/input/special/lsb-sequential-text.png
+Hidden data found in the LSBs: text of 17214 characters (bit 0 of R,G,B, rows from the top, MSB first; layout b1,RGB,rows,msb): "\n# Aletheia: an open-source toolbox for steganalysis\n[![DOI]..."
+```
+
+It tries bit 0 or bits 1-0 of each value; the R, G and B channels alone or 
+together (RGB, BGR; with alpha also A, RGBA and BGRA); rows from the top, 
+rows from the bottom (as stored in BMP files) or columns; both bit orders 
+in the byte, and the format of stepic. The message can follow a header of 
+up to 8 bytes, such as its length. It finds the messages of Stegano, 
+stepic, stegpy and stego-lsb, even short ones, which the structural 
+attacks do not detect. It does not find messages written in pseudorandom 
+positions (OpenStego, OpenPuff, Steghide) or encrypted without a header, 
+since they look like noise. It gave no false positives in 7000 images of 
+the [measurements of Aletheia](https://github.com/daniellerch/aletheia/blob/master/README-ATTACKS.md#messages-written-sequentially-in-the-lsbs). 
+The message is saved with **lsb-extract**:
+
+```bash
+$ ./aletheia.py lsb-extract sample_images/input/special/lsb-sequential-text.png message.txt
+Saved to message.txt: text of 17214 characters (bit 0 of R,G,B, rows from the top, MSB first; layout b1,RGB,rows,msb): "\n# Aletheia: an open-source toolbox for steganalysis\n[![DOI]..."
+```
 
 
 <br>
@@ -740,12 +769,14 @@ All of them are grouped in the last section:
   - eof-check:             Detect data after the end of the image.
   - metadata-check:        Detect suspicious metadata and encoder signatures.
   - eof-extract:           Extract the data after EOF.
+  - lsb-check:             Detect messages written sequentially in the LSBs.
+  - lsb-extract:           Extract a message found by lsb-check.
   - print-metadata:        Print Exif metadata.
   - download-external:     Download all the external code (Octave, F5, e4s).
 ```
 
-The **bit-planes**, **eof-check**, **metadata-check**, **eof-extract** and 
-**print-metadata** commands are explained in the 
+The **bit-planes**, **eof-check**, **metadata-check**, **eof-extract**, 
+**lsb-check**, **lsb-extract** and **print-metadata** commands are explained in the 
 [quick checks](#quick-checks-appended-data-metadata-and-bit-planes) section 
 and in the article about [stego-puzzles](/stego/aletheia/current/stego-puzzles-en/).
 The **download-external** command downloads all the external code that some 

@@ -268,6 +268,48 @@ And in that case, which algorithms are most likely to be used?
 
 
 <br>
+### The signature of the F5 tool
+
+The **metadata-check** command, which **auto** also runs ("Metadata" line), 
+looks for the signature that the F5 tool of Westfeld leaves in the file: 
+a comment of the gd library ("CREATOR: gd-jpeg v1.0") written by the Java 
+encoder of F5, whose file structure is different from that of gd 
+(libjpeg). The images of actor A3 do not have it, because they were 
+created with the nsF5 simulator of Aletheia and not with the F5 tool. In 
+the sample images of Aletheia, it finds the two images created with F5:
+
+```bash
+$ ./aletheia.py metadata-check sample_images/auto/jpeg
+00084_cover.jpg: No suspicious metadata
+00084_jpeg-coeff.jpg: No suspicious metadata
+00084_steghide.jpg: No suspicious metadata
+00124_cover.jpg: No suspicious metadata
+00124_f5.jpg: Hidden data indication: F5 signature: gd-jpeg comment written by the Java encoder of F5, not by gd/libjpeg
+00124_jpeg-coeff.jpg: No suspicious metadata
+00124_steghide.jpg: No suspicious metadata
+00312_cover.jpg: No suspicious metadata
+00312_f5.jpg: Hidden data indication: F5 signature: gd-jpeg comment written by the Java encoder of F5, not by gd/libjpeg
+00312_jpeg-coeff.jpg: No suspicious metadata
+00312_nsf5.jpg: No suspicious metadata
+00420_cover.jpg: No suspicious metadata
+00420_jpeg-coeff.jpg: No suspicious metadata
+00420_nsf5.jpg: No suspicious metadata
+00604_cover.jpg: No suspicious metadata
+00604_jpeg-coeff.jpg: No suspicious metadata
+00604_juniw.jpg: No suspicious metadata
+00759_cover.jpg: No suspicious metadata
+00759_jpeg-coeff.jpg: No suspicious metadata
+00759_juniw.jpg: No suspicious metadata
+```
+
+When it finds this signature, the result is conclusive: the image has been 
+saved by the F5 tool, whatever the payload. Other implementations of F5, 
+such as the simulator of Aletheia, do not leave it, and saving the image 
+again with another program usually removes the comment, so its absence 
+does not prove anything.
+
+
+<br>
 ## Calibration attack
 
 When an uncompressed image represented as a bitmap is compressed to JPEG, 

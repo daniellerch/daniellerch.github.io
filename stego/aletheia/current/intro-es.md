@@ -159,6 +159,8 @@ COMMANDS:
   - eof-check:             Detect data after the end of the image.
   - metadata-check:        Detect suspicious metadata and encoder signatures.
   - eof-extract:           Extract the data after EOF.
+  - lsb-check:             Detect messages written sequentially in the LSBs.
+  - lsb-extract:           Extract a message found by lsb-check.
   - print-metadata:        Print Exif metadata.
   - download-external:     Download all the external code (Octave, F5, e4s).
 ```
@@ -391,7 +393,7 @@ añadidos tras el final de la imagen, datos guardados en comentarios o
 metadatos, y mensajes ocultos en los bits menos significativos de imágenes
 con zonas planas. Estas comprobaciones solo necesitan la imagen, tardan
 milisegundos y, cuando encuentran algo, el resultado es concluyente. El
-comando **auto** ejecuta las dos primeras en todas las imágenes.
+comando **auto** las ejecuta todas en cada imagen, salvo **bit-planes**.
 
 El comando **eof-check** busca datos tras el final de una imagen JPEG, PNG
 o GIF y los identifica por su firma:
@@ -442,6 +444,33 @@ aleatorio o cifrado no se ve. En imágenes con zonas planas, sí:
 El comando **bit-planes** no admite imágenes JPEG, pues el mensaje no está
 en los píxeles, ni imágenes con paleta (GIF, PNG con paleta), pues sus
 píxeles son índices de una tabla de colores.
+
+
+El comando **lsb-check** no necesita ver el mensaje: lee los LSB en el
+orden en que los escriben las herramientas LSB sencillas y busca al
+principio un texto o un fichero:
+
+```bash
+$ ./aletheia.py lsb-check sample_images/input/special/lsb-sequential-text.png
+Hidden data found in the LSBs: text of 17214 characters (bit 0 of R,G,B, rows from the top, MSB first; layout b1,RGB,rows,msb): "\n# Aletheia: an open-source toolbox for steganalysis\n[![DOI]..."
+```
+
+Prueba el bit 0 o los bits 1-0 de cada valor; los canales R, G y B por
+separado o juntos (RGB, BGR; con alfa también A, RGBA y BGRA); filas desde
+arriba, filas desde abajo (como se guardan en los ficheros BMP) o columnas;
+los dos órdenes de los bits en el byte, y el formato de stepic. El mensaje
+puede ir tras una cabecera de hasta 8 bytes, como su longitud. Encuentra
+los mensajes de Stegano, stepic, stegpy y stego-lsb, incluso los cortos,
+que los ataques estructurales no detectan. No encuentra mensajes escritos
+en posiciones pseudoaleatorias (OpenStego, OpenPuff, Steghide) ni cifrados
+sin cabecera, pues parecen ruido. No dio ningún falso positivo en 7000
+imágenes de las [medidas de Aletheia](https://github.com/daniellerch/aletheia/blob/master/README-ATTACKS.md#messages-written-sequentially-in-the-lsbs).
+El mensaje se guarda con **lsb-extract**:
+
+```bash
+$ ./aletheia.py lsb-extract sample_images/input/special/lsb-sequential-text.png message.txt
+Saved to message.txt: text of 17214 characters (bit 0 of R,G,B, rows from the top, MSB first; layout b1,RGB,rows,msb): "\n# Aletheia: an open-source toolbox for steganalysis\n[![DOI]..."
+```
 
 
 <br>
@@ -760,13 +789,15 @@ tareas. Todos ellos están agrupados en la última sección:
   - eof-check:             Detect data after the end of the image.
   - metadata-check:        Detect suspicious metadata and encoder signatures.
   - eof-extract:           Extract the data after EOF.
+  - lsb-check:             Detect messages written sequentially in the LSBs.
+  - lsb-extract:           Extract a message found by lsb-check.
   - print-metadata:        Print Exif metadata.
   - download-external:     Download all the external code (Octave, F5, e4s).
 ```
 
 
 Los comandos **bit-planes**, **eof-check**, **metadata-check**,
-**eof-extract** y **print-metadata** se explican en el apartado de
+**eof-extract**, **lsb-check**, **lsb-extract** y **print-metadata** se explican en el apartado de
 [comprobaciones rápidas](#comprobaciones-rápidas-datos-añadidos-metadatos-y-planos-de-bits)
 y en el artículo sobre [stego-puzzles](/stego/aletheia/current/stego-puzzles-es/).
 El comando **download-external** descarga todo el código externo que

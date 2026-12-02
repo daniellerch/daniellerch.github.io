@@ -41,9 +41,9 @@ Before anything else, it is worth ruling out the simplest methods, which
 are also very common: files appended after the end of the image, data in 
 comments or metadata, and messages in the least significant bits of images 
 with flat areas. Aletheia checks them with the **eof-check**, 
-**metadata-check** and **bit-planes** commands, which need only one image, 
-take milliseconds and give conclusive results (the **auto** command runs 
-the first two). For example:
+**metadata-check**, **lsb-check** and **bit-planes** commands, which need 
+only one image, take milliseconds and give conclusive results (the 
+**auto** command runs all of them except **bit-planes**). For example:
 
 ```bash
 $ ./aletheia.py eof-check suspicious_images/
@@ -255,6 +255,7 @@ $ ./aletheia.py auto sample_images/auto/spatial
 00759_lsbr.png       [0.38]  [0.9] (1.0)   [0.9] (0.9)   [0.9] (0.7)
 
 Data after the end of the image: none
+Message in the LSBs: none
 Metadata: nothing suspicious
 
  *  Probability of steganographic content using the indicated method
