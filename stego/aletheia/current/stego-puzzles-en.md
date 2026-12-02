@@ -333,6 +333,21 @@ If the message is random or encrypted, it is hard to see in natural images,
 but very easy in images with flat areas, such as logos or drawings. In these 
 cases the structural attacks (SPA, WS, etc.) also detect it.
 
+If the message is a text or a known file (ZIP, PDF, PNG...), the 
+**lsb-check** command finds and reads it directly. It tries the orders in 
+which simple tools write the bits (bit 0 or bits 1-0; the channels alone 
+or together, with or without alpha; by rows or by columns; both bit 
+orders in the byte) and accepts a header with the length of the message. 
+The **lsb-extract** command saves it:
+
+```bash
+./aletheia.py lsb-check stego.png
+Hidden data found in the LSBs: text of 17214 characters (bit 0 of R,G,B, rows from the top, MSB first; layout b1,RGB,rows,msb): "\n# Aletheia: an open-source toolbox for steganalysis\n[![DOI]..."
+
+./aletheia.py lsb-extract stego.png message.txt
+Saved to message.txt: text of 17214 characters (bit 0 of R,G,B, rows from the top, MSB first; layout b1,RGB,rows,msb): "\n# Aletheia: an open-source toolbox for steganalysis\n[![DOI]..."
+```
+
 
 
 

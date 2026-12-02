@@ -78,6 +78,9 @@ COMMANDS:
   - spa-score:     Accuracy of SPA on a set of cover and stego images.
   - ws-score:      Accuracy of WS on a set of cover and stego images.
 
+  JPEG compatibility (uncompressed images that come from a JPEG):
+  - jpeg-compatibility: Detect pixels modified after decompressing a JPEG.
+
   Calibration attacks to JPEG steganography:
   - calibration:   Calibration attack on F5.
   - double-compression: Detect a previous JPEG compression.
@@ -478,6 +481,9 @@ It belongs to the section:
   - aump:          AUMP detector.
   - spa-score:     Accuracy of SPA on a set of cover and stego images.
   - ws-score:      Accuracy of WS on a set of cover and stego images.
+
+  JPEG compatibility (uncompressed images that come from a JPEG):
+  - jpeg-compatibility: Detect pixels modified after decompressing a JPEG.
 ```
 
 Aletheia implements structural attacks like RS attack, SPA attack, WS attack, etc. 

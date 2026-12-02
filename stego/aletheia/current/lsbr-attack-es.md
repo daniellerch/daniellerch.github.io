@@ -25,8 +25,9 @@ comments: false
 3. [OpenPuff](#openpuff)
 4. [Exploración inicial](#exploración-inicial)
 5. [Estegoanálisis estructural](#estegoanálisis-estructural)
-6. [Ataque de fuerza bruta a OpenStego](#ataque-de-fuerza-bruta-a-openstego)
-7. [LSB *matching*: una alternativa sencilla al LSB replacement](#lsb-matching-una-alternativa-sencilla-a-lsb-replacement)
+6. [El ataque de compatibilidad JPEG](#el-ataque-de-compatibilidad-jpeg)
+7. [Ataque de fuerza bruta a OpenStego](#ataque-de-fuerza-bruta-a-openstego)
+8. [LSB *matching*: una alternativa sencilla al LSB replacement](#lsb-matching-una-alternativa-sencilla-a-lsb-replacement)
 
 
 <br>
@@ -404,6 +405,51 @@ muchas más imágenes: las
 [mediciones](https://github.com/daniellerch/aletheia/blob/master/README-ATTACKS.md)
 de Aletheia usan conjuntos de 1000 imágenes.
 
+
+<br>
+## El ataque de compatibilidad JPEG
+
+Muchas imágenes PNG o BMP son, en realidad, imágenes JPEG descomprimidas:
+una foto convertida a PNG para ocultar en ella un mensaje, por ejemplo.
+Cada bloque de 8x8 de una imagen así es exactamente lo que da el
+decodificador JPEG para unos coeficientes enteros por la tabla de
+cuantificación. Si después se cambia un solo píxel, el bloque deja de ser
+compatible con cualquier JPEG [1]. El comando **jpeg-compatibility**
+encuentra la rejilla de 8x8 y la tabla de cuantificación [2], recomprime
+cada bloque y comprueba si el decodificador devuelve exactamente los
+mismos píxeles:
+
+```bash
+$ ./aletheia.py jpeg-compatibility sample_images/input/spatial-color/00759.png
+No hidden data found: the image comes from a JPEG (libjpeg quality 90), and all its blocks are compatible
+
+$ ./aletheia.py jpeg-compatibility sample_images/input/special/jpeg-decoded-lsb.png
+Hidden data found: the image comes from a JPEG (libjpeg quality 90), and 15 of 2762 blocks were modified after the decompression
+
+$ ./aletheia.py jpeg-compatibility sample_images/auto/spatial/00312_hill.png
+Hidden data found: the image comes from a JPEG (libjpeg quality 75), and 2574 of 4081 blocks were modified after the decompression
+```
+
+La primera imagen es una cover: todos sus bloques son compatibles. En la
+segunda se ocultaron 64 bytes aleatorios en los LSB desde el primer píxel:
+WS y **lsb-check** no encuentran nada, pero 15 bloques se modificaron. La
+tercera se hizo con HILL, un método adaptativo que los ataques
+estructurales no detectan. El ataque no necesita entrenamiento y, a
+diferencia de [3], no usa un clasificador: un bloque es compatible o no lo
+es. Detecta cualquier modificación de los píxeles, por lo que una edición
+de la imagen (un texto escrito encima, un ajuste de color) también da
+positivo. Con calidades de 93 o más el redondeo es ambiguo y no hay
+veredicto (haría falta el ataque de compatibilidad JPEG inverso [4]). No
+dio ningún falso positivo en las
+[medidas de Aletheia](https://github.com/daniellerch/aletheia/blob/master/README-ATTACKS.md#jpeg-compatibility), y también lo ejecuta el
+comando **auto**.
+
+Referencias:
+
+1. J. Fridrich, M. Goljan and R. Du. Steganalysis Based on JPEG Compatibility. Proc. SPIE 4518, Multimedia Systems and Applications IV, 2001.
+2. Z. Fan and R. L. de Queiroz. Identification of Bitmap Compression History: JPEG Detection and Quantizer Estimation. IEEE Transactions on Image Processing, 12(2), 2003.
+3. J. Kodovský and J. Fridrich. JPEG-Compatibility Steganalysis Using Block-Histogram of Recompression Artifacts. Information Hiding, LNCS 7692, 2012.
+4. J. Butora and J. Fridrich. Reverse JPEG Compatibility Attack. IEEE Transactions on Information Forensics and Security, 15, 2020.
 
 <br>
 ## Ataque de fuerza bruta a OpenStego

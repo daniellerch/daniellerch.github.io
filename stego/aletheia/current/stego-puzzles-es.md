@@ -375,6 +375,21 @@ naturales, pero muy fácil en imágenes con zonas planas, como logotipos o
 dibujos. En estos casos los ataques estructurales (SPA, WS, etc.) también lo
 detectan.
 
+Si el mensaje es un texto o un fichero conocido (ZIP, PDF, PNG...), el
+comando **lsb-check** lo encuentra y lo lee directamente. Prueba los
+órdenes en que las herramientas sencillas escriben los bits (bit 0 o bits
+1-0; los canales por separado o juntos, con o sin alfa; por filas o por
+columnas; los dos órdenes de los bits en el byte) y admite una cabecera con
+la longitud del mensaje. El comando **lsb-extract** lo guarda:
+
+```bash
+./aletheia.py lsb-check stego.png
+Hidden data found in the LSBs: text of 17214 characters (bit 0 of R,G,B, rows from the top, MSB first; layout b1,RGB,rows,msb): "\n# Aletheia: an open-source toolbox for steganalysis\n[![DOI]..."
+
+./aletheia.py lsb-extract stego.png message.txt
+Saved to message.txt: text of 17214 characters (bit 0 of R,G,B, rows from the top, MSB first; layout b1,RGB,rows,msb): "\n# Aletheia: an open-source toolbox for steganalysis\n[![DOI]..."
+```
+
 
 
 
