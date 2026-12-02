@@ -346,6 +346,15 @@ revisa los campos EXIF, que es mejor leer con **print-metadata**.
 Hidden data indication: JPEG comment contains ZIP archive (or a ZIP-based document) (187 bytes)
 ```
 
+El comando **metadata-extract** guarda en un directorio el contenido de cada
+campo sospechoso y, cuando es una cadena en base64 o hexadecimal, también
+los bytes decodificados:
+
+```bash
+./aletheia.py metadata-extract image_with_comment.jpg fields
+JPEG comment contains ZIP archive (or a ZIP-based document) (187 bytes): saved in fields/field1.bin
+```
+
 
 <br>
 ## Mensajes en los planos de bits
