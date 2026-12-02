@@ -372,6 +372,48 @@ imágenes en color, así que WS es el ataque en el que confiar (ver las
 [mediciones](https://github.com/daniellerch/aletheia/blob/master/README-ATTACKS.md)).
 
 
+### Mensajes cortos escritos desde el primer píxel
+
+Muchas herramientas sencillas escriben el mensaje desde el primer píxel, un 
+bit en el LSB de cada muestra, y dejan el resto de la imagen intacto. WS 
+sobre toda la imagen diluye un mensaje corto: 1000 bytes en una imagen en 
+color de 512x512 son alrededor del 1% de las muestras, y la estimación es 
+de alrededor de 0.01, por debajo de cualquier umbral. Por eso el comando 
+**ws** busca también el mensaje al principio de la imagen: acumula los 
+términos de WS de cada píxel en el orden que usan las herramientas (filas 
+desde arriba, filas desde abajo como en los ficheros BMP, columnas) y, para 
+cada prefijo, compara la estimación de WS del prefijo con la del resto de 
+la imagen [1, 2, 3]. Un mensaje secuencial da una estimación cercana a 1 en 
+el prefijo (cada LSB lleva un bit aleatorio) y cercana a 0 después, y el 
+prefijo donde la diferencia es más significativa da la longitud del 
+mensaje [4]:
+
+```bash
+$ ./aletheia.py ws sample_images/input/special/lsb-sequential-random.png
+Estimated payload: R 0.019, G 0.017, B 0.016
+Hidden data found
+Sequential message found: the first 2801 pixels (1.07% of the image, rows from the top), about 1050 bytes at 1 bit per sample (statistic 28.7, WS 0.83 in the message and 0.00 after it)
+```
+
+La imagen lleva 1000 bytes aleatorios, un mensaje cifrado: las 
+estimaciones de toda la imagen (0.019, 0.017, 0.016) no lo detectarían, y 
+**lsb-check** no encuentra nada porque no es texto ni un fichero conocido. 
+La longitud estimada (1050 bytes) se acerca a la real. En las 
+[medidas de Aletheia](https://github.com/daniellerch/aletheia/blob/master/README-ATTACKS.md#sequential-messages-located-by-ws) 
+detecta la mayoría de los mensajes desde alrededor del 0.5% de las 
+muestras (unos 490 bytes en una imagen en color de 512x512), donde la 
+estimación de toda la imagen casi no detecta ninguno, con un falso 
+positivo en 7000 imágenes *cover*. Encuentra dónde está el mensaje y 
+cuánto mide, pero no lo recupera. El comando **auto** también lo ejecuta.
+
+Referencias:
+
+1. J. Fridrich and M. Goljan. On Estimation of Secret Message Length in LSB Steganography in Spatial Domain. Proc. SPIE 5306, Security, Steganography, and Watermarking of Multimedia Contents VI, 2004.
+2. A. D. Ker and R. Böhme. Revisiting Weighted Stego-Image Steganalysis. Proc. SPIE 6819, Security, Forensics, Steganography, and Watermarking of Multimedia Contents X, 2008.
+3. A. D. Ker. Locating Steganographic Payload via WS Residuals. 10th ACM Workshop on Multimedia and Security (MM&Sec), 2008.
+4. S. Trivedi and R. Chandramouli. Secret Key Estimation in Sequential Steganography. IEEE Transactions on Signal Processing, 53(2), 2005.
+
+
 ### Medir el acierto sobre un conjunto de imágenes: ws-score
 
 Para saber cómo funciona un ataque con un tipo de imágenes, podemos medirlo
