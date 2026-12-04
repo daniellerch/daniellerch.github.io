@@ -281,24 +281,18 @@ the sample images of Aletheia, it finds the two images created with F5:
 ```bash
 $ ./aletheia.py metadata-check sample_images/auto/jpeg
 00084_cover.jpg: No suspicious metadata
-00084_jpeg-coeff.jpg: No suspicious metadata
 00084_steghide.jpg: No suspicious metadata
 00124_cover.jpg: No suspicious metadata
 00124_f5.jpg: Hidden data indication: F5 signature: gd-jpeg comment written by the Java encoder of F5, not by gd/libjpeg
-00124_jpeg-coeff.jpg: No suspicious metadata
 00124_steghide.jpg: No suspicious metadata
 00312_cover.jpg: No suspicious metadata
 00312_f5.jpg: Hidden data indication: F5 signature: gd-jpeg comment written by the Java encoder of F5, not by gd/libjpeg
-00312_jpeg-coeff.jpg: No suspicious metadata
 00312_nsf5.jpg: No suspicious metadata
 00420_cover.jpg: No suspicious metadata
-00420_jpeg-coeff.jpg: No suspicious metadata
 00420_nsf5.jpg: No suspicious metadata
 00604_cover.jpg: No suspicious metadata
-00604_jpeg-coeff.jpg: No suspicious metadata
 00604_juniw.jpg: No suspicious metadata
 00759_cover.jpg: No suspicious metadata
-00759_jpeg-coeff.jpg: No suspicious metadata
 00759_juniw.jpg: No suspicious metadata
 ```
 
