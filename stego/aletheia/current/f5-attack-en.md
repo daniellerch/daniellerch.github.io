@@ -417,7 +417,9 @@ Aletheia has multiple Deep Learning models already trained, waiting
 to be used. For nsF5, we have the model 
 **aletheia-models/effnetb0-A-alaska2-nsf5.h5**, 
 which uses the neural network EfficientNet B0 [[4](#references)].
-There is also a model for F5 (**effnetb0-A-alaska2-f5.h5**).
+F5 and nsF5 change the coefficients in the same way (they reduce the
+absolute value of nonzero AC coefficients), so this model is also the one
+used for F5.
 
 
 

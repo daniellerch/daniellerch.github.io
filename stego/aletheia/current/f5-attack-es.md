@@ -420,8 +420,10 @@ podemos usar directamente el modelo adecuado para realizar la predicción.
 Aletheia dispone de múltiples modelos de *Deep Learning* ya entrenados, 
 esperando a ser usados. Para nsF5, disponemos del modelo
 **aletheia-models/effnetb0-A-alaska2-nsf5.h5**, que usa la red neuronal
-EfficientNet B0 [[ 4 ](#referencias)]. También hay un modelo para F5
-(**effnetb0-A-alaska2-f5.h5**).
+EfficientNet B0 [[ 4 ](#referencias)]. F5 y nsF5 modifican los
+coeficientes de la misma forma (reducen el valor absoluto de los
+coeficientes AC no nulos), así que este modelo es también el que se usa
+para F5.
 
 
 
