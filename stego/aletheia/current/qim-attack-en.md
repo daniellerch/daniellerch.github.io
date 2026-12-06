@@ -125,7 +125,7 @@ examples of each simulator, next to their cover image.
 ## Detection in uncompressed images
 
 The command to detect QIM is **qim-check**, which accepts an image or a
-directory:
+directory. **auto** runs it too ("Robust steganography (QIM)" line):
 
 ```bash
 ./aletheia.py qim-check sample_images/qim/spatial/07900_cover.png

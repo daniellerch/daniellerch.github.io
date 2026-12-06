@@ -103,6 +103,7 @@ $ ./aletheia.py auto actors/A2
 1.jpg                  0.0    [0.9] (0.6)   [0.8] (0.5)   [0.5] (0.9)
 
 Data after the end of the image: none
+Robust steganography (QIM): none
 Metadata: nothing suspicious
 
  *  Probability of steganographic content using the indicated method
@@ -133,6 +134,7 @@ $ ./aletheia.py auto actors/A3
 1.jpg                  0.0     0.0  (1.0)   [0.9] (1.0)   [0.9] (1.0)
 
 Data after the end of the image: none
+Robust steganography (QIM): none
 Metadata: nothing suspicious
 
  *  Probability of steganographic content using the indicated method
@@ -166,6 +168,8 @@ $ ./aletheia.py auto actors/A5
 1.jpg                  0.0    [0.9] (1.0)   [0.9] (1.0)   [0.9] (0.5)
 
 Data after the end of the image: none
+Robust steganography (QIM):
+  7.jpg: Hidden data found: lattice of QIM without dither, delta 6 quantization steps, in 1 frequency (DCT (1,0); z 11.1)
 Metadata: nothing suspicious
 
  *  Probability of steganographic content using the indicated method
@@ -276,6 +280,7 @@ JPEG compatibility (images that come from a JPEG):
   00312_lsbr.png: Hidden data found: the image comes from a JPEG (libjpeg quality 75), and 4078 of 4080 blocks were modified after the decompression
   00420_hill.png: No verdict: it comes from a JPEG (libjpeg quality 95), but the quality is too high for the attack
   00759_lsbr.png: Hidden data found: the image comes from a JPEG (libjpeg quality 90), and 2834 of 2834 blocks were modified after the decompression
+Robust steganography (QIM): none
 Metadata: nothing suspicious
 
  *  Probability of steganographic content using the indicated method

@@ -126,7 +126,7 @@ preparados de cada simulador, junto a su imagen *cover*.
 ## Detección en imágenes sin comprimir
 
 El comando para detectar QIM es **qim-check**, que acepta una imagen o un
-directorio:
+directorio. También lo ejecuta **auto** (línea «Robust steganography (QIM)»):
 
 ```bash
 ./aletheia.py qim-check sample_images/qim/spatial/07900_cover.png

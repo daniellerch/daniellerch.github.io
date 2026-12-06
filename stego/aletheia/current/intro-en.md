@@ -252,6 +252,7 @@ $ ./aletheia.py auto actors/A2
 1.jpg                  0.0    [0.9] (0.6)   [0.8] (0.5)   [0.5] (0.9)
 
 Data after the end of the image: none
+Robust steganography (QIM): none
 Metadata: nothing suspicious
 
  *  Probability of steganographic content using the indicated method
@@ -344,6 +345,7 @@ $ ./aletheia.py auto actors/B4
 1.jpg                 [0.3]    0.4  (0.8)    0.2  (0.7)   [0.8] (0.5)
 
 Data after the end of the image: none
+Robust steganography (QIM): none
 Metadata: nothing suspicious
 
  *  Probability of steganographic content using the indicated method
@@ -560,7 +562,7 @@ uncompressed images and in JPEG files:
 Hidden data found: lattice of QIM without dither, delta about 16, in the 8x8 DCT: 15 positions (DCT (0,3), DCT (0,4), DCT (0,5), DCT (1,2), ...; score 26.7)
 ```
 
-It is explained in detail in the article
+The **auto** command also runs it. It is explained in detail in the article
 [Detection of robust steganography (QIM)](/stego/aletheia/current/qim-attack-en/).
 
 <br>

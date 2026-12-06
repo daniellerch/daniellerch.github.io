@@ -147,6 +147,7 @@ $ ./aletheia.py auto actors/A1
 1.jpg                  0.0     0.0  (1.0)    0.1  (1.0)    0.1  (0.8)
 
 Data after the end of the image: none
+Robust steganography (QIM): none
 Metadata: nothing suspicious
 
  *  Probability of steganographic content using the indicated method
@@ -181,6 +182,7 @@ $ ./aletheia.py auto actors/A2
 1.jpg                  0.0    [0.9] (0.6)   [0.8] (0.5)   [0.5] (0.9)
 
 Data after the end of the image: none
+Robust steganography (QIM): none
 Metadata: nothing suspicious
 
  *  Probability of steganographic content using the indicated method
