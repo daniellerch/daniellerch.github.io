@@ -273,7 +273,7 @@ la imagen y en los metadatos, que también se explican más adelante.
 Este comando usa internamente los modelos 
 [effnetb0](https://github.com/daniellerch/aletheia/tree/master/aletheia-models),
 que son modelos entrenados con la base de datos de imágenes 
-[Alaska2](https://github.com/daniellerch/aletheia/blob/master/aletheia-models/README.md).
+[Alaska2](https://github.com/daniellerch/aletheia/blob/master/README-MODELS.md).
 Son modelos para imágenes en color, por lo que no se pueden usar con imágenes
 en escala de grises. 
 Las imágenes con canal alfa (RGBA) se analizan usando solo sus canales de 

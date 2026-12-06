@@ -500,7 +500,7 @@ images with different statistical properties, the DCI results will not
 be reliable.
 
 You can check the results of some experiments with CSM 
-[here](https://github.com/daniellerch/aletheia/blob/master/aletheia-models/README.md),
+[here](https://github.com/daniellerch/aletheia/blob/master/README-MODELS.md),
 where you can see how the precision of the model is reduced when there is CSM.
 You can also see the predictions made by DCI.
 

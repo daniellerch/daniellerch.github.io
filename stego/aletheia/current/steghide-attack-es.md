@@ -290,7 +290,7 @@ de imágenes con diferentes propiedades estadísticas, los resultados del
 DCI no serán fiables.
 
 Se pueden consultar los resultados de algunos experimentos con CSM
-[aquí](https://github.com/daniellerch/aletheia/blob/master/aletheia-models/README.md).
+[aquí](https://github.com/daniellerch/aletheia/blob/master/README-MODELS.md).
 En ellos se puede ver como se reduce la precisión del modelo cuando hay
 CSM, así como la predicción realizada por DCI.
 

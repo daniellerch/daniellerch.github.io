@@ -273,7 +273,7 @@ the metadata, also explained below.
 This command internally uses the 
 [effnetb0](https://github.com/daniellerch/aletheia/tree/master/aletheia-models), 
 models, which are models trained with the 
-[Alaska2](https://github.com/daniellerch/aletheia/blob/master/aletheia-models/README.md). 
+[Alaska2](https://github.com/daniellerch/aletheia/blob/master/README-MODELS.md). 
 image database .
 They are models for color images, so they cannot be used with grayscale images. 
 Images with an alpha channel (RGBA) are analyzed using only their color 
