@@ -176,6 +176,8 @@ COMMANDS:
   - eof-extract:           Extract the data after EOF.
   - lsb-check:             Detect messages written sequentially in the LSBs.
   - lsb-extract:           Extract a message found by lsb-check.
+  - transparency-check:    Detect data hidden in transparent pixels and in the alpha channel.
+  - transparency-extract:  Extract the data of the transparent pixels.
   - print-metadata:        Print Exif metadata.
   - download-external:     Download all the external code (Octave, F5, e4s).
 ```
@@ -406,8 +408,8 @@ Antes de usar ataques estadísticos o modelos, conviene descartar las formas
 más sencillas de ocultar datos, que también son muy habituales: ficheros
 añadidos tras el final de la imagen, datos guardados en comentarios o
 metadatos, y mensajes ocultos en los bits menos significativos de imágenes
-con zonas planas. Estas comprobaciones solo necesitan la imagen, tardan
-milisegundos y, cuando encuentran algo, el resultado es concluyente. El
+con zonas planas. Estas comprobaciones solo necesitan la imagen, son
+rápidas y, cuando encuentran algo, el resultado es concluyente. El
 comando **auto** las ejecuta todas en cada imagen, salvo **bit-planes**.
 
 El comando **eof-check** busca datos tras el final de una imagen JPEG, PNG
@@ -486,6 +488,21 @@ El mensaje se guarda con **lsb-extract**:
 $ ./aletheia.py lsb-extract sample_images/input/special/lsb-sequential-text.png message.txt
 Saved to message.txt: text of 17214 characters (bit 0 of R,G,B, rows from the top, MSB first; layout b1,RGB,rows,msb): "\n# Aletheia: an open-source toolbox for steganalysis\n[![DOI]..."
 ```
+
+En las imágenes con transparencia, el color de los píxeles transparentes
+no se ve y se puede sustituir por un mensaje. El comando
+**transparency-check** busca datos ahí y en los LSB del canal alfa, y
+**transparency-extract** los guarda:
+
+```bash
+$ ./aletheia.py transparency-check sample_images/transparency/07900_transparent-text.png
+94500 transparent pixels with several colors (some editors keep the image there), without noise or random data
+Alpha channel: no LSB noise found
+Hidden data found in the transparent pixels: text of 113 characters (bytes of R,G,B of the transparent pixels, rows from the top; layout bytes,RGB,rows): "The meeting is moved to Thursday at 18:30, same place as las..."
+```
+
+Puede verse con detalle en el artículo
+[Datos ocultos en los píxeles transparentes y en el canal alfa](/stego/aletheia/current/transparency-attack-es/).
 
 
 <br>
@@ -833,6 +850,8 @@ tareas. Todos ellos están agrupados en la última sección:
   - eof-extract:           Extract the data after EOF.
   - lsb-check:             Detect messages written sequentially in the LSBs.
   - lsb-extract:           Extract a message found by lsb-check.
+  - transparency-check:    Detect data hidden in transparent pixels and in the alpha channel.
+  - transparency-extract:  Extract the data of the transparent pixels.
   - print-metadata:        Print Exif metadata.
   - download-external:     Download all the external code (Octave, F5, e4s).
 ```
@@ -842,6 +861,8 @@ Los comandos **bit-planes**, **eof-check**, **metadata-check**,
 **eof-extract**, **lsb-check**, **lsb-extract** y **print-metadata** se explican en el apartado de
 [comprobaciones rápidas](#comprobaciones-rápidas-datos-añadidos-metadatos-y-planos-de-bits)
 y en el artículo sobre [stego-puzzles](/stego/aletheia/current/stego-puzzles-es/).
+Los comandos **transparency-check** y **transparency-extract** se explican
+en el artículo sobre [datos ocultos en los píxeles transparentes y en el canal alfa](/stego/aletheia/current/transparency-attack-es/).
 El comando **download-external** descarga todo el código externo que
 necesitan algunos comandos (código Octave, F5 y e4s), tras aceptar sus
 licencias.

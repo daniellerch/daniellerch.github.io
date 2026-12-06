@@ -44,7 +44,7 @@ son muy habituales: ficheros añadidos tras el final de la imagen, datos en
 comentarios o metadatos, y mensajes en los bits menos significativos de
 imágenes con zonas planas. Aletheia los comprueba con los comandos
 **eof-check**, **metadata-check**, **lsb-check** y **bit-planes**, que
-solo necesitan una imagen, tardan milisegundos y dan resultados
+solo necesitan una imagen, son rápidos y dan resultados
 concluyentes (el comando **auto** los ejecuta todos salvo **bit-planes**). Por ejemplo:
 
 ```bash

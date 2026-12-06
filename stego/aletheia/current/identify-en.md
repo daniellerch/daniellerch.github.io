@@ -42,7 +42,7 @@ are also very common: files appended after the end of the image, data in
 comments or metadata, and messages in the least significant bits of images 
 with flat areas. Aletheia checks them with the **eof-check**, 
 **metadata-check**, **lsb-check** and **bit-planes** commands, which need 
-only one image, take milliseconds and give conclusive results (the 
+only one image, are fast and give conclusive results (the 
 **auto** command runs all of them except **bit-planes**). For example:
 
 ```bash

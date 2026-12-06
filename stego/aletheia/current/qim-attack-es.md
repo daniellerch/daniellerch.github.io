@@ -275,9 +275,6 @@ En ficheros JPEG (1000 imágenes de ALASKA2 de calidades variadas), QIM se
 detecta en el 58% de las imágenes con *payload* 0.10 y en el 100% con
 0.40, con un solo falso positivo. Las variantes con dither, en ninguna.
 
-El ataque tarda alrededor de 1 s por imagen sin comprimir de 512x512 y
-0.6 s por fichero JPEG.
-
 
 <br>
 ## Limitaciones

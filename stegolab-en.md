@@ -66,6 +66,7 @@ schema_type: "Article"
 - [Practical attack on F5.](/stego/aletheia/current/f5-attack-en/)
 - [Practical attack on LSB replacement: OpenStego and OpenPuff.](/stego/aletheia/current/lsbr-attack-en/)
 - [Detection of robust steganography (QIM).](/stego/aletheia/current/qim-attack-en/)
+- [Data hidden in the transparent pixels and in the alpha channel.](/stego/aletheia/current/transparency-attack-en/)
 - [Solving Stego-Puzzles with Aletheia.](/stego/aletheia/current/stego-puzzles-en/)
 - [Comparison of Image Steganography Tools.](/stego/aletheia/current/tool-comparison-en/)
 - [Training models for Aletheia](/stego/aletheia/current/training-en/).
