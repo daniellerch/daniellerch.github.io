@@ -65,6 +65,7 @@ schema_type: "Article"
 - [Ataque práctico a Steghide.](/stego/aletheia/current/steghide-attack-es/)
 - [Ataque práctico a F5.](/stego/aletheia/current/f5-attack-es/)
 - [Ataque práctico a esquemas LSB replacement: OpenStego y OpenPuff.](/stego/aletheia/current/lsbr-attack-es/)
+- [Detección de esteganografía robusta (QIM).](/stego/aletheia/current/qim-attack-es/)
 - [Resolución de stego-puzzles con Aletheia](/stego/aletheia/current/stego-puzzles-es/).
 - [Comparativa de herramientas de esteganografía en imágenes.](/stego/aletheia/current/tool-comparison-es/)
 - [Entrenamiento de modelos para Aletheia](/stego/aletheia/current/training-es/).

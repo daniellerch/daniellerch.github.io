@@ -83,6 +83,9 @@ COMMANDS:
   JPEG compatibility (uncompressed images that come from a JPEG):
   - jpeg-compatibility: Detect pixels modified after decompressing a JPEG.
 
+  Robust steganography (quantization index modulation):
+  - qim-check:     Detect QIM and similar robust embedding (DCT, wavelet, JPEG).
+
   Calibration attacks to JPEG steganography:
   - calibration:   Calibration attack on F5.
   - double-compression: Detect a previous JPEG compression.
@@ -117,6 +120,15 @@ COMMANDS:
   - outguess-sim:         Outguess simulator.
   - steganogan-sim:       SteganoGAN simulator.
   - f5-sim:               F5 simulator.
+  - qim-dct-sim:          QIM simulator (DCT, robust).
+  - qim-dct-dither-sim:   Dither modulation simulator (DCT, robust).
+  - dc-qim-dct-sim:       Distortion-compensated QIM simulator (DCT, robust).
+  - stdm-dct-sim:         Spread transform dither modulation simulator (DCT, robust).
+  - qim-dwt-sim:          QIM simulator (Haar wavelet, robust).
+  - qim-jpeg-sim:         QIM simulator (JPEG coefficients, robust).
+  - qim-jpeg-dither-sim:  Dither modulation simulator (JPEG coefficients, robust).
+  - dc-qim-jpeg-sim:      Distortion-compensated QIM simulator (JPEG coefficients, robust).
+  - stdm-jpeg-sim:        Spread transform dither modulation simulator (JPEG coefficients, robust).
 
   ML-based steganalysis:
   - split-sets:            Prepare sets for training and testing.
@@ -500,6 +512,9 @@ Corresponde a la sección:
 
   JPEG compatibility (uncompressed images that come from a JPEG):
   - jpeg-compatibility: Detect pixels modified after decompressing a JPEG.
+
+  Robust steganography (quantization index modulation):
+  - qim-check:     Detect QIM and similar robust embedding (DCT, wavelet, JPEG).
 ```
 
 
@@ -535,6 +550,18 @@ real.
 Todos estos ataques rechazan las imágenes JPEG (un mensaje en el LSB de los
 píxeles no sobrevive a la compresión JPEG, y las imágenes JPEG
 descomprimidas dan falsos positivos) y las imágenes con paleta.
+
+El comando **qim-check** detecta esteganografía robusta basada en
+*quantization index modulation* (QIM) y sus variantes con *dither*, tanto en
+imágenes sin comprimir como en ficheros JPEG:
+
+```bash
+./aletheia.py qim-check sample_images/qim/spatial/07900_qim-dct.png
+Hidden data found: lattice of QIM without dither, delta about 16, in the 8x8 DCT: 15 positions (DCT (0,3), DCT (0,4), DCT (0,5), DCT (1,2), ...; score 26.7)
+```
+
+Puede verse con detalle en el artículo
+[Detección de esteganografía robusta (QIM)](/stego/aletheia/current/qim-attack-es/).
 
 <br>
 ## Ataques de calibración
@@ -627,6 +654,15 @@ Corresponde a la sección:
   - outguess-sim:         Outguess simulator.
   - steganogan-sim:       SteganoGAN simulator.
   - f5-sim:               F5 simulator.
+  - qim-dct-sim:          QIM simulator (DCT, robust).
+  - qim-dct-dither-sim:   Dither modulation simulator (DCT, robust).
+  - dc-qim-dct-sim:       Distortion-compensated QIM simulator (DCT, robust).
+  - stdm-dct-sim:         Spread transform dither modulation simulator (DCT, robust).
+  - qim-dwt-sim:          QIM simulator (Haar wavelet, robust).
+  - qim-jpeg-sim:         QIM simulator (JPEG coefficients, robust).
+  - qim-jpeg-dither-sim:  Dither modulation simulator (JPEG coefficients, robust).
+  - dc-qim-jpeg-sim:      Distortion-compensated QIM simulator (JPEG coefficients, robust).
+  - stdm-jpeg-sim:        Spread transform dither modulation simulator (JPEG coefficients, robust).
 ```
 
 En el siguiente ejemplo ocultamos mensajes aleatorios usando la 

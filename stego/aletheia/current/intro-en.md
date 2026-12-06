@@ -81,6 +81,9 @@ COMMANDS:
   JPEG compatibility (uncompressed images that come from a JPEG):
   - jpeg-compatibility: Detect pixels modified after decompressing a JPEG.
 
+  Robust steganography (quantization index modulation):
+  - qim-check:     Detect QIM and similar robust embedding (DCT, wavelet, JPEG).
+
   Calibration attacks to JPEG steganography:
   - calibration:   Calibration attack on F5.
   - double-compression: Detect a previous JPEG compression.
@@ -115,6 +118,15 @@ COMMANDS:
   - outguess-sim:         Outguess simulator.
   - steganogan-sim:       SteganoGAN simulator.
   - f5-sim:               F5 simulator.
+  - qim-dct-sim:          QIM simulator (DCT, robust).
+  - qim-dct-dither-sim:   Dither modulation simulator (DCT, robust).
+  - dc-qim-dct-sim:       Distortion-compensated QIM simulator (DCT, robust).
+  - stdm-dct-sim:         Spread transform dither modulation simulator (DCT, robust).
+  - qim-dwt-sim:          QIM simulator (Haar wavelet, robust).
+  - qim-jpeg-sim:         QIM simulator (JPEG coefficients, robust).
+  - qim-jpeg-dither-sim:  Dither modulation simulator (JPEG coefficients, robust).
+  - dc-qim-jpeg-sim:      Distortion-compensated QIM simulator (JPEG coefficients, robust).
+  - stdm-jpeg-sim:        Spread transform dither modulation simulator (JPEG coefficients, robust).
 
   ML-based steganalysis:
   - split-sets:            Prepare sets for training and testing.
@@ -484,6 +496,9 @@ It belongs to the section:
 
   JPEG compatibility (uncompressed images that come from a JPEG):
   - jpeg-compatibility: Detect pixels modified after decompressing a JPEG.
+
+  Robust steganography (quantization index modulation):
+  - qim-check:     Detect QIM and similar robust embedding (DCT, wavelet, JPEG).
 ```
 
 Aletheia implements structural attacks like RS attack, SPA attack, WS attack, etc. 
@@ -518,6 +533,18 @@ The AUMP payload estimate tends to be 10-15% below the real one.
 All these attacks reject JPEG images (a message in the LSB of the pixels 
 does not survive JPEG compression, and decompressed JPEG images give false 
 positives) and palette images.
+
+The **qim-check** command detects robust steganography based on
+quantization index modulation (QIM) and its dithered variants, both in
+uncompressed images and in JPEG files:
+
+```bash
+./aletheia.py qim-check sample_images/qim/spatial/07900_qim-dct.png
+Hidden data found: lattice of QIM without dither, delta about 16, in the 8x8 DCT: 15 positions (DCT (0,3), DCT (0,4), DCT (0,5), DCT (1,2), ...; score 26.7)
+```
+
+It is explained in detail in the article
+[Detection of robust steganography (QIM)](/stego/aletheia/current/qim-attack-en/).
 
 <br>
 ## Calibration attacks
@@ -612,6 +639,15 @@ It belongs to the section:
   - outguess-sim:         Outguess simulator.
   - steganogan-sim:       SteganoGAN simulator.
   - f5-sim:               F5 simulator.
+  - qim-dct-sim:          QIM simulator (DCT, robust).
+  - qim-dct-dither-sim:   Dither modulation simulator (DCT, robust).
+  - dc-qim-dct-sim:       Distortion-compensated QIM simulator (DCT, robust).
+  - stdm-dct-sim:         Spread transform dither modulation simulator (DCT, robust).
+  - qim-dwt-sim:          QIM simulator (Haar wavelet, robust).
+  - qim-jpeg-sim:         QIM simulator (JPEG coefficients, robust).
+  - qim-jpeg-dither-sim:  Dither modulation simulator (JPEG coefficients, robust).
+  - dc-qim-jpeg-sim:      Distortion-compensated QIM simulator (JPEG coefficients, robust).
+  - stdm-jpeg-sim:        Spread transform dither modulation simulator (JPEG coefficients, robust).
 ```
 
 In the following example we hide random messages using the
