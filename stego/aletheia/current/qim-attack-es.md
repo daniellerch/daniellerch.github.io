@@ -259,12 +259,12 @@ Un resumen con el Δ por defecto (% de imágenes detectadas, *payload*
 
 | Conjunto | Covers | QIM | DM | DC-QIM | STDM | QIM *wavelet* |
 |----------|--------|-----|----|--------|------|---------------|
-| BOSSbase | 100.0% | 98.7 / 99.8 | 72.0 / 91.4 | 51.7 / 85.1 | 22.5 / 78.8 | 99.8 / 100 |
-| BOWS2 | 99.2% | 97.2 / 100 | 65.2 / 87.0 | 38.9 / 80.4 | 6.6 / 73.9 | 99.8 / 100 |
-| ALASKA2 TIFF [[3](#referencias)] | 99.4% | 89.7 / 99.9 | 42.5 / 68.3 | 28.7 / 55.5 | 13.0 / 49.8 | 98.9 / 100 |
-| DIV2K | 99.6% | 95.1 / 99.8 | 44.6 / 78.3 | 28.2 / 62.5 | 10.4 / 54.8 | 96.7 / 100 |
-| CLIC (móvil) | 99.6% | 94.9 / 99.6 | 48.8 / 85.6 | 27.5 / 72.6 | 7.6 / 63.3 | 90.1 / 99.0 |
-| CLIC (profesional) | 99.4% | 94.1 / 98.9 | 48.7 / 74.5 | 33.6 / 62.6 | 12.2 / 54.7 | 93.0 / 99.3 |
+| BOSSbase | 100.0% | 98.7 / 99.8 | 72.3 / 91.8 | 51.8 / 85.3 | 22.5 / 79.7 | 99.8 / 100 |
+| BOWS2 | 98.8% | 97.2 / 100 | 65.5 / 87.4 | 39.0 / 80.7 | 6.9 / 74.3 | 99.8 / 100 |
+| ALASKA2 TIFF [[3](#referencias)] | 99.1% | 89.7 / 99.9 | 42.8 / 68.7 | 29.2 / 56.1 | 13.3 / 49.9 | 98.9 / 100 |
+| DIV2K | 99.4% | 95.1 / 99.8 | 44.7 / 78.7 | 28.4 / 63.5 | 10.4 / 55.4 | 96.7 / 100 |
+| CLIC (móvil) | 99.6% | 94.9 / 99.6 | 49.2 / 85.9 | 27.6 / 73.0 | 7.7 / 64.1 | 90.1 / 99.0 |
+| CLIC (profesional) | 99.3% | 94.1 / 98.9 | 49.0 / 74.9 | 33.6 / 62.8 | 12.2 / 55.3 | 93.0 / 99.3 |
 
 QIM sin dither se detecta casi siempre, tanto en la DCT como en la
 *wavelet*. Las variantes con dither se detectan peor cuanto menos ruido
@@ -275,14 +275,35 @@ En ficheros JPEG (1000 imágenes de ALASKA2 de calidades variadas), QIM se
 detecta en el 58% de las imágenes con *payload* 0.10 y en el 100% con
 0.40, con un solo falso positivo. Las variantes con dither, en ninguna.
 
+La esteganografía robusta se usa para que el mensaje sobreviva a una
+compresión JPEG. Con las imágenes esteganográficas de los conjuntos sin
+comprimir guardadas como JPEG (Pillow, 4:2:0), QIM sin dither en la DCT se
+sigue detectando con calidad 95 (94-100% con *payload* 0.10, 100% con 0.40)
+y con calidad 90 (15-23% y 99.6-100%), pero no con calidad 75, en la que
+los pasos de cuantización de estas frecuencias son más o menos tan grandes
+como la separación de la retícula. Las variantes con dither no se detectan
+tras la compresión, y QIM en la *wavelet* solo en el 4-27% de las
+imágenes. Los falsos positivos son como mucho del 1.9%.
+
+Si la imagen esteganográfica se recorta después de la inserción, su
+rejilla 8x8 ya no empieza en el píxel (0, 0). Aletheia busca los 64
+orígenes posibles de la rejilla, así que QIM sin dither se sigue
+detectando (99-100% con *payload* 0.40, fuera de ALASKA2 JPEG), y las
+variantes con dither pierden entre 5 y 15 puntos.
+
 
 <br>
 ## Limitaciones
 
 - **Dither en JPEG**: las variantes con dither (DM, DC-QIM y STDM) sobre
   los coeficientes de un JPEG no se detectan.
-- **Rejilla desplazada**: se supone que la rejilla de bloques empieza en
-  el píxel (0, 0). Si la imagen esteganográfica se recorta, no se detecta.
+- **Recompresión**: tras una compresión JPEG de calidad 75 no se detecta
+  ninguna variante, y tras una de calidad 95 o 90 solo QIM sin dither en
+  la DCT (y QIM en la *wavelet*, en parte).
+- **Recortes**: la rejilla de la *wavelet* no se busca, así que QIM en la
+  *wavelet* se detecta mucho menos en una imagen recortada (15-32%). Con
+  las variantes con dither, la rejilla encontrada tras un recorte a menudo
+  no es la de la inserción.
 - **Pasos pequeños**: no se buscan Δ menores de 6 en imágenes sin
   comprimir, ni el nivel 1 de la *wavelet*, porque las imágenes
   redimensionadas o con *demosaicing* tienen estructuras de 2 y 4 píxeles
