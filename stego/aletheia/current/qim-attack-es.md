@@ -264,7 +264,7 @@ Un resumen con el Δ por defecto (% de imágenes detectadas, *payload*
 | ALASKA2 TIFF [[3](#referencias)] | 99.1% | 89.7 / 99.9 | 42.8 / 68.7 | 29.2 / 56.1 | 13.3 / 49.9 | 98.9 / 100 |
 | DIV2K | 99.4% | 95.1 / 99.8 | 44.7 / 78.7 | 28.4 / 63.5 | 10.4 / 55.4 | 96.7 / 100 |
 | CLIC (móvil) | 99.6% | 94.9 / 99.6 | 49.2 / 85.9 | 27.6 / 73.0 | 7.7 / 64.1 | 90.1 / 99.0 |
-| CLIC (profesional) | 99.3% | 94.1 / 98.9 | 49.0 / 74.9 | 33.6 / 62.8 | 12.2 / 55.3 | 93.0 / 99.3 |
+| CLIC (profesional) | 99.3% | 94.0 / 98.9 | 49.0 / 74.9 | 33.5 / 62.8 | 12.0 / 55.4 | 92.4 / 99.3 |
 
 QIM sin dither se detecta casi siempre, tanto en la DCT como en la
 *wavelet*. Las variantes con dither se detectan peor cuanto menos ruido
@@ -289,7 +289,9 @@ Si la imagen esteganográfica se recorta después de la inserción, su
 rejilla 8x8 ya no empieza en el píxel (0, 0). Aletheia busca los 64
 orígenes posibles de la rejilla, así que QIM sin dither se sigue
 detectando (99-100% con *payload* 0.40, fuera de ALASKA2 JPEG), y las
-variantes con dither pierden entre 5 y 15 puntos.
+variantes con dither pierden entre 5 y 15 puntos. En la *wavelet* hace lo
+mismo con su rejilla de 4 u 8 píxeles, y QIM en la *wavelet* también se
+sigue detectando (98-100%).
 
 
 <br>
@@ -300,10 +302,8 @@ variantes con dither pierden entre 5 y 15 puntos.
 - **Recompresión**: tras una compresión JPEG de calidad 75 no se detecta
   ninguna variante, y tras una de calidad 95 o 90 solo QIM sin dither en
   la DCT (y QIM en la *wavelet*, en parte).
-- **Recortes**: la rejilla de la *wavelet* no se busca, así que QIM en la
-  *wavelet* se detecta mucho menos en una imagen recortada (15-32%). Con
-  las variantes con dither, la rejilla encontrada tras un recorte a menudo
-  no es la de la inserción.
+- **Recortes**: con las variantes con dither, la rejilla encontrada tras
+  un recorte a menudo no es la de la inserción, y se detectan menos.
 - **Pasos pequeños**: no se buscan Δ menores de 6 en imágenes sin
   comprimir, ni el nivel 1 de la *wavelet*, porque las imágenes
   redimensionadas o con *demosaicing* tienen estructuras de 2 y 4 píxeles

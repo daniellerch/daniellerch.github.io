@@ -263,7 +263,7 @@ the *Covers* column is the % of covers not reported as stego):
 | ALASKA2 TIFF [[3](#references)] | 99.1% | 89.7 / 99.9 | 42.8 / 68.7 | 29.2 / 56.1 | 13.3 / 49.9 | 98.9 / 100 |
 | DIV2K | 99.4% | 95.1 / 99.8 | 44.7 / 78.7 | 28.4 / 63.5 | 10.4 / 55.4 | 96.7 / 100 |
 | CLIC (mobile) | 99.6% | 94.9 / 99.6 | 49.2 / 85.9 | 27.6 / 73.0 | 7.7 / 64.1 | 90.1 / 99.0 |
-| CLIC (professional) | 99.3% | 94.1 / 98.9 | 49.0 / 74.9 | 33.6 / 62.8 | 12.2 / 55.3 | 93.0 / 99.3 |
+| CLIC (professional) | 99.3% | 94.0 / 98.9 | 49.0 / 74.9 | 33.5 / 62.8 | 12.0 / 55.4 | 92.4 / 99.3 |
 
 Plain QIM is almost always detected, both in the DCT and in the wavelet.
 The dithered variants are detected worse the less noise they add (DM,
@@ -287,7 +287,9 @@ wavelet only in 4-27% of the images. The false positives are at most
 If the stego image is cropped after the embedding, its 8x8 grid no longer
 starts at pixel (0, 0). Aletheia searches the 64 possible origins of the
 grid, so plain QIM is still detected (99-100% with payload 0.40, outside
-ALASKA2 JPEG), and the dithered variants lose 5-15 points.
+ALASKA2 JPEG), and the dithered variants lose 5-15 points. In the wavelet
+it does the same with its grid of 4 or 8 pixels, and QIM in the wavelet is
+also still detected (98-100%).
 
 
 <br>
@@ -298,10 +300,8 @@ ALASKA2 JPEG), and the dithered variants lose 5-15 points.
 - **Recompression**: after a JPEG compression of quality 75 none of the
   variants is detected, and after one of quality 95 or 90 only plain QIM
   in the DCT (and QIM in the wavelet, partly).
-- **Cropping**: the grid of the wavelet is not searched, so QIM in the
-  wavelet is detected much less in a cropped image (15-32%). With the
-  dithered variants the grid found after a crop is often not the one of
-  the embedding.
+- **Cropping**: with the dithered variants the grid found after a crop is
+  often not the one of the embedding, and they are detected less.
 - **Small steps**: Δ below 6 is not searched in uncompressed images, nor
   is level 1 of the wavelet, because resized or demosaicked images have
   structures of 2 and 4 pixels that would give false positives. In images
