@@ -285,6 +285,14 @@ como la separación de la retícula. Las variantes con dither no se detectan
 tras la compresión, y QIM en la *wavelet* solo en el 4-27% de las
 imágenes. Los falsos positivos son como mucho del 1.9%.
 
+Con calidad 95 y 90 el mensaje de todas las variantes sobrevive a la
+compresión (98-100% de las imágenes; sobrevive si se leen mal menos del 10%
+de sus bits), así que las imágenes que no se detectan son fallos reales.
+Con calidad 75 y el Δ por defecto, en cambio, el mensaje de QIM, DM, DC-QIM
+y QIM en la *wavelet* no sobrevive (0-3% de las imágenes): no queda nada
+que detectar, y el esteganógrafo necesitaría un Δ mayor. Solo sobrevive el
+de STDM (Δ 40, 98-100%), y no se detecta.
+
 Si la imagen esteganográfica se recorta después de la inserción, su
 rejilla 8x8 ya no empieza en el píxel (0, 0). Aletheia busca los 64
 orígenes posibles de la rejilla, así que QIM sin dither se sigue
@@ -299,9 +307,10 @@ sigue detectando (98-100%).
 
 - **Dither en JPEG**: las variantes con dither (DM, DC-QIM y STDM) sobre
   los coeficientes de un JPEG no se detectan.
-- **Recompresión**: tras una compresión JPEG de calidad 75 no se detecta
-  ninguna variante, y tras una de calidad 95 o 90 solo QIM sin dither en
-  la DCT (y QIM en la *wavelet*, en parte).
+- **Recompresión**: tras una compresión JPEG de calidad 95 o 90 solo se
+  detecta QIM sin dither en la DCT (y QIM en la *wavelet*, en parte),
+  aunque el mensaje de todas las variantes sobrevive. Tras una de calidad
+  75 sobrevive STDM, y no se detecta.
 - **Recortes**: con las variantes con dither, la rejilla encontrada tras
   un recorte a menudo no es la de la inserción, y se detectan menos.
 - **Pasos pequeños**: no se buscan Δ menores de 6 en imágenes sin

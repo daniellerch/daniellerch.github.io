@@ -284,6 +284,14 @@ dithered variants are not detected after the compression, and QIM in the
 wavelet only in 4-27% of the images. The false positives are at most
 1.9%.
 
+With quality 95 and 90 the message of all the variants survives the
+compression (98-100% of the images; it survives when less than 10% of its
+bits are read wrong), so the stegos that are not detected are real misses.
+With quality 75 and the default Δ, on the other hand, the message of QIM,
+DM, DC-QIM and QIM in the wavelet does not survive (0-3% of the images):
+there is nothing left to detect, and the steganographer would need a larger
+Δ. Only STDM (Δ 40) survives (98-100%), and it is not detected.
+
 If the stego image is cropped after the embedding, its 8x8 grid no longer
 starts at pixel (0, 0). Aletheia searches the 64 possible origins of the
 grid, so plain QIM is still detected (99-100% with payload 0.40, outside
@@ -297,9 +305,10 @@ also still detected (98-100%).
 
 - **Dither in JPEG**: the dithered variants (DM, DC-QIM and STDM) on the
   coefficients of a JPEG are not detected.
-- **Recompression**: after a JPEG compression of quality 75 none of the
-  variants is detected, and after one of quality 95 or 90 only plain QIM
-  in the DCT (and QIM in the wavelet, partly).
+- **Recompression**: after a JPEG compression of quality 95 or 90 only
+  plain QIM in the DCT is detected (and QIM in the wavelet, partly),
+  although the message of all the variants survives. After one of quality
+  75 STDM survives and is not detected.
 - **Cropping**: with the dithered variants the grid found after a crop is
   often not the one of the embedding, and they are detected less.
 - **Small steps**: Δ below 6 is not searched in uncompressed images, nor
