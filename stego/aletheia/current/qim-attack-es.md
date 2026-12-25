@@ -322,6 +322,14 @@ sigue detectando (98-100%).
 - **JPEG en gris de calidad alta**: una imagen en escala de grises
   descomprimida de un JPEG de calidad superior a 95 no se reconoce como
   JPEG.
+- **Imágenes sintéticas**: gráficos, iconos, dibujos y capturas de pantalla
+  no tienen veredicto. El mismo borde entre los mismos dos colores cae en
+  la misma posición de muchos bloques, así que sus coeficientes toman unos
+  pocos valores repetidos cientos de veces, y la comparación con la
+  rejilla desplazada, que funciona con fotografías, daba falsos positivos
+  en cerca de la mitad de ellas. Además, los iconos se dibujan sobre una
+  rejilla de 4 u 8 píxeles. Para estas imágenes está el artículo
+  [LSB matching en imágenes sintéticas](/stego/aletheia/current/synthetic-attack-es/).
 
 
 <br>

@@ -183,26 +183,25 @@ orden de los bits en el byte; por ejemplo, `b1,RGB,rows,msb`.
 <br>
 ## Resultados
 
-Se ha medido con las 1798 imágenes PNG con transparencia de un sistema
-Ubuntu (`/usr/share`), sobre todo iconos, logotipos y capturas de pantalla
-con borde transparente, y con las mismas imágenes con distintos mensajes:
+Se ha medido con dos conjuntos públicos de emojis con transparencia,
+OpenMoji 17.0.0 (en color y en negro) y Noto Emoji v2.051, 10007 imágenes
+en total, y con las mismas imágenes con distintos mensajes. Los umbrales se
+eligieron antes con otras imágenes (iconos, logotipos y capturas de
+pantalla) y no se cambiaron para estos conjuntos.
 
-| Imágenes | Detectadas |
-|----------|------------|
-| Sin mensaje (falsos positivos) | 2/1798 (0.1%) |
-| Bytes aleatorios en los píxeles transparentes (todos, o 256 bytes) | 98.4%, 98.2% |
-| Texto en los bytes de los píxeles transparentes | 99.9% |
-| LSB *replacement* o *matching* en los píxeles transparentes | 98.0% |
-| LSB *replacement* en los primeros píxeles transparentes (256 bytes) | 97.8% |
-| LSB *replacement* o *matching* en el canal alfa (*payload* 0.10 y 0.40) | 99.9% |
-| LSB *replacement* en el canal alfa desde el primer píxel (256 bytes) | 98.1% |
-| LSB *replacement* 0.40 en R, G y B, ignorando el canal alfa | 98.2% |
+| Imágenes | OpenMoji | Noto Emoji |
+|----------|----------|------------|
+| Sin mensaje (falsos positivos) | 0 % | 0 % |
+| Bytes aleatorios en los píxeles transparentes (todos, o 256 bytes) | 100 % | 100 % |
+| Texto en los bytes de los píxeles transparentes | 100 % | 100 % |
+| LSB *replacement* o *matching* en los píxeles transparentes (todos, o 256 bytes) | 100 % | 100 % |
+| LSB *replacement* o *matching* en el canal alfa (*payload* 0.10 y 0.40, o 256 bytes desde el primer píxel) | 100 % | 100 % |
+| LSB *replacement* 0.40 en R, G y B, ignorando el canal alfa | 100 % | 100 % |
 
-Los dos falsos positivos son iconos cuyo canal alfa tiene ruido real
-(254/255 en la zona opaca, o entre 252 y 255), como el que deja un
-tramado: no se distingue de un mensaje. La mayoría de las imágenes con
-mensaje no detectadas tienen menos de 256 píxeles transparentes,
-demasiado pocos para analizarlos.
+En OpenMoji el color de los píxeles transparentes, (71, 112, 76), son los
+bytes de los caracteres `GpL`, así que un texto escrito ahí seguiría con
+`GpLGpLGpL...`. Por eso un texto termina donde hay 8 píxeles seguidos con
+el color más frecuente de los píxeles transparentes.
 
 El detalle está en las
 [medidas de Aletheia](https://github.com/daniellerch/aletheia/blob/master/README-ATTACKS.md#transparent-pixels-and-alpha-channel).

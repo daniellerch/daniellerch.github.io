@@ -319,6 +319,13 @@ also still detected (98-100%).
   there a lattice with Δ between 6 and 9.
 - **High-quality grayscale JPEG**: a grayscale image decompressed from a
   JPEG of quality above 95 is not recognized as a JPEG.
+- **Synthetic images**: graphics, icons, drawings and screenshots get no
+  verdict. The same edge between the same two colors falls at the same
+  position of many blocks, so their coefficients take a few values
+  repeated hundreds of times, and the comparison with the shifted grid,
+  which works with photographs, gave false positives in about half of
+  them. Icons are also drawn on a grid of 4 or 8 pixels. For these images
+  there is the article [LSB matching in synthetic images](/stego/aletheia/current/synthetic-attack-en/).
 
 
 <br>

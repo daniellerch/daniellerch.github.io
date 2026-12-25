@@ -182,26 +182,25 @@ order of the bits in the byte; for example, `b1,RGB,rows,msb`.
 <br>
 ## Results
 
-It was measured with the 1798 PNG images with transparency of an Ubuntu
-system (`/usr/share`), mostly icons, logos and screenshots with a
-transparent border, and with the same images with several messages:
+It was measured with two public emoji sets with transparency, OpenMoji
+17.0.0 (in color and in black) and Noto Emoji v2.051, 10007 images in all,
+and with the same images with several messages. The thresholds were chosen
+beforehand with other images (icons, logos and screenshots) and were not
+changed for these sets.
 
-| Images | Detected |
-|--------|----------|
-| Without a message (false positives) | 2/1798 (0.1%) |
-| Random bytes in the transparent pixels (all of them, or 256 bytes) | 98.4%, 98.2% |
-| Text in the bytes of the transparent pixels | 99.9% |
-| LSB replacement or matching in the transparent pixels | 98.0% |
-| LSB replacement in the first transparent pixels (256 bytes) | 97.8% |
-| LSB replacement or matching in the alpha channel (payload 0.10 and 0.40) | 99.9% |
-| LSB replacement in the alpha channel from the first pixel (256 bytes) | 98.1% |
-| LSB replacement 0.40 in R, G and B, ignoring the alpha channel | 98.2% |
+| Images | OpenMoji | Noto Emoji |
+|--------|----------|------------|
+| Without a message (false positives) | 0% | 0% |
+| Random bytes in the transparent pixels (all of them, or 256 bytes) | 100% | 100% |
+| Text in the bytes of the transparent pixels | 100% | 100% |
+| LSB replacement or matching in the transparent pixels (all of them, or 256 bytes) | 100% | 100% |
+| LSB replacement or matching in the alpha channel (payload 0.10 and 0.40, or 256 bytes from the first pixel) | 100% | 100% |
+| LSB replacement 0.40 in R, G and B, ignoring the alpha channel | 100% | 100% |
 
-The two false positives are icons whose alpha channel has real noise
-(254/255 in the opaque area, or between 252 and 255), as dithering leaves
-it: it cannot be told apart from a message. Most of the images with a
-message that are not detected have fewer than 256 transparent pixels, too
-few to analyze.
+In OpenMoji the color of the transparent pixels, (71, 112, 76), are the
+bytes of the characters `GpL`, so a text written there would go on with
+`GpLGpLGpL...`. That is why a text ends where 8 pixels in a row have the
+most common color of the transparent pixels.
 
 The details are in the
 [measurements of Aletheia](https://github.com/daniellerch/aletheia/blob/master/README-ATTACKS.md#transparent-pixels-and-alpha-channel).

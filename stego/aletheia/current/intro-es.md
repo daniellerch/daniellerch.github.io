@@ -86,6 +86,9 @@ COMMANDS:
   Robust steganography (quantization index modulation):
   - qim-check:     Detect QIM and similar robust embedding (DCT, wavelet, JPEG).
 
+  Synthetic images (graphics, icons, drawings, screenshots):
+  - synthetic-check: Detect ±1 changes (LSB matching) in the flat areas.
+
   Calibration attacks to JPEG steganography:
   - calibration:   Calibration attack on F5.
   - double-compression: Detect a previous JPEG compression.
@@ -427,7 +430,9 @@ JPEG multiimagen, se indican como tales y no como datos ocultos. Los datos
 se pueden extraer con **eof-extract**.
 
 El comando **metadata-check** busca datos en comentarios, *chunks* de texto
-y segmentos desconocidos, y la firma del codificador JPEG que usa F5:
+y segmentos desconocidos, y la firma del codificador JPEG que usa F5. Los
+datos de depuración que algunas cámaras de móvil escriben en sus propios
+segmentos se reconocen y no se indican:
 
 ```bash
 $ ./aletheia.py metadata-check sample_images/input/special/metadata-comment-zip.jpg
@@ -534,6 +539,9 @@ Corresponde a la sección:
 
   Robust steganography (quantization index modulation):
   - qim-check:     Detect QIM and similar robust embedding (DCT, wavelet, JPEG).
+
+  Synthetic images (graphics, icons, drawings, screenshots):
+  - synthetic-check: Detect ±1 changes (LSB matching) in the flat areas.
 ```
 
 
@@ -581,6 +589,20 @@ Hidden data found: lattice of QIM without dither, delta about 16, in the 8x8 DCT
 
 El comando **auto** también lo ejecuta. Puede verse con detalle en el artículo
 [Detección de esteganografía robusta (QIM)](/stego/aletheia/current/qim-attack-es/).
+
+En imágenes sintéticas (gráficos, iconos, dibujos, diagramas y capturas de
+pantalla), el comando **synthetic-check** detecta LSB matching y otras
+inserciones ±1: sus zonas planas tienen exactamente un color, y un cambio
+de ±1 deja píxeles aislados que ningún renderizado produce. Las fotografías
+no tienen veredicto:
+
+```bash
+$ ./aletheia.py synthetic-check sample_images/synthetic/screenshot_lsbm-blue.png
+Hidden data found: synthetic image with ±1 changes in its flat areas, as LSB matching and other ±1 embedding leave (3.33% isolated pixels at ±1 in flat areas, channel B; threshold 1.2%)
+```
+
+El comando **auto** también lo ejecuta. Se explica en detalle en el artículo
+[LSB matching en imágenes sintéticas](/stego/aletheia/current/synthetic-attack-es/).
 
 <br>
 ## Ataques de calibración

@@ -56,6 +56,7 @@ li > span {
 - [Practical attack on LSB replacement: OpenStego and OpenPuff](/stego/aletheia/current/lsbr-attack-en/).
 - [Detection of robust steganography (QIM)](/stego/aletheia/current/qim-attack-en/).
 - [Data hidden in the transparent pixels and in the alpha channel](/stego/aletheia/current/transparency-attack-en/).
+- [LSB matching in synthetic images](/stego/aletheia/current/synthetic-attack-en/).
 - [Solving Stego-Puzzles with Aletheia](/stego/aletheia/current/stego-puzzles-en/).
 - [Training models for Aletheia](/stego/aletheia/current/training-en/).
 

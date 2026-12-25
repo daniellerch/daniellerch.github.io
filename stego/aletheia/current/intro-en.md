@@ -84,6 +84,9 @@ COMMANDS:
   Robust steganography (quantization index modulation):
   - qim-check:     Detect QIM and similar robust embedding (DCT, wavelet, JPEG).
 
+  Synthetic images (graphics, icons, drawings, screenshots):
+  - synthetic-check: Detect ±1 changes (LSB matching) in the flat areas.
+
   Calibration attacks to JPEG steganography:
   - calibration:   Calibration attack on F5.
   - double-compression: Detect a previous JPEG compression.
@@ -412,7 +415,9 @@ multi-picture JPEG, is reported as such and not as hidden data. The data
 can be extracted with **eof-extract**.
 
 The **metadata-check** command looks for data in comments, text chunks 
-and unknown segments, and for the signature of the JPEG encoder used by F5:
+and unknown segments, and for the signature of the JPEG encoder used by F5. 
+The debug data that some phone cameras write in their own segments is 
+recognized and not reported:
 
 ```bash
 $ ./aletheia.py metadata-check sample_images/input/special/metadata-comment-zip.jpg
@@ -518,6 +523,9 @@ It belongs to the section:
 
   Robust steganography (quantization index modulation):
   - qim-check:     Detect QIM and similar robust embedding (DCT, wavelet, JPEG).
+
+  Synthetic images (graphics, icons, drawings, screenshots):
+  - synthetic-check: Detect ±1 changes (LSB matching) in the flat areas.
 ```
 
 Aletheia implements structural attacks like RS attack, SPA attack, WS attack, etc. 
@@ -564,6 +572,19 @@ Hidden data found: lattice of QIM without dither, delta about 16, in the 8x8 DCT
 
 The **auto** command also runs it. It is explained in detail in the article
 [Detection of robust steganography (QIM)](/stego/aletheia/current/qim-attack-en/).
+
+In synthetic images (graphics, icons, drawings, diagrams and screenshots),
+the **synthetic-check** command finds LSB matching and other ±1 embedding:
+their flat areas have exactly one color, and a ±1 change leaves isolated
+pixels that no rendering makes. Photographs get no verdict:
+
+```bash
+$ ./aletheia.py synthetic-check sample_images/synthetic/screenshot_lsbm-blue.png
+Hidden data found: synthetic image with ±1 changes in its flat areas, as LSB matching and other ±1 embedding leave (3.33% isolated pixels at ±1 in flat areas, channel B; threshold 1.2%)
+```
+
+The **auto** command also runs it. It is explained in detail in the article
+[LSB matching in synthetic images](/stego/aletheia/current/synthetic-attack-en/).
 
 <br>
 ## Calibration attacks
