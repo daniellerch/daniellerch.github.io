@@ -66,6 +66,11 @@ message, so it only uses measures that a ±1 change barely moves:
   colors close to a few values, but all of them together.
 - **Or sharp steps**: 10% of the strong steps have flat pixels at both
   sides.
+- **Or many flat colors**: 60% of the pixels in flat areas (5x5 windows
+  with a range of 4 or less), two main colors at least 40 levels apart and
+  3% of the strong steps sharp. Drawings with more colors than the 16 above
+  and antialiased edges (the step spread over 2 or 3 pixels), as most Noto
+  Emoji.
 - **Or a single color**: 99% of the opaque pixels within ±1 of one color,
   and at least 50 strong steps in the alpha channel. A drawing of one color
   with its shape only in the transparency (a silhouette, a black emoji) has
@@ -130,7 +135,9 @@ No verdict: not a synthetic image (no flat colors with sharp edges)
 
 Palette images (GIF, PNG with a palette) are converted to RGB: the colors
 are analyzed, not the indices. JPEG files are not analyzed: a JPEG does not
-keep ±1 changes in the pixels. The **auto** command also runs it.
+keep ±1 changes in the pixels. The **auto** command also runs it, and on a
+synthetic image it does not use the models of LSB matching, HILL and
+S-UNIWARD (they are trained with photographs): it shows '-' in their columns.
 
 
 <br>
@@ -150,8 +157,8 @@ same position of many 8x8 blocks, so the coefficients of the DCT and of
 the wavelet take a few values repeated hundreds of times. Both attacks
 assume the continuous values of a photograph. Before this test, on 300
 synthetic images without any message (OpenMoji and Noto Emoji),
-`qim-check` reported hidden data in 13.0% and `jpeg-compatibility` in
-10.0%.
+`qim-check` reported hidden data in 9.7% and `jpeg-compatibility` in
+9.0%.
 
 
 <br>
@@ -161,13 +168,16 @@ It was measured with two public emoji sets, OpenMoji 17.0.0 and Noto Emoji
 v2.051, and, to check the false positives, with 6999 photographs
 (BOSSbase, BOWS2, ALASKA2, DIV2K and CLIC). The thresholds were chosen
 beforehand with other synthetic images (icons, logos, screenshots and
-diagrams) and were not changed for these sets.
+diagrams) and were not changed for these sets, except those of the many
+flat colors, chosen with these images and checked with others: none of
+3900 other photographs (ALASKA2, DIV2K and FODB) was taken as synthetic.
 
 | Images | OpenMoji (color) | OpenMoji (black) | Noto Emoji |
 |--------|------------------|------------------|------------|
-| Taken as synthetic | 99.8% | 100% | 61.4% |
+| Taken as synthetic | 99.8% | 100% | 95.2% |
 | Without a message (false positives) | 0% | 0% | 0% |
-| LSB matching 0.05 to 1.00 | 100% | 100% | 100% |
+| LSB matching 0.05 | 100% | 100% | 99.5% |
+| LSB matching 0.10 to 1.00 | 100% | 100% | 100% |
 | LSB matching 0.10, blue channel only | 100% | 100% | 100% |
 
 None of the 6999 photographs was taken as synthetic, with or without a
@@ -176,9 +186,9 @@ message. With adaptive embedding (150 images of each set):
 | Payload | 0.05 | 0.10 | 0.20 | 0.40 |
 |---------|------|------|------|------|
 | HILL, OpenMoji | 36.0% | 78.7% | 94.7% | 98.0% |
-| HILL, Noto Emoji | 5.4% | 13.3% | 37.3% | 88.4% |
+| HILL, Noto Emoji | 6.0% | 8.7% | 16.0% | 63.8% |
 | S-UNIWARD, OpenMoji | 78.7% | 98.7% | 100% | 100% |
-| S-UNIWARD, Noto Emoji | 9.4% | 24.3% | 55.2% | 99.3% |
+| S-UNIWARD, Noto Emoji | 7.3% | 13.3% | 37.3% | 95.3% |
 
 The details are in the
 [measurements of Aletheia](https://github.com/daniellerch/aletheia/blob/master/README-ATTACKS.md#lsb-matching-in-synthetic-images).
@@ -192,7 +202,8 @@ The details are in the
   antialiased text, and images without strong edges get no verdict.
 - **Adaptive embedding with short messages**: HILL and S-UNIWARD with
   payloads of 0.05 or 0.10 are detected in few images when the drawing has
-  gradients and shading (Noto Emoji).
+  antialiased edges, many colors and shading (Noto Emoji; HILL also with
+  0.20): the changes stay in the transitions and few reach the flat areas.
 - **Real noise**: images with dithering or rendering noise in white areas
   can give false positives (none in the emoji sets, a few in the images used
   to choose the thresholds).

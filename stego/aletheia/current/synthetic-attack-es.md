@@ -69,6 +69,11 @@ mueve:
   valores, pero todos juntos.
 - **O saltos nítidos**: el 10 % de los saltos fuertes tiene píxeles planos a
   los dos lados.
+- **O muchos colores planos**: el 60 % de los píxeles en zonas planas
+  (ventanas de 5x5 con un rango de 4 o menos), dos colores principales
+  separados al menos 40 niveles y el 3 % de los saltos fuertes nítidos.
+  Dibujos con más colores que los 16 de arriba y bordes suavizados (el salto
+  repartido en 2 o 3 píxeles), como la mayoría de los Noto Emoji.
 - **O un solo color**: el 99 % de los píxeles opacos está a ±1 de un color,
   y hay al menos 50 saltos fuertes en el canal alfa. Un dibujo de un color
   con la forma solo en la transparencia (una silueta, un emoji en negro) no
@@ -136,7 +141,9 @@ No verdict: not a synthetic image (no flat colors with sharp edges)
 Las imágenes con paleta (GIF, PNG con paleta) se convierten a RGB: se
 analizan los colores, no los índices. Los ficheros JPEG no se analizan: un
 JPEG no conserva los cambios de ±1 en los píxeles. El comando **auto**
-también lo ejecuta.
+también lo ejecuta, y en una imagen sintética no usa los modelos de LSB
+matching, HILL y S-UNIWARD (están entrenados con fotografías): muestra «-»
+en sus columnas.
 
 
 <br>
@@ -156,8 +163,8 @@ la misma posición de muchos bloques 8x8, así que los coeficientes de la DCT
 y de la wavelet toman unos pocos valores repetidos cientos de veces. Los
 dos ataques suponen los valores continuos de una fotografía. Antes de esta
 comprobación, en 300 imágenes sintéticas sin mensaje (OpenMoji y Noto
-Emoji), `qim-check` daba datos ocultos en el 13.0 % y
-`jpeg-compatibility` en el 10.0 %.
+Emoji), `qim-check` daba datos ocultos en el 9.7 % y
+`jpeg-compatibility` en el 9.0 %.
 
 
 <br>
@@ -167,13 +174,16 @@ Se ha medido con dos conjuntos públicos de emojis, OpenMoji 17.0.0 y Noto
 Emoji v2.051, y, para comprobar los falsos positivos, con 6999 fotografías
 (BOSSbase, BOWS2, ALASKA2, DIV2K y CLIC). Los umbrales se eligieron antes
 con otras imágenes sintéticas (iconos, logotipos, capturas y diagramas) y
-no se cambiaron para estos conjuntos.
+no se cambiaron para estos conjuntos, salvo los de muchos colores planos,
+elegidos con estas imágenes y comprobados con otras: ninguna de otras 3900
+fotografías (ALASKA2, DIV2K y FODB) se tomó como sintética.
 
 | Imágenes | OpenMoji (color) | OpenMoji (negro) | Noto Emoji |
 |----------|------------------|------------------|------------|
-| Reconocidas como sintéticas | 99.8 % | 100 % | 61.4 % |
+| Reconocidas como sintéticas | 99.8 % | 100 % | 95.2 % |
 | Sin mensaje (falsos positivos) | 0 % | 0 % | 0 % |
-| LSB matching de 0.05 a 1.00 | 100 % | 100 % | 100 % |
+| LSB matching 0.05 | 100 % | 100 % | 99.5 % |
+| LSB matching de 0.10 a 1.00 | 100 % | 100 % | 100 % |
 | LSB matching 0.10, solo en el canal azul | 100 % | 100 % | 100 % |
 
 Ninguna de las 6999 fotografías se tomó como sintética, ni con mensaje ni
@@ -182,9 +192,9 @@ sin él. Con inserción adaptativa (150 imágenes de cada conjunto):
 | *Payload* | 0.05 | 0.10 | 0.20 | 0.40 |
 |-----------|------|------|------|------|
 | HILL, OpenMoji | 36.0 % | 78.7 % | 94.7 % | 98.0 % |
-| HILL, Noto Emoji | 5.4 % | 13.3 % | 37.3 % | 88.4 % |
+| HILL, Noto Emoji | 6.0 % | 8.7 % | 16.0 % | 63.8 % |
 | S-UNIWARD, OpenMoji | 78.7 % | 98.7 % | 100 % | 100 % |
-| S-UNIWARD, Noto Emoji | 9.4 % | 24.3 % | 55.2 % | 99.3 % |
+| S-UNIWARD, Noto Emoji | 7.3 % | 13.3 % | 37.3 % | 95.3 % |
 
 Los detalles están en las
 [medidas de Aletheia](https://github.com/daniellerch/aletheia/blob/master/README-ATTACKS.md#lsb-matching-in-synthetic-images).
@@ -199,7 +209,9 @@ Los detalles están en las
   veredicto.
 - **Inserción adaptativa con mensajes cortos**: HILL y S-UNIWARD con
   *payloads* de 0.05 o 0.10 se detectan en pocas imágenes cuando el dibujo
-  tiene degradados y sombreado (Noto Emoji).
+  tiene bordes suavizados, muchos colores y sombreado (Noto Emoji; HILL
+  también con 0.20): los cambios se quedan en las transiciones y pocos
+  llegan a las zonas planas.
 - **Ruido real**: las imágenes con dithering o ruido de renderizado en zonas
   blancas pueden dar falsos positivos (ninguno en los conjuntos de emojis,
   unos pocos en las imágenes con las que se eligieron los umbrales).
