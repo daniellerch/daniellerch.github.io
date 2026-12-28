@@ -175,8 +175,9 @@ Emoji v2.051, y, para comprobar los falsos positivos, con 6999 fotografías
 (BOSSbase, BOWS2, ALASKA2, DIV2K y CLIC). Los umbrales se eligieron antes
 con otras imágenes sintéticas (iconos, logotipos, capturas y diagramas) y
 no se cambiaron para estos conjuntos, salvo los de muchos colores planos,
-elegidos con estas imágenes y comprobados con otras: ninguna de otras 3900
-fotografías (ALASKA2, DIV2K y FODB) se tomó como sintética.
+elegidos con estas imágenes y comprobados con otras: de otras 4951
+fotografías (ALASKA2 y FODB) solo una se tomó como sintética, y no por los
+muchos colores planos.
 
 | Imágenes | OpenMoji (color) | OpenMoji (negro) | Noto Emoji |
 |----------|------------------|------------------|------------|

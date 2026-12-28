@@ -169,8 +169,9 @@ v2.051, and, to check the false positives, with 6999 photographs
 (BOSSbase, BOWS2, ALASKA2, DIV2K and CLIC). The thresholds were chosen
 beforehand with other synthetic images (icons, logos, screenshots and
 diagrams) and were not changed for these sets, except those of the many
-flat colors, chosen with these images and checked with others: none of
-3900 other photographs (ALASKA2, DIV2K and FODB) was taken as synthetic.
+flat colors, chosen with these images and checked with others: of 4951
+other photographs (ALASKA2 and FODB) only one was taken as synthetic, and
+not by the many flat colors.
 
 | Images | OpenMoji (color) | OpenMoji (black) | Noto Emoji |
 |--------|------------------|------------------|------------|
