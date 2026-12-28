@@ -172,9 +172,9 @@ Emoji), `qim-check` daba datos ocultos en el 9.7 % y
 
 Se ha medido con dos conjuntos públicos de emojis, OpenMoji 17.0.0 y Noto
 Emoji v2.051, y, para comprobar los falsos positivos, con 6999 fotografías
-(BOSSbase, BOWS2, ALASKA2, DIV2K y CLIC). Los umbrales se eligieron antes
-con otras imágenes sintéticas (iconos, logotipos, capturas y diagramas) y
-no se cambiaron para estos conjuntos, salvo los de muchos colores planos,
+(BOSSbase, BOWS2, ALASKA2, DIV2K y CLIC). Los umbrales se fijaron antes de
+medir estos conjuntos y no se cambiaron para ellos, salvo los de muchos
+colores planos,
 elegidos con estas imágenes y comprobados con otras: de otras 4951
 fotografías (ALASKA2 y FODB) solo una se tomó como sintética, y no por los
 muchos colores planos.
@@ -214,5 +214,4 @@ Los detalles están en las
   también con 0.20): los cambios se quedan en las transiciones y pocos
   llegan a las zonas planas.
 - **Ruido real**: las imágenes con dithering o ruido de renderizado en zonas
-  blancas pueden dar falsos positivos (ninguno en los conjuntos de emojis,
-  unos pocos en las imágenes con las que se eligieron los umbrales).
+  blancas pueden dar falsos positivos (ninguno en los conjuntos de emojis).

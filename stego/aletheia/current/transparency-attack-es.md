@@ -186,8 +186,7 @@ orden de los bits en el byte; por ejemplo, `b1,RGB,rows,msb`.
 Se ha medido con dos conjuntos públicos de emojis con transparencia,
 OpenMoji 17.0.0 (en color y en negro) y Noto Emoji v2.051, 10007 imágenes
 en total, y con las mismas imágenes con distintos mensajes. Los umbrales se
-eligieron antes con otras imágenes (iconos, logotipos y capturas de
-pantalla) y no se cambiaron para estos conjuntos.
+fijaron antes de medir estos conjuntos y no se cambiaron para ellos.
 
 | Imágenes | OpenMoji | Noto Emoji |
 |----------|----------|------------|

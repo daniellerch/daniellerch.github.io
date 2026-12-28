@@ -184,9 +184,8 @@ order of the bits in the byte; for example, `b1,RGB,rows,msb`.
 
 It was measured with two public emoji sets with transparency, OpenMoji
 17.0.0 (in color and in black) and Noto Emoji v2.051, 10007 images in all,
-and with the same images with several messages. The thresholds were chosen
-beforehand with other images (icons, logos and screenshots) and were not
-changed for these sets.
+and with the same images with several messages. The thresholds were set
+before these sets were measured and were not changed for them.
 
 | Images | OpenMoji | Noto Emoji |
 |--------|----------|------------|

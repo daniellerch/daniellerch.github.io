@@ -166,10 +166,9 @@ synthetic images without any message (OpenMoji and Noto Emoji),
 
 It was measured with two public emoji sets, OpenMoji 17.0.0 and Noto Emoji
 v2.051, and, to check the false positives, with 6999 photographs
-(BOSSbase, BOWS2, ALASKA2, DIV2K and CLIC). The thresholds were chosen
-beforehand with other synthetic images (icons, logos, screenshots and
-diagrams) and were not changed for these sets, except those of the many
-flat colors, chosen with these images and checked with others: of 4951
+(BOSSbase, BOWS2, ALASKA2, DIV2K and CLIC). The thresholds were set before
+these sets were measured and were not changed for them, except those of
+the many flat colors, chosen with these images and checked with others: of 4951
 other photographs (ALASKA2 and FODB) only one was taken as synthetic, and
 not by the many flat colors.
 
@@ -206,5 +205,4 @@ The details are in the
   antialiased edges, many colors and shading (Noto Emoji; HILL also with
   0.20): the changes stay in the transitions and few reach the flat areas.
 - **Real noise**: images with dithering or rendering noise in white areas
-  can give false positives (none in the emoji sets, a few in the images used
-  to choose the thresholds).
+  can give false positives (none in the emoji sets).
