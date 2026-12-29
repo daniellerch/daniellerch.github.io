@@ -71,6 +71,9 @@ COMMANDS:
   - dci:       Predict a set of images using DCI evaluation.
   - dci-si:    Predict an image using the DCI-SI method.
 
+  Quick scan of a directory (without models):
+  - scan:      One line per image with what the quick checks find.
+
   Structural LSB detectors (Statistical attacks to LSB replacement):
   - spa:           Sample Pairs Analysis.
   - rs:            RS attack.
@@ -510,6 +513,58 @@ Hidden data found in the transparent pixels: text of 113 characters (bytes of R,
 
 Puede verse con detalle en el artículo
 [Datos ocultos en los píxeles transparentes y en el canal alfa](/stego/aletheia/current/transparency-attack-es/).
+
+
+**Revisar un directorio entero: el comando "scan"**
+
+Para revisar muchas imágenes, por ejemplo todas las de un dispositivo, el
+comando **scan** ejecuta estas comprobaciones rápidas, que no necesitan un
+modelo, en todas las imágenes de un directorio y de sus subdirectorios, y da
+una línea por imagen con lo que encuentra: datos tras el final de la imagen,
+metadatos y firmas de codificador, mensajes en los LSB, las firmas de
+OpenStego y SilentEye, píxeles transparentes y canal alfa, LSB matching en
+imágenes sintéticas y LSB replacement (el ataque WS confirmado por AUMP).
+
+El veredicto de cada imagen es "Hidden data detected" cuando se encuentra
+una firma, datos o un mensaje, lo que prueba que se ocultó algo, y "Possible
+hidden data" para los metadatos sospechosos y para LSB replacement: es una
+estimación estadística, y lo da aproximadamente un 1 % de las fotografías sin
+mensaje. Con un fichero CSV como último argumento, los resultados también se
+guardan en él, y la variable `WORKERS` da el número de procesos.
+
+```bash
+$ ./aletheia.py scan sample_images/input/special
+animated.gif: Nothing found
+double-compression.jpg: Nothing found
+eof-mpf.jpg: Nothing found
+eof-payload.gif: Hidden data detected: Hidden data found after the end of the image: 187 bytes at offset 823727, ZIP archive (or a ZIP-based document)
+eof-payload.jpg: Hidden data detected: Hidden data found after the end of the image: 187 bytes at offset 52964, ZIP archive (or a ZIP-based document)
+eof-payload.png: Hidden data detected: Hidden data found after the end of the image: 187 bytes at offset 368751, ZIP archive (or a ZIP-based document)
+f5-signature.jpg: Hidden data detected: F5 signature: gd-jpeg comment written by the Java encoder of F5, not by gd/libjpeg
+grayscale.jpg: Nothing found
+grayscale.png: Nothing found
+hpf-hidden-text.png: Nothing found
+jpeg-decoded-lsb.png: Nothing found
+lsb-flat.png: Possible hidden data: Sequential message found: the first 104873 pixels (40.01% of the image, rows from the top), about 39327 bytes at 1 bit per sample (statistic 372.7, WS 1.00 in the message and -0.00 after it)
+lsb-sequential-random.png: Possible hidden data: Sequential message found: the first 2801 pixels (1.07% of the image, rows from the top), about 1050 bytes at 1 bit per sample (statistic 28.7, WS 0.83 in the message and 0.00 after it)
+lsb-sequential-text.png: Hidden data detected: text of 17214 characters (bit 0 of R,G,B, rows from the top, MSB first; layout b1,RGB,rows,msb): "\n# Aletheia: an open-source toolbox for steganalysis\n[![DOI]..."; Sequential message found: the first 45964 pixels (17.53% of the image, rows from the top), about 17236 bytes at 1 bit per sample (statistic 59.9, WS 0.63 in the message and 0.00 after it)
+lsb-short-text.png: Hidden data detected: text of 38 characters (bit 0 of R,G,B, rows from the top, MSB first; layout b1,RGB,rows,msb): "Meet me at the old bridge at midnight."
+lsb-zip-header.png: Hidden data detected: ZIP archive (or a ZIP-based document) (154 bytes; bits 1-0 of R,G,B, rows from the top, MSB first; layout b2,RGB,rows,msb, after a header of 3 bytes)
+metadata-comment-zip.jpg: Hidden data detected: JPEG comment contains ZIP archive (or a ZIP-based document) (187 bytes)
+metadata-text-base64.png: Possible hidden data: PNG text chunk 'Comment' contains a base64/hex-like string of 512 characters (512 bytes)
+metadata.jpg: Nothing found
+palette.png: Nothing found
+rgba.png: Nothing found
+
+Hidden data detected: 8, Possible hidden data: 3, Nothing found: 10, Not checked: 0
+Only the quick checks were run: an image without findings may still
+contain data hidden by adaptive methods (use auto on it).
+```
+
+Una imagen sin hallazgos puede contener igualmente datos ocultos con métodos
+adaptativos o en los coeficientes de un JPEG, que solo detectan los modelos:
+las imágenes que interese mirar con detalle se analizan después con **auto**
+y el resto de comandos.
 
 
 <br>
