@@ -68,6 +68,7 @@ schema_type: "Article"
 - [Detection of robust steganography (QIM).](/stego/aletheia/current/qim-attack-en/)
 - [Data hidden in the transparent pixels and in the alpha channel.](/stego/aletheia/current/transparency-attack-en/)
 - [LSB matching in synthetic images.](/stego/aletheia/current/synthetic-attack-en/)
+- [Signatures of steganography tools.](/stego/aletheia/current/tool-signatures-en/)
 - [Solving Stego-Puzzles with Aletheia.](/stego/aletheia/current/stego-puzzles-en/)
 - [Comparison of Image Steganography Tools.](/stego/aletheia/current/tool-comparison-en/)
 - [Training models for Aletheia](/stego/aletheia/current/training-en/).

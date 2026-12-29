@@ -520,6 +520,12 @@ Using 16 processes
 Password found: 123456
 ```
 
+Aletheia también muestra el tamaño del mensaje y cómo extraerlo
+(`openstego-extract`). No necesita ejecutar OpenStego para esto: lee la cabecera que
+escribe OpenStego, lo que también permite encontrar el mensaje de una imagen
+ocultado sin contraseña. Se explica en el artículo
+[Firmas de herramientas de esteganografía](/stego/aletheia/current/tool-signatures-es/).
+
 <br>
 ## LSB *matching*: una alternativa sencilla a LSB replacement
 

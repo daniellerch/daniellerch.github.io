@@ -95,6 +95,7 @@ sitemap: false
 - [Detección de esteganografía robusta (QIM)](/stego/aletheia/current/qim-attack-es/).
 - [Datos ocultos en los píxeles transparentes y en el canal alfa](/stego/aletheia/current/transparency-attack-es/).
 - [LSB matching en imágenes sintéticas](/stego/aletheia/current/synthetic-attack-es/).
+- [Firmas de herramientas de esteganografía](/stego/aletheia/current/tool-signatures-es/).
 - [Resolución de stego-puzzles con Aletheia](/stego/aletheia/current/stego-puzzles-es/).
 - [Entrenamiento de modelos para Aletheia](/stego/aletheia/current/training-es/).
 - Comparación de funciones de coste para esteganografía en imágenes.

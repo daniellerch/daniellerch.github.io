@@ -604,6 +604,19 @@ Hidden data found: synthetic image with ±1 changes in its flat areas, as LSB ma
 El comando **auto** también lo ejecuta. Se explica en detalle en el artículo
 [LSB matching en imágenes sintéticas](/stego/aletheia/current/synthetic-attack-es/).
 
+Algunas herramientas escriben una cabecera que se puede leer:
+**openstego-check**, **silenteye-check** y **steghide-check** encuentran los
+datos de OpenStego, SilentEye y Steghide, lo que prueba que se usó la
+herramienta y a veces da el mensaje sin la contraseña:
+
+```bash
+$ ./aletheia.py openstego-check sample_images/tools/openstego.png
+Hidden data found: OpenStego (RandomLSB) header, message 'message.txt', 86 bytes, compressed
+```
+
+Se explica en el artículo
+[Firmas de herramientas de esteganografía](/stego/aletheia/current/tool-signatures-es/).
+
 <br>
 ## Ataques de calibración
 
