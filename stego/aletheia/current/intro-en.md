@@ -27,6 +27,9 @@ software_schema:
 > In this article we are going to talk about how to use the commands offered by 
 > the [Aletheia](https://github.com/daniellerch/aletheia) tool for image steganalysis.
 
+> To try Aletheia's methods without installing anything, use
+> [StegoScan](https://stegoscan.com/), which runs them in the browser.
+
 For a broader overview of the detection problem, see
 [image steganalysis](/image-steganalysis-en/) and the companion page on
 [image steganography](/image-steganography-en/).

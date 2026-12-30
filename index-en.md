@@ -55,7 +55,7 @@ redirect: "/"
 
   <article class="home-work-item">
     <h3>StegoLab</h3>
-    <p>Research implementations and practical tools for steganography, steganalysis and watermarking. It includes <a href="https://github.com/daniellerch/aletheia">Aletheia</a>, an open source tool for detecting hidden messages in images, and <a href="https://github.com/daniellerch/hstego">HStego</a>, a tool for hiding data in bitmap and JPEG images.</p>
+    <p>Research implementations and practical tools for steganography, steganalysis and watermarking. It includes <a href="https://github.com/daniellerch/aletheia">Aletheia</a>, an open source tool for detecting hidden messages in images, and <a href="https://github.com/daniellerch/hstego">HStego</a>, a tool for hiding data in bitmap and JPEG images, as well as free web tools: <a href="https://stegoscan.com/">StegoScan</a>, steganalysis in the browser, and <a href="https://invisible-marks.com/">Invisible Marks</a>, invisible watermarking for images, PDF and video.</p>
     <a href="/stegolab-en/">Explore StegoLab <span aria-hidden="true">→</span></a>
   </article>
 

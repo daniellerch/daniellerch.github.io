@@ -137,7 +137,9 @@ specific model, not as universal proof.
 steganalysis tool for detecting hidden messages in images. It includes commands
 and models for several common steganography families. The practical guide
 [image steganalysis with Aletheia](/stego/aletheia/current/intro-en/) is a good
-entry point.
+entry point. To try these methods without installing anything,
+[StegoScan](https://stegoscan.com/) runs them in the browser: it is free and the
+images never leave your device.
 
 Useful related resources:
 

@@ -138,7 +138,9 @@ bajo un modelo concreto, no como una prueba universal.
 estegoanálisis para detectar mensajes ocultos en imágenes. Incluye comandos y
 modelos para varias familias habituales de esteganografía. La guía práctica
 [estegoanálisis en imágenes con Aletheia](/stego/aletheia/current/intro-es/) es un
-buen punto de entrada.
+buen punto de entrada. Para probar estos métodos sin instalar nada,
+[StegoScan](https://stegoscan.com/) los ejecuta en el navegador: es gratuito y las
+imágenes no salen de tu dispositivo.
 
 Recursos relacionados:
 

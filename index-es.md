@@ -54,7 +54,7 @@ alternate-es: "/index-es/"
 
   <article class="home-work-item">
     <h3>StegoLab</h3>
-    <p>Implementaciones de investigación y herramientas prácticas para esteganografía, estegoanálisis y <i>watermarking</i>. Incluye <a href="https://github.com/daniellerch/aletheia">Aletheia</a>, una herramienta libre para detectar mensajes ocultos en imágenes, y <a href="https://github.com/daniellerch/hstego">HStego</a>, una herramienta para ocultar información en imágenes de mapa de bits y JPEG.</p>
+    <p>Implementaciones de investigación y herramientas prácticas para esteganografía, estegoanálisis y <i>watermarking</i>. Incluye <a href="https://github.com/daniellerch/aletheia">Aletheia</a>, una herramienta libre para detectar mensajes ocultos en imágenes, y <a href="https://github.com/daniellerch/hstego">HStego</a>, una herramienta para ocultar información en imágenes de mapa de bits y JPEG, además de herramientas web gratuitas: <a href="https://stegoscan.com/">StegoScan</a>, estegoanálisis en el navegador, e <a href="https://invisible-marks.com/">Invisible Marks</a>, marcas de agua invisibles para imágenes, PDF y vídeo.</p>
     <a href="/stegolab-es/">Explorar StegoLab <span aria-hidden="true">→</span></a>
   </article>
 

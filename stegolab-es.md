@@ -46,7 +46,8 @@ schema_type: "Article"
 </section>
 
 <center style='margin-bottom:30px'>
-[ &nbsp; <a href='#aletheia'>Aletheia</a> &nbsp;
+[ &nbsp; <a href='#web-tools'>Web tools</a> &nbsp;
+|| &nbsp; <a href='#aletheia'>Aletheia</a> &nbsp;
 | &nbsp; <a href='#hstego'>HStego</a> &nbsp;
 | &nbsp; <a href='#stego-retweet'>Stego Retweet</a> &nbsp;
 || &nbsp; <a href='#python-jpeg-toolbox'>Python JPEG Toolbox</a> &nbsp;
@@ -55,6 +56,14 @@ schema_type: "Article"
 
 
 <div style='margin-bottom:50px'></div>
+### Web tools
+
+Herramientas gratuitas que funcionan en el navegador, sin instalar nada. Los archivos se procesan en tu dispositivo y nunca se suben a un servidor.
+
+- **[StegoScan](https://stegoscan.com/)**: estegoanálisis gratuito en el navegador. Analiza una imagen, o una carpeta de imágenes, y estima si contienen un mensaje oculto. Implementa los métodos de [Aletheia](#aletheia), con los mismos umbrales y resultados.
+- **[Invisible Marks](https://invisible-marks.com/)**: marcas de agua invisibles gratuitas para imágenes, PDF y vídeo. Da a cada destinatario su propia copia marcada y comprueba después de quién es una copia filtrada.
+
+<div style='margin-bottom:80px'></div>
 ### Aletheia
 
 **[Aletheia](https://github.com/daniellerch/aletheia)** es una herramienta libre de estegoanálisis para la detección de mensajes ocultos en imágenes. Para alcanzar sus objetivos, Aletheia usa técnicas de *machine learning* del estado del arte. Es capaz de detectar diferentes métodos de esteganografía, como por ejemplo F5, Steghide, métodos basdos en sustitución del LSB, LSB *matching* y métodos adaptativos.
@@ -178,6 +187,8 @@ Incluye implementaciones aceleradas con Numba y descompresión a RGB sin redonde
 <br>
 ### Watermarking
 <hr style='border:1px solid #ccc'>
+
+Para una marca de agua invisible lista para usar en imágenes, PDF y vídeo, consulta [Invisible Marks](https://invisible-marks.com/).
 
 - **[H\[$i$\]dden](https://github.com/daniellerch/stegolab/tree/master/watermarking/H%5Bi%5Ddden.py)**: Método de incrustación reversible en el dominio complejo con cifrado homomórfico presentado en el paper [Complex Domain Approach for Reversible Data Hiding and Homomorphic Encryption: General Framework and Application to Dispersed Data](https://arxiv.org/abs/2510.03770) de David Megias, 2025 [<a href="https://arxiv.org/pdf/2510.03770">pdf</a>] [<a href="https://github.com/daniellerch/stegolab/raw/refs/heads/master/watermarking/doc/Dagstuhl%202025.pptx">slides</a>].
 

@@ -46,7 +46,8 @@ schema_type: "Article"
 </section>
 
 <center style='margin-bottom:30px'>
-[ &nbsp; <a href='#aletheia'>Aletheia</a> &nbsp;
+[ &nbsp; <a href='#web-tools'>Web tools</a> &nbsp;
+|| &nbsp; <a href='#aletheia'>Aletheia</a> &nbsp;
 | &nbsp; <a href='#hstego'>HStego</a> &nbsp;
 | &nbsp; <a href='#stego-retweet'>Stego Retweet</a> &nbsp;
 || &nbsp; <a href='#python-jpeg-toolbox'>Python JPEG Toolbox</a> &nbsp;
@@ -54,6 +55,14 @@ schema_type: "Article"
 </center>
 
 <div style='margin-bottom:50px'></div>
+### Web tools
+
+Free tools that run in the browser, without installing anything. Files are processed on your device and are never uploaded.
+
+- **[StegoScan](https://stegoscan.com/)**: free steganalysis in the browser. It analyzes an image, or a folder of images, and estimates whether they contain a hidden message. It implements the methods of [Aletheia](#aletheia), with the same thresholds and results.
+- **[Invisible Marks](https://invisible-marks.com/)**: free invisible watermarking for images, PDF and video. Give each recipient their own marked copy and check later whose copy a leaked file is.
+
+<div style='margin-bottom:80px'></div>
 ### Aletheia
 
 
@@ -173,6 +182,8 @@ Includes fast implementations using Numba and implementations that decompress in
 <br>
 ### Watermarking
 <hr style='border:1px solid #ccc'>
+
+For a practical, ready-to-use invisible watermark for images, PDF and video, see [Invisible Marks](https://invisible-marks.com/).
 
 - **[H\[$i$\]dden](https://github.com/daniellerch/stegolab/tree/master/watermarking/H%5Bi%5Ddden.py)**: Reversible data embedding in complex domain with homomorphic encryption presented in the paper [Complex Domain Approach for Reversible Data Hiding and Homomorphic Encryption: General Framework and Application to Dispersed Data](https://arxiv.org/abs/2510.03770) by David Megias, 2025 [<a href="https://arxiv.org/pdf/2510.03770">pdf</a>] [<a href="https://github.com/daniellerch/stegolab/raw/refs/heads/master/watermarking/doc/Dagstuhl%202025.pptx">slides</a>].
 
