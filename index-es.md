@@ -65,6 +65,12 @@ alternate-es: "/index-es/"
   </article>
 
   <article class="home-work-item">
+    <h3>HStego</h3>
+    <p>Esteganografía gratuita en el navegador. Oculta un texto o un archivo en una imagen PNG o JPEG con una contraseña, de forma difícil de detectar, y extráelo después. Compatible con HStego para escritorio; las imágenes no salen de tu dispositivo.</p>
+    <a href="https://hstego.com/">Abrir HStego <span aria-hidden="true">→</span></a>
+  </article>
+
+  <article class="home-work-item">
     <h3>Invisible Marks</h3>
     <p>Marcas de agua invisibles gratuitas para imágenes, PDF y vídeo. Da a cada destinatario su propia copia marcada y comprueba después de quién es una copia filtrada. Los archivos se procesan en el navegador.</p>
     <a href="https://invisible-marks.com/">Abrir Invisible Marks <span aria-hidden="true">→</span></a>

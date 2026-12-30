@@ -66,6 +66,12 @@ redirect: "/"
   </article>
 
   <article class="home-work-item">
+    <h3>HStego</h3>
+    <p>Free steganography in the browser. Hide a text or a file in a PNG or JPEG image with a password, in a way that is hard to detect, and extract it again. Compatible with HStego for desktop; images never leave your device.</p>
+    <a href="https://hstego.com/">Open HStego <span aria-hidden="true">→</span></a>
+  </article>
+
+  <article class="home-work-item">
     <h3>Invisible Marks</h3>
     <p>Free invisible watermarking for images, PDF and video. Give each recipient their own marked copy and check later whose copy a leaked file is. Files are processed in the browser.</p>
     <a href="https://invisible-marks.com/">Open Invisible Marks <span aria-hidden="true">→</span></a>

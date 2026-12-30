@@ -61,6 +61,7 @@ schema_type: "Article"
 Herramientas gratuitas que funcionan en el navegador, sin instalar nada. Los archivos se procesan en tu dispositivo y nunca se suben a un servidor.
 
 - **[StegoScan](https://stegoscan.com/)**: estegoanálisis gratuito en el navegador. Analiza una imagen, o una carpeta de imágenes, y estima si contienen un mensaje oculto. Implementa los métodos de [Aletheia](#aletheia), con los mismos umbrales y resultados.
+- **[HStego](https://hstego.com/)**: esteganografía gratuita en el navegador. Oculta un texto o un archivo en una imagen PNG o JPEG con una contraseña, con métodos adaptativos difíciles de detectar, y es compatible con [HStego](#hstego) para escritorio.
 - **[Invisible Marks](https://invisible-marks.com/)**: marcas de agua invisibles gratuitas para imágenes, PDF y vídeo. Da a cada destinatario su propia copia marcada y comprueba después de quién es una copia filtrada.
 
 <div style='margin-bottom:80px'></div>
@@ -90,7 +91,7 @@ Herramientas gratuitas que funcionan en el navegador, sin instalar nada. Los arc
 <div style='margin-bottom:80px'></div>
 ### HStego
 
-**[HStego](https://github.com/daniellerch/hstego)** es una herramienta para ocultar información en imágenes de tipo mapa de bits y en imágenes JPEG. Esta herramienta usa métodos modernos de esteganografía adaptativa junto con un límite de carga orientado a reducir la detectabilidad en los escenarios soportados; esto no debe leerse como una garantía de indetectabilidad.
+**[HStego](https://github.com/daniellerch/hstego)** es una herramienta para ocultar información en imágenes de tipo mapa de bits y en imágenes JPEG. Esta herramienta usa métodos modernos de esteganografía adaptativa junto con un límite de carga orientado a reducir la detectabilidad en los escenarios soportados; esto no debe leerse como una garantía de indetectabilidad. También se puede usar en el navegador, sin instalar nada, en [hstego.com](https://hstego.com/).
 
 
 <div style='margin-bottom:80px'></div>

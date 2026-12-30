@@ -150,7 +150,8 @@ Para una comparación de métodos por detectabilidad práctica, consulta
 [HStego](https://github.com/daniellerch/hstego) es una herramienta práctica para
 ocultar datos en imágenes de mapa de bits y JPEG. Está incluida en
 [StegoLab](/stegolab-es/#hstego) y usa límites de payload pensados para reducir
-la detectabilidad en los escenarios soportados.
+la detectabilidad en los escenarios soportados. También funciona en el navegador,
+sin instalar nada, en [hstego.com](https://hstego.com/).
 
 Recursos relacionados:
 

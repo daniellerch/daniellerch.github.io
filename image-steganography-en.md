@@ -150,7 +150,8 @@ For a comparison of methods by practical detectability, see
 [HStego](https://github.com/daniellerch/hstego) is a practical tool for hiding
 data in bitmap and JPEG images. It is listed in [StegoLab](/stegolab-en/#hstego)
 and is designed around payload limits intended to reduce detectability in the
-supported scenarios.
+supported scenarios. It also runs in the browser, without installing anything, at
+[hstego.com](https://hstego.com/).
 
 For broader practical context, see:
 

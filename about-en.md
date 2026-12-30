@@ -32,7 +32,7 @@ I maintain this website as an entry point to my publications, tools and technica
 - [StegoRank](/stegorank-en/): a view of the current state of image steganography techniques and tools, focused on practical detectability.
 - [StegoLab](/stegolab-en/): research implementations, tools and experimental code for steganography, steganalysis and watermarking.
 
-Available tools include [Aletheia](https://github.com/daniellerch/aletheia), an open source tool for image steganalysis, and [HStego](https://github.com/daniellerch/hstego), a tool for hiding data in bitmap and JPEG images. I have also published two free web tools that run in the browser: [StegoScan](https://stegoscan.com/), which applies the methods of Aletheia to detect hidden messages in images without installing anything, and [Invisible Marks](https://invisible-marks.com/), an invisible watermark for images, PDF and video that tells you whose copy a leaked file is.
+Available tools include [Aletheia](https://github.com/daniellerch/aletheia), an open source tool for image steganalysis, and [HStego](https://github.com/daniellerch/hstego), a tool for hiding data in bitmap and JPEG images. I have also published free web tools that run in the browser: [StegoScan](https://stegoscan.com/), which applies the methods of Aletheia to detect hidden messages in images without installing anything; the [web version of HStego](https://hstego.com/), to hide messages in images; and [Invisible Marks](https://invisible-marks.com/), an invisible watermark for images, PDF and video that tells you whose copy a leaked file is.
 
 ## Contact and Profiles
 

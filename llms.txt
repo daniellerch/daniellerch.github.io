@@ -30,6 +30,8 @@ Daniel Lerch's website focuses on image steganography, steganalysis, digital wat
   Open source image steganalysis toolbox for detecting hidden messages in images.
 - HStego: https://github.com/daniellerch/hstego
   Hard-to-detect image steganography tool for bitmap and JPEG images.
+- HStego web: https://hstego.com/
+  Free browser version of HStego: hides a text or a file in a PNG or JPEG image with a password, compatible with the desktop version; images are never uploaded.
 - StegoRank: https://daniellerch.me/stegorank-en/
   Comparison of image steganography techniques and tools, focused on practical detectability.
 - StegoLab: https://daniellerch.me/stegolab-en/

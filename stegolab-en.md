@@ -60,6 +60,7 @@ schema_type: "Article"
 Free tools that run in the browser, without installing anything. Files are processed on your device and are never uploaded.
 
 - **[StegoScan](https://stegoscan.com/)**: free steganalysis in the browser. It analyzes an image, or a folder of images, and estimates whether they contain a hidden message. It implements the methods of [Aletheia](#aletheia), with the same thresholds and results.
+- **[HStego](https://hstego.com/)**: free steganography in the browser. It hides a text or a file in a PNG or JPEG image with a password, using adaptive methods that are hard to detect, and it is compatible with [HStego](#hstego) for desktop.
 - **[Invisible Marks](https://invisible-marks.com/)**: free invisible watermarking for images, PDF and video. Give each recipient their own marked copy and check later whose copy a leaked file is.
 
 <div style='margin-bottom:80px'></div>
@@ -91,7 +92,7 @@ Free tools that run in the browser, without installing anything. Files are proce
 ### HStego
 
 
-**[HStego](https://github.com/daniellerch/hstego)** is a tool for hiding data in bitmap and JPEG images. This tool uses modern adaptive steganography methods together with a payload limit intended to reduce detectability under supported scenarios; this should not be read as a guarantee of undetectability.
+**[HStego](https://github.com/daniellerch/hstego)** is a tool for hiding data in bitmap and JPEG images. This tool uses modern adaptive steganography methods together with a payload limit intended to reduce detectability under supported scenarios; this should not be read as a guarantee of undetectability. It can also be used in the browser, without installing anything, at [hstego.com](https://hstego.com/).
 
 <div style='margin-bottom:80px'></div>
 ### Stego Retweet
