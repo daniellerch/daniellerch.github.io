@@ -55,8 +55,20 @@ redirect: "/"
 
   <article class="home-work-item">
     <h3>StegoLab</h3>
-    <p>Research implementations and practical tools for steganography, steganalysis and watermarking. It includes <a href="https://github.com/daniellerch/aletheia">Aletheia</a>, an open source tool for detecting hidden messages in images, and <a href="https://github.com/daniellerch/hstego">HStego</a>, a tool for hiding data in bitmap and JPEG images, as well as free web tools: <a href="https://stegoscan.com/">StegoScan</a>, steganalysis in the browser, and <a href="https://invisible-marks.com/">Invisible Marks</a>, invisible watermarking for images, PDF and video.</p>
+    <p>Research implementations and practical tools for steganography, steganalysis and watermarking. It includes <a href="https://github.com/daniellerch/aletheia">Aletheia</a>, an open source tool for detecting hidden messages in images, and <a href="https://github.com/daniellerch/hstego">HStego</a>, a tool for hiding data in bitmap and JPEG images.</p>
     <a href="/stegolab-en/">Explore StegoLab <span aria-hidden="true">→</span></a>
+  </article>
+
+  <article class="home-work-item">
+    <h3>StegoScan</h3>
+    <p>Free steganalysis in the browser. Analyze an image, or a folder of images, and estimate whether they contain a hidden message, with the methods of Aletheia and without installing anything. The images never leave your device.</p>
+    <a href="https://stegoscan.com/">Open StegoScan <span aria-hidden="true">→</span></a>
+  </article>
+
+  <article class="home-work-item">
+    <h3>Invisible Marks</h3>
+    <p>Free invisible watermarking for images, PDF and video. Give each recipient their own marked copy and check later whose copy a leaked file is. Files are processed in the browser.</p>
+    <a href="https://invisible-marks.com/">Open Invisible Marks <span aria-hidden="true">→</span></a>
   </article>
 
   <article class="home-work-item">
