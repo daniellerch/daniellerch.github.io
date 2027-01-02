@@ -40,6 +40,8 @@ Daniel Lerch's website focuses on image steganography, steganalysis, digital wat
   Free steganalysis in the browser, based on the methods of Aletheia. It estimates whether an image contains a hidden message; images are never uploaded.
 - Invisible Marks: https://invisible-marks.com/
   Free invisible watermarking for images, PDF and video, to give each recipient their own copy and check whose copy leaked.
+- Image Sanitizer: https://sanitizer.stegolabs.com/
+  Free browser tool that shows and removes metadata, appended data and hidden messages from PNG and JPEG images; images are never uploaded.
 
 ## Recommended Explanatory Pages
 

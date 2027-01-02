@@ -77,6 +77,12 @@ alternate-es: "/index-es/"
   </article>
 
   <article class="home-work-item">
+    <h3>Image Sanitizer</h3>
+    <p>Herramienta gratuita para ver y eliminar lo que una imagen lleva además de la foto: ubicación GPS, datos de la cámara y del software, comentarios, archivos añadidos al final y mensajes ocultos con esteganografía. Las imágenes no salen de tu dispositivo.</p>
+    <a href="https://sanitizer.stegolabs.com/">Abrir Image Sanitizer <span aria-hidden="true">→</span></a>
+  </article>
+
+  <article class="home-work-item">
     <h3>Publications</h3>
     <p>Mis artículos científicos, preprints y materiales relacionados con investigación en esteganografía, estegoanálisis, <i>watermarking</i> y seguridad de la información.</p>
     <a href="/papers-es/">Ver publicaciones <span aria-hidden="true">→</span></a>

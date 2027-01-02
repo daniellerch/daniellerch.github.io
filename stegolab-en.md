@@ -62,6 +62,7 @@ Free tools that run in the browser, without installing anything. Files are proce
 - **[StegoScan](https://stegoscan.com/)**: free steganalysis in the browser. It analyzes an image, or a folder of images, and estimates whether they contain a hidden message. It implements the methods of [Aletheia](#aletheia), with the same thresholds and results.
 - **[HStego](https://hstego.com/)**: free steganography in the browser. It hides a text or a file in a PNG or JPEG image with a password, using adaptive methods that are hard to detect, and it is compatible with [HStego](#hstego) for desktop.
 - **[Invisible Marks](https://invisible-marks.com/)**: free invisible watermarking for images, PDF and video. Give each recipient their own marked copy and check later whose copy a leaked file is.
+- **[Image Sanitizer](https://sanitizer.stegolabs.com/)**: shows and removes what a PNG or JPEG image carries besides the picture: metadata, files appended to it and messages hidden with steganography, which it erases by making the least significant bits random.
 
 <div style='margin-bottom:80px'></div>
 ### Aletheia

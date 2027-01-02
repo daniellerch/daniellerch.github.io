@@ -78,6 +78,12 @@ redirect: "/"
   </article>
 
   <article class="home-work-item">
+    <h3>Image Sanitizer</h3>
+    <p>Free tool to see and remove what an image carries besides the picture: GPS location, camera and software data, comments, files appended to it and messages hidden with steganography. Images never leave your device.</p>
+    <a href="https://sanitizer.stegolabs.com/">Open Image Sanitizer <span aria-hidden="true">→</span></a>
+  </article>
+
+  <article class="home-work-item">
     <h3>Publications</h3>
     <p>My research papers, preprints and related materials on steganography, steganalysis, watermarking and information security.</p>
     <a href="/papers-en/">View publications <span aria-hidden="true">→</span></a>

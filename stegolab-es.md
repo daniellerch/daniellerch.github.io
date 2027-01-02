@@ -63,6 +63,7 @@ Herramientas gratuitas que funcionan en el navegador, sin instalar nada. Los arc
 - **[StegoScan](https://stegoscan.com/)**: estegoanálisis gratuito en el navegador. Analiza una imagen, o una carpeta de imágenes, y estima si contienen un mensaje oculto. Implementa los métodos de [Aletheia](#aletheia), con los mismos umbrales y resultados.
 - **[HStego](https://hstego.com/)**: esteganografía gratuita en el navegador. Oculta un texto o un archivo en una imagen PNG o JPEG con una contraseña, con métodos adaptativos difíciles de detectar, y es compatible con [HStego](#hstego) para escritorio.
 - **[Invisible Marks](https://invisible-marks.com/)**: marcas de agua invisibles gratuitas para imágenes, PDF y vídeo. Da a cada destinatario su propia copia marcada y comprueba después de quién es una copia filtrada.
+- **[Image Sanitizer](https://sanitizer.stegolabs.com/)**: muestra y elimina lo que una imagen PNG o JPEG lleva además de la foto: metadatos, archivos añadidos al final y mensajes ocultos con esteganografía, que borra haciendo aleatorios los bits menos significativos.
 
 <div style='margin-bottom:80px'></div>
 ### Aletheia
