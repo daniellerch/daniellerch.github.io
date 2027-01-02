@@ -14,6 +14,24 @@ Resources on steganography and steganalysis: guides, technical notes, tutorials,
 
 You can also see [StegoRank](/stegorank-en/) for methods and tools, [StegoLab](/stegolab-en/) for implementations and code, and [Publications](/papers-en/) for my academic work.
 
+## Tools
+
+In the browser, without installing anything:
+
+- [StegoScan](https://stegoscan.com/): detects hidden messages in images
+- [HStego](https://hstego.com/): hides text or files in images
+- [StegoApp](https://stego.app/): hides messages in pictures for social networks
+- [Invisible Marks](https://invisible-marks.com/): invisible watermarks for images, PDF and video
+- [Image Sanitizer](https://sanitizer.stegolabs.com/): removes metadata and hidden data from images
+
+To install, and libraries:
+
+- [Aletheia](/stegolab-en/#aletheia): image steganalysis toolbox
+- [HStego for desktop](/stegolab-en/#hstego): steganography in bitmap and JPEG images
+- [Stego Retweet](/stegolab-en/#stego-retweet): steganography in Twitter
+- [Python JPEG Toolbox](/stegolab-en/#python-jpeg-toolbox): access to the DCT coefficients of JPEG images
+- [pySTC](/stegolab-en/#python-syndrome-trellis-codes): syndrome-trellis codes for Python
+
 ## Guides and References
 
 - [Image steganography](/image-steganography-en/)
