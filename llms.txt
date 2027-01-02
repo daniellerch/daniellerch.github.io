@@ -36,8 +36,12 @@ Daniel Lerch's website focuses on image steganography, steganalysis, digital wat
   Comparison of image steganography techniques and tools, focused on practical detectability.
 - StegoLab: https://daniellerch.me/stegolab-en/
   Research implementations and practical tools for steganography, steganalysis, and watermarking.
+- StegoLabs: https://stegolabs.com/
+  Laboratory of Neuron4, the company of Daniel Lerch, that gathers the web tools for steganography and watermarking.
 - StegoScan: https://stegoscan.com/
   Free steganalysis in the browser, based on the methods of Aletheia. It estimates whether an image contains a hidden message; images are never uploaded.
+- StegoApp: https://stego.app/
+  Steganography in the browser for pictures that are shared on social networks; images are never uploaded.
 - Invisible Marks: https://invisible-marks.com/
   Free invisible watermarking for images, PDF and video, to give each recipient their own copy and check whose copy leaked.
 - Image Sanitizer: https://sanitizer.stegolabs.com/

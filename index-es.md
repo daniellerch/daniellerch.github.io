@@ -71,6 +71,12 @@ alternate-es: "/index-es/"
   </article>
 
   <article class="home-work-item">
+    <h3>StegoApp</h3>
+    <p>Oculta mensajes en imágenes que se comparten en redes sociales, con un método robusto. Funciona en el navegador; las imágenes no salen de tu dispositivo.</p>
+    <a href="https://stego.app/">Abrir StegoApp <span aria-hidden="true">→</span></a>
+  </article>
+
+  <article class="home-work-item">
     <h3>Invisible Marks</h3>
     <p>Marcas de agua invisibles gratuitas para imágenes, PDF y vídeo. Da a cada destinatario su propia copia marcada y comprueba después de quién es una copia filtrada. Los archivos se procesan en el navegador.</p>
     <a href="https://invisible-marks.com/">Abrir Invisible Marks <span aria-hidden="true">→</span></a>

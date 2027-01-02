@@ -72,6 +72,12 @@ redirect: "/"
   </article>
 
   <article class="home-work-item">
+    <h3>StegoApp</h3>
+    <p>Hides messages in pictures that are shared on social networks, with a robust method. It works in the browser; images never leave your device.</p>
+    <a href="https://stego.app/">Open StegoApp <span aria-hidden="true">→</span></a>
+  </article>
+
+  <article class="home-work-item">
     <h3>Invisible Marks</h3>
     <p>Free invisible watermarking for images, PDF and video. Give each recipient their own marked copy and check later whose copy a leaked file is. Files are processed in the browser.</p>
     <a href="https://invisible-marks.com/">Open Invisible Marks <span aria-hidden="true">→</span></a>
